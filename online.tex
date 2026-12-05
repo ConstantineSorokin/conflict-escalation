@@ -1,0 +1,1122 @@
+\documentclass[12pt]{article}
+
+\usepackage{float}
+\usepackage{graphicx}
+\graphicspath{{./}{figures/}}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\renewcommand{\thesection}{O\Alph{section}}
+\renewcommand{\thefigure}{O\arabic{figure}}
+\renewcommand{\thetable}{O\arabic{table}}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\renewcommand{\phi}{\varphi}
+\setlength{\emergencystretch}{1em}
+\usepackage[english]{babel}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[M-]{main}
+\renewenvironment{proof}[2]{\par\medskip\noindent\textbf{Proof #1 #2}\par\nopagebreak}{\leavevmode\unskip\nobreak\hfill\qedsymbol\par\medskip}
+
+\author{Constantine Sorokin \and Eyal Winter}
+\title{Online Appendix to ``Informational Effects in Conflict Escalation''}
+\date{December 5, 2026}
+
+\begin{document}
+
+\maketitle
+
+This Online Appendix supports the print Appendix of the paper.  References to
+numbered results, equations, and sections without the prefix ``O'' are to the
+paper.  Section~\ref{app:oa} derives the regularity properties of perturbed
+equilibria used in Appendix~\ref{M-app:equilibrium}, completes the proof of
+Lemma~\ref{M-wild-type-uniqueness}, proves Lemma~\ref{M-limit-matching}, and
+classifies selection by upper tails.  Section~\ref{app:ob} contains the estimates behind the local
+expansion in Appendix~\ref{M-app:local}.  Section~\ref{app:baseline} gives
+sufficient conditions for Assumption~\ref{M-ass:shape} and a weaker condition.
+Section~\ref{app:exposure} collects comparisons of exposure and the local
+refinements of Theorem~\ref{M-onesided}.  Section~\ref{app:oe} contains bounds
+on the probability of peace, the no-information comparison with unequal means,
+and further examples.  Section~\ref{app:numerics} describes the numerical
+computations and the formal verification.
+
+
+\section{Equilibrium verification and selection}\label{app:oa}
+
+\begin{lemma}[Regularity of perturbed equilibria]\label{lem:regularity}
+Let $F_1$, $F_2$, and $G$ satisfy Assumption~\ref{M-ass:regularity}, fix
+$c\in(0,1)$, and let $(\sigma_1,\sigma_2)$ be a Borel pure-strategy
+equilibrium of the perturbed game, with the actions of the lowest types set to
+zero as in Section~\ref{M-sec:outcomes} and with planned exposures
+$b_i=H(\sigma_i)$.  Then:
+\begin{enumerate}
+\item[(i)] every ordinary type in $(\underline\theta_i,\bar\theta_i]\cap\mathbb R$
+concedes at a finite exposure;
+\item[(ii)] each party's exposure is nondecreasing in its type;
+\item[(iii)] neither party concedes with positive probability at a positive
+exposure, and at most one party concedes at exposure zero with positive
+probability;
+\item[(iv)] each party's concession levels form an interval that starts at zero,
+and the two intervals have a common supremum $\bar b_c>0$;
+\item[(v)] above its interval of immediate concession, each party's exposure is
+strictly increasing and continuous in its type.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}{of Lemma}{\ref{lem:regularity}}
+We use the survival-weighted payoff representation
+\eqref{M-survival-weighted-payoff}: a type $\theta$ of party $i$ that concedes
+at exposure $b$ obtains $B_j(b)+\theta W_j(b)$, where $W_j$ is nondecreasing
+and $B_j$ is continuous and strictly decreasing.  Changing $\sigma_j$ at the
+probability-zero type $\underline\theta_j$ changes neither the distribution of
+party $j$'s exposure nor $B_j$ and $W_j$, so the normalization affects no
+type's optimization.  The lowest types are exempt from optimality, and the
+argument uses only the optimality of the other types.  Fix a party $i$ with
+opponent $j$.  Each step derives one property from interim optimality, without
+assuming monotone strategies or the absence of atoms.
+
+\emph{(i) Finite exposure.}  No type in $(\underline\theta_i,\bar\theta_i]\cap
+\mathbb R$ chooses $a_i\geq\bar T$.  Compare such a choice with
+$a_n=H^{-1}(n)<\bar T$ for large $n$.  Both earn the same payoff against
+ordinary opponents with $\sigma_j<a_n$.  On $\{a_n\leq\sigma_j<\bar T\}$, whose
+probability $m_n$ tends to zero because
+$\bigcap_{n=1}^\infty\{a_n\leq\sigma_j<\bar T\}=\emptyset$, $a_i$ gains at most
+$\theta e^{-n}$ over $a_n$.  Against a wild opponent, and against ordinary
+opponents with $\sigma_j\geq\bar T$, $a_i$ forfeits at least $(1-c)e^{-n}$ in
+survival.  Hence the payoff difference is at most $e^{-n}[c\theta m_n-(1-c)]<0$
+for large $n$, and every ordinary type concedes at a finite exposure
+$b_i=H(\sigma_i)$.
+
+\emph{(ii) Monotonicity.}  If types $\underline\theta_i<\theta<\theta'$ of
+party $i$ choose $b$ and $b'$, adding their two optimality conditions gives
+$(\theta'-\theta)[W_j(b')-W_j(b)]\geq0$.  If $b'<b$, monotonicity of $W_j$
+then forces $W_j(b')=W_j(b)$, and since $B_j(b')>B_j(b)$, type $\theta$ would
+strictly prefer $b'$ to $b$.  Hence $b'\geq b$.  The lowest type concedes at
+exposure zero by the normalization, which is at most every other exposure.
+Both strategies are therefore nondecreasing.
+
+\emph{(iii) Atoms.}  Suppose party $j$ has an atom of mass $m>0$ at some
+exposure $b>0$.  Every type of party $i$ in
+$(\underline\theta_i,\bar\theta_i]$ is positive, and conceding at
+$b+\varepsilon$ instead of $b$ gains at least $\theta\frac c2e^{-b}m-\varepsilon$,
+so no type of party $i$ concedes at $b$.  Let $\theta^*$ be the infimum of
+party $i$'s types that concede above $b$.  If $\theta^*>\underline\theta_i$, fix
+$\theta_0\in(\underline\theta_i,\theta^*)$ and let
+$\delta=\theta_0ce^{-b}m/2$.  A type $\theta\in[\theta_0,\theta^*)$ concedes
+below $b$, and for $b'\in(b-\delta,b)$ and $\varepsilon<\delta$, conceding at
+$b+\varepsilon$ instead of $b'$ gains at least
+$\theta_0ce^{-b}m-(b+\varepsilon-b')>0$.  Such types therefore concede at or
+below $b-\delta$, and by (ii) so do all lower types.  If
+$\theta^*=\underline\theta_i$, almost all types of party $i$ concede above $b$.
+In either case party $i$ concedes with probability zero in $(b-\delta,b]$ for
+some $\delta>0$.  Then $W_i$ is constant on $(b-\delta,b]$ while $B_i$ is
+strictly decreasing, so the types of party $j$ in the atom would gain by
+conceding slightly earlier, a contradiction.  Hence neither party has an atom
+at a positive exposure.  At zero, if both parties had atoms, every type of
+party $i$ in its atom would gain by conceding slightly above zero, winning the
+opponent's atom outright instead of half of it.  So at most one party concedes
+immediately with positive probability.
+
+\emph{(iv) No gaps and a common upper endpoint.}  If party $j$ concedes with
+probability zero in an interval $(b',b'']$, then $W_j$ is constant on
+$(b',b'']$, and because $B_j$ is strictly decreasing, no type of party $i$
+concedes in $(b',b'']$ either: every level in the interval is beaten by a lower
+level in the interval.  A gap in one party's concession levels is therefore a
+gap in the other's.  Suppose both parties concede with probability zero in
+$(b',b'']$, and let $\hat b\geq b''$ be the largest level with the same
+property for $(b',\hat b]$.  If some ordinary types concede above $\hat b$, then
+some party $i$ has types conceding in every interval $(\hat b,\hat b+\eta)$.
+These types have values bounded above, and each could instead concede just
+above $b'$.  It would lose at most $\theta c\Pr(\hat b<b_j<\hat b+\eta)$ in
+survival-weighted wins, which vanishes as $\eta\downarrow0$ by (iii), and it
+would gain at least $(1-c)(e^{-b'-\varepsilon}-e^{-\hat b})>0$ in the
+type-independent term.  This contradicts optimality.  Hence neither party's
+concession levels have gaps below the top of the two ranges; in particular,
+the infimum of the positive levels used is zero.
+
+Both ranges of ordinary exposure have positive suprema.  If all ordinary types
+of party $j$ conceded at zero, then by (iii) almost all ordinary types of party
+$i$ would concede at positive exposures.  A type of party $i$ conceding at
+$b>0$ could concede at $b/2$ instead, still winning against every ordinary
+opponent and bearing strictly less risk against a wild one, which contradicts
+optimality.  Finally, the two suprema coincide.  If the ordinary exposures of
+party $j$ had a supremum $\bar b_j$ below that of party $i$, a type of party
+$i$ conceding above $\bar b_j$ could concede at $\bar b_j$ instead.  Since
+$\bar b_j>0$, party $j$ has no atom at $\bar b_j$ by (iii), so the deviation
+wins against the same ordinary opponents and lowers the risk borne against
+wild ones, again contradicting optimality.  We write $\bar b_c>0$ for the
+common supremum.
+
+\emph{(v) Strict monotonicity and continuity.}  If two types $\theta<\theta'$
+of party $i$ conceded at the same positive exposure $b$, then by (ii) so would
+all types between them, an interval of positive probability, contradicting
+(iii).  Each party's exposure is therefore strictly increasing in type above
+its interval of immediate concession, and by (iv) it has no jumps.  As a
+function of rank, party~1's exposure $b_1$ is zero on $[0,u_0]$ and is a
+continuous, strictly increasing bijection from $(u_0,1)$ onto $(0,\bar b_c)$;
+likewise, $b_2$ is zero on $[0,v_0]$ and maps $(v_0,1)$ onto $(0,\bar b_c)$;
+and $u_0v_0=0$ by (iii).  In particular, each escalating rank $u$ of party~1 has
+a unique partner $v(u)$ of party~2 with $b_1(u)=b_2(v(u))$, and $v$ is
+continuous and strictly increasing, with inverse $u(v)$.
+\end{proof}
+
+The next proof completes the proof of Lemma~\ref{M-wild-type-uniqueness} in
+Appendix~\ref{M-app:equilibrium}, using Lemma~\ref{lem:regularity}.
+
+\begin{proof}{of Lemma}{\ref{M-wild-type-uniqueness}, completed}
+We use the notation of Steps~1 and~2 of the proof in
+Appendix~\ref{M-app:equilibrium}: a type $\theta$ of party~1 that concedes at
+party~2's exposure $b_2(w)$ obtains $U_1(w;\theta)=V(w)+\theta\,\mathcal W(w)$,
+where $V(w)=e^{-b_2(w)}(1-cw)+c\int_0^we^{-b_2(s)}\,ds$ and
+$\mathcal W(w)=c\int_0^we^{-b_2(s)}\,ds$.
+
+\medskip\noindent
+\textbf{Step 2: differentiability.}  Party~1's type matched with $w$, $\theta_w=Q_1(u(w))$, concedes at $b_2(w)$ and
+depends continuously on $w$.  Optimality of $w$ for $\theta_w$ and of $w'$ for
+$\theta_{w'}$ gives
+\[
+\theta_w\bigl[\mathcal W(w')-\mathcal W(w)\bigr]
+\leq V(w)-V(w')
+\leq\theta_{w'}\bigl[\mathcal W(w')-\mathcal W(w)\bigr].
+\]
+Dividing by $w'-w$ and letting $w'\to w$ shows that $V$ is differentiable, with
+$V'(w)=-\theta_w\mathcal W'(w)$.  Hence $e^{-b_2(w)}(1-cw)=V(w)-\mathcal W(w)$
+is differentiable, and so is $b_2$.  Differentiating and simplifying gives the
+first-order conditions of Step~2.
+
+\medskip\noindent
+\textbf{Step 3: finite top exposure and uniqueness.}  Even when $\bar\theta_i=\infty$, the common top exposure $\bar b_c=b_1(1^-)$ is
+finite.  The matching equation gives
+$Q_2(v(u))=v'(u)Q_1(u)(1-cu)/[1-cv(u)]$, so that, by the Cauchy--Schwarz
+inequality,
+\begin{align*}
+b_1(1^-)&=\int_{u_0}^1\frac{cQ_2(v(u))}{1-cu}\,du
+=c\int_{u_0}^1\frac{[Q_2(v(u))v'(u)]^{1/2}\,Q_1(u)^{1/2}}{[(1-cu)(1-cv(u))]^{1/2}}\,du\\
+&\leq\frac{c}{1-c}\left(\int_{v_0}^1Q_2(v)\,dv\right)^{1/2}
+\left(\int_{u_0}^1Q_1(u)\,du\right)^{1/2}
+\leq\frac{c}{1-c}\sqrt{\mu_1\mu_2}<\infty.
+\end{align*}
+Integrating $b_i'$ from zero at the lowest escalating rank therefore pins down
+both planned-exposure functions and, through $H^{-1}$, both physical
+strategies, with $\bar\theta_i$, when finite, assigned $\bar b_c$.  This
+establishes uniqueness.
+
+\medskip\noindent
+\textbf{Step 3, continued: existence and global optimality.}  Conversely, construct
+$(b_1,b_2)$ from \eqref{M-wild-type-matching} and the first-order conditions.  If
+party~1's type $\theta$ concedes at the exposure assigned to its rank
+$u\in(u_0,1)$, the payoff from Step~2 with $w=v(u)$ satisfies
+\[
+\frac{d}{du}U_1(v(u);\theta)=ce^{-b_1(u)}v'(u)\bigl[\theta-Q_1(u)\bigr].
+\]
+This derivative has the sign of $\theta-Q_1(u)$, so each escalating type's own
+rank is a global best response among the exposures in $(0,\bar b_c)$, and
+similarly for party~2.  A type without a partner ($\theta\leq Q_1(u_0)$) has a
+nonpositive derivative on $(u_0,1)$ and prefers exposure zero.  If instead
+party~2 concedes immediately with positive probability ($v_0>0$), conceding at
+zero only ties with those concessions and yields no more than the limit payoff
+as $u\downarrow0$, which wins them outright.  Continuing above $\bar b_c$ only
+adds disaster risk against a wild opponent.  When $Q_1=Q_2$,
+\eqref{M-wild-type-matching} gives $C_c=0$, $u_0=v_0=0$, and $v(u)=u$, which
+establishes symmetry.
+\end{proof}
+
+
+
+\begin{lemma}[Comparable upper tails]\label{lem:tail-criterion}
+Let $F_1$ and $F_2$ satisfy Assumption~\ref{M-ass:regularity}(a) with
+$\bar\theta_1=\bar\theta_2=:\bar\theta$, quantile functions $Q_i=F_i^{-1}$, and
+survival functions $S_i=1-F_i$.  The integral
+\eqref{M-kappa-condition} converges absolutely if and only if \eqref{M-eq:tail}
+holds for some $x_0\in(0,\bar\theta)$ above both medians.  It converges
+absolutely when $Q_1=Q_2$ near rank one, and when $\bar\theta<\infty$ and both
+densities have positive finite limits at $\bar\theta$.
+\end{lemma}
+
+\begin{proof}{of Lemma}{\ref{lem:tail-criterion}}
+Writing
+$|1/Q_1(u)-1/Q_2(u)|=\int_{\min\{Q_1(u),Q_2(u)\}}^{\max\{Q_1(u),Q_2(u)\}}x^{-2}\,dx$
+and exchanging integrals by Tonelli's theorem converts rank differences near
+one into the log-survival ratio:
+\[
+\int_{1/2}^1\frac{|Q_1(u)-Q_2(u)|}{Q_1(u)Q_2(u)(1-u)}\,du
+=\int_0^{\bar\theta}\frac{1}{x^2}
+\left|\log\frac{\min\{1/2,S_1(x)\}}{\min\{1/2,S_2(x)\}}\right|dx,
+\]
+which is finite if and only if \eqref{M-eq:tail} holds.  If $Q_1=Q_2$ near one,
+the integrand vanishes near $\bar\theta$; and if $\bar\theta<\infty$ and both
+upper-endpoint densities are positive and finite, then
+$|Q_1(s)-Q_2(s)|\leq C(1-s)$ near one.
+\end{proof}
+
+The next proof establishes Lemma~\ref{M-limit-matching} of
+Appendix~\ref{M-app:equilibrium}, using Lemma~\ref{lem:tail-criterion}.
+
+\begin{proof}{of Lemma}{\ref{M-limit-matching}}
+We analyze convergent shifts $C_{c_n}\to k\in\mathbb R$ in Step~1 and divergent
+shifts $C_{c_n}\to\pm\infty$ in Step~2, using monotonicity of $\Lambda_{i,c}$ to
+pass from convergence of the index to convergence of matched ranks, exposures,
+and peace.
+
+\medskip\noindent
+\textbf{1. Finite shifts and the comparable-tail criterion.}  Let
+$c_n\uparrow1$ with $C_{c_n}\to k\in\mathbb R$.  By monotone convergence,
+$\Lambda_{i,c}(1)\uparrow\Lambda_{Q_i}(1^-)$.  If both terminal limits are
+finite, $k=\Lambda_{Q_2}(1^-)-\Lambda_{Q_1}(1^-)$; it cannot be that only one
+of them is finite, because $C_{c_n}$ would then diverge; and if both are
+infinite, every $k\in\mathbb R$ is admissible.  Because $\Lambda_{i,c_n}\to\Lambda_{Q_i}$
+uniformly on compact subsets of $(0,1)$ and $\Lambda_{Q_2}$ is strictly
+increasing, for each $u\in(u_{0,k},1)$ any $v_-<v(u)<v_+$ in $(0,1)$ satisfy
+$\Lambda_{Q_2}(v_-)<\Lambda_{Q_1}(u)+k<\Lambda_{Q_2}(v_+)$, hence the same
+inequalities for $\Lambda_{i,c_n}$ and $C_{c_n}$ for large $n$, which forces
+$v_{c_n}(u)\to v(u)$.  Likewise, for $u\in(0,u_{0,k})$, the strict inequality
+$\Lambda_{Q_1}(u)+k<\Lambda_{Q_2}(0^+)$ persists for large $n$, so rank $u$ is
+unmatched and $b_{1,c_n}'(u)=0$.
+
+To pass to the limit in $b_{1,c_n}(u_*)$ at a fixed $u_*\in(0,1)$, even when
+$\bar\theta_2=\infty$, choose $u_{\mathrm{hi}}\in(\max\{u_*,u_{0,k}\},1)$.  By
+monotonicity, for large $n$ every active rank $u\leq u_*$ satisfies
+$v_{c_n}(u)\leq v_{c_n}(u_{\mathrm{hi}})\leq w_*<1$, which bounds the exposure
+derivatives of Lemma~\ref{M-wild-type-uniqueness} on
+$(0,u_*]\setminus\{u_{0,k}\}$ by the integrable function $Q_2(w_*)/(1-u)$.
+Dominated convergence yields $b_{1,c_n}(u_*)\to b_{1,k}(u_*)$ on $(0,1)$, and
+symmetrically for $b_{2,c_n}$.  Bounded convergence on
+$(F_1\otimes F_2)\otimes G$ then yields $q_{c_n}[F_1,F_2]\to q(E_k)$ as the
+probability $1-c_n$ of wild types vanishes.
+
+Because $0<(1-cs)^{-1}\leq(1-s)^{-1}$, dominated convergence gives
+$C_c\to\kappa$ whenever \eqref{M-kappa-condition} converges absolutely.
+Lemma~\ref{lem:tail-criterion} shows that, when
+$\bar\theta_1=\bar\theta_2$, absolute convergence is equivalent to
+\eqref{M-eq:tail}, and that it holds in the two cases named in the lemma.
+
+\medskip\noindent
+\textbf{2. Divergent shifts and immediate concession.}  Now suppose
+$C_{c_n}\to+\infty$ and fix $v\in(0,1)$.  Any partner $u$ of $v$ satisfies
+$\Lambda_{1,c_n}(u)=\Lambda_{2,c_n}(v)-C_{c_n}\to-\infty$, so for large $n$
+either $v$ is unmatched, and concedes at zero, or its partner satisfies
+$u_{c_n}(v)\to0$ with $Q_1(0^+)=0$.  In either case
+$b_{2,c_n}(v)\leq Q_1(u_{c_n}(v))v/(1-v)\to0$, whence $q_{c_n}[F_1,F_2]\to1$.
+Conversely, at fixed $u\in(0,1)$, $\Lambda_{1,c_n}(u)+C_{c_n}\to+\infty$ forces
+$v_{c_n}(u)\to1$ and $Q_2(v_{c_n}(u))\to\bar\theta_2$, which gives
+$b_{1,c_n}(u)\to\bar\theta_2\log[1/(1-u)]$ by dominated convergence when
+$\bar\theta_2<\infty$ and $b_{1,c_n}(u)\to+\infty$ by Fatou's lemma when
+$\bar\theta_2=\infty$.  In the unperturbed limit, conceding at zero is a best
+response for every type $\theta\leq\bar\theta_2$ of party~2 against party~1's
+exposure distribution, whose survival function is $e^{-z/\bar\theta_2}$ (or $1$
+if $\bar\theta_2=\infty$), while party~1 wins at zero.  Finally, if
+$\bar\theta_2<\bar\theta_1$, then $1/Q_2(s)-1/Q_1(s)\geq
+(1/\bar\theta_2-1/\bar\theta_1)/2>0$ near one (with $1/\infty:=0$), so
+$C_c\to+\infty$.
+\end{proof}
+
+
+\emph{Selection by upper tails.}  With different distributions, convergence of
+the perturbed equilibria depends on the matching constant.  As $c\uparrow1$,
+the weight $(1-cs)^{-1}$ in the matching constant $C_c=\Lambda_{2,c}(1)-\Lambda_{1,c}(1)$ of
+Lemma~\ref{M-wild-type-uniqueness} concentrates near rank one, so the limit is
+governed by how the two upper tails compare.  The following classification
+uses the matching index $\Lambda_Q$ of \eqref{M-matching-index}.
+
+\begin{proposition}[Upper tails and equilibrium selection]\label{prop:selection}\label{cor:tail-classification}
+Let $F_1$, $F_2$, and $G$ satisfy Assumption~\ref{M-ass:regularity}.  As
+$c\uparrow1$, exactly one of the following holds.
+\begin{enumerate}
+\item[(a)] \emph{Immediate concession.}  $C_c\to+\infty$ or $C_c\to-\infty$.
+If $C_c\to+\infty$, the selected equilibrium exists, party~2 concedes
+immediately with probability one, and $q[F_1,F_2]=1$; if $C_c\to-\infty$, the
+same holds with the parties exchanged.  This case arises whenever
+$\bar\theta_1\neq\bar\theta_2$.
+\item[(b)] \emph{No selection.}  $C_c$ has no limit in $[-\infty,\infty]$.
+Then the perturbed equilibria do not converge, and no selected equilibrium
+exists.
+\item[(c)] \emph{Interior selection.}  $C_c$ converges to a finite limit
+$\kappa$.  Then the selected equilibrium exists, both parties escalate with
+positive probability, and ranks that escalate are matched by
+$\Lambda_{Q_2}(v)=\Lambda_{Q_1}(u)+\kappa$.  This case arises whenever
+$\bar\theta_1=\bar\theta_2$ and the upper tails are comparable in the sense
+of \eqref{M-eq:tail}.
+\end{enumerate}
+\end{proposition}
+
+Case~(a) includes the upper-tail effect described by \citet[p.~270]{Myatt}:
+when one party's values can exceed every value of the other, the party with
+the lower upper endpoint concedes at once in the limit, whatever the shapes of
+the two distributions.  Case~(c) is the regime in which both parties escalate with
+positive probability, although the lowest types of one party may concede
+immediately; the matching constant is then $\kappa$ of
+\eqref{M-kappa-condition} whenever that integral converges absolutely
+(Lemma~\ref{M-limit-matching}).  Case~(b) is one reason that
+Theorem~\ref{M-thm:global-peace} is stated with a $\liminf$; its proof bounds
+every limit point of $q_c[F_1,F_2]$ directly.
+
+\begin{proof}{of Proposition}{\ref{prop:selection}}
+The three cases are exhaustive and mutually exclusive: as $c\uparrow1$, $C_c$
+either converges in $[-\infty,\infty]$, to $+\infty$, to $-\infty$, or to a
+finite limit, or it has no limit there.  If $C_c\to+\infty$,
+Lemma~\ref{M-limit-matching}(b) applies along every sequence $c_n\uparrow1$, so
+the perturbed equilibria converge to the immediate-concession profile, which is
+an equilibrium of the unperturbed game with probability of peace one; the case
+$C_c\to-\infty$ is symmetric.  If $C_c\to\kappa\in\mathbb R$,
+Lemma~\ref{M-limit-matching}(a) applies along every sequence with $k=\kappa$, so
+the perturbed equilibria converge to $E_\kappa$; since $\Lambda_{Q_i}$ is finite
+on $(0,1)$, each party's escalating ranks form an interval of positive length,
+so both parties escalate with positive probability.  If $C_c$ has no limit in
+$[-\infty,\infty]$, compactness of $[-\infty,\infty]$ yields two sequences
+$c_n,c_n'\uparrow1$ along which $C_c$ converges to distinct limits
+$k\neq k'$.  By Lemma~\ref{M-limit-matching}, the perturbed equilibria converge
+along these sequences to $E_k$ and $E_{k'}$, or to an immediate-concession
+profile when a limit is infinite.  These limits differ on a set of types of
+positive probability, because the matching in \eqref{M-limit-matching-eq} is
+strictly monotone in the constant; so the perturbed equilibria do not
+converge.  Finally, Lemma~\ref{M-limit-matching}(b) shows that case~(a) arises
+whenever $\bar\theta_1\neq\bar\theta_2$, and Lemma~\ref{M-limit-matching}(a)
+shows that case~(c) arises whenever $\bar\theta_1=\bar\theta_2$ and
+\eqref{M-eq:tail} holds.
+\end{proof}
+
+Although the selected equilibrium is defined as a limit, the comparison in
+Theorem~\ref{M-thm:global-peace} also holds in the perturbed game itself once
+wild types are rare enough.
+
+\begin{remark}[Rare wild types]\label{rem:finite-c}
+Under the hypotheses of Theorem~\ref{M-thm:global-peace}, if $F_1\neq F_0$ or
+$F_2\neq F_0$, then $q_c[F_1,F_2]>q_c[F_0,F_0]$ for every $c<1$ sufficiently
+close to one.  Indeed, $q_c[F_0,F_0]\to q[F_0]$ because the matching constant
+is zero in the symmetric perturbed game (Lemma~\ref{M-limit-matching}), while
+\eqref{M-eq:global-peace} holds with strict inequality.  The threshold for $c$
+depends on the distributions.
+\end{remark}
+
+
+\section{Estimates for the local comparison}\label{app:ob}
+
+This section supplies the estimate cited in Step~2 of the proof of
+Theorem~\ref{M-onesided}(i) in Appendix~\ref{M-app:local}.  We use the notation
+of that proof: $S=1-F$, the type indices \eqref{M-os-type-indices}, the matched
+type $y_\eta$ of \eqref{M-os-type-matching}, the exposure $b_\eta$ and disaster
+integral of \eqref{M-os-disaster}, the cutoff $x_{0,\eta}$, $w_F(y)=yS(y)$,
+$a_\eta=f_\eta/S_\eta$, and $a_0=f/S$.
+
+\begin{lemma}[Dominated first variation]\label{lem:local-domination}
+Under the hypotheses of Theorem~\ref{M-onesided}(i), as $\eta\to0$,
+\begin{align*}
+&\int_{x_{0,\eta}}^{\bar\theta}
+\Bigl[w_F(y_\eta(x))f_\eta(x)e^{-b_\eta(x)}-w_F(x)f(x)e^{-\beta_F(x)}\Bigr]dx\\
+&\qquad=\eta L_0+(1-q[F])\beta_F(x_{0,\eta})+o(|\eta|),
+\end{align*}
+where $L_0$ is the interior first variation computed in Step~3 of the proof of
+Theorem~\ref{M-onesided}(i).
+\end{lemma}
+
+\begin{proof}{of Lemma}{\ref{lem:local-domination}}
+The term $(1-q[F])\beta_F(x_{0,\eta})$ is the effect of starting the
+accumulation of exposure at $x_{0,\eta}$, which lowers every later exposure by
+$\beta_F(x_{0,\eta})$; to first order it multiplies the disaster integral
+$1-q[F]$.  For the remainder, we pass $\eta\to0$ inside the integral by
+interpolating in two stages.  First hold $f_\eta$ and $a_\eta$ fixed and set
+$y_{(s)}(x):=L_F^{-1}(L_F(x)+sJ_\eta(x))$ and
+$B_s(x):=\int_{x_{0,\eta}}^x y_{(s)}(t)a_\eta(t)\,dt$ for $s\in[0,1]$ and
+$x\in(x_{0,\eta},\bar\theta)$, so $B_1=b_\eta$ and
+$y_{(s)}(x)f_\eta(x)=S_\eta(x)B_s'(x)$.  Since
+$\partial_s y_{(s)}=J_\eta\cdot y_{(s)}S(y_{(s)})/f(y_{(s)})$ and
+$\partial_x y_{(s)}\asymp[f(x)/(xS(x))]\cdot y_{(s)}S(y_{(s)})/f(y_{(s)})$,
+changing variables to $y=y_{(s)}(t)$ gives
+\begin{align*}
+|\partial_s B_s(x)|
+&\leq\int_{x_{0,\eta}}^x|\partial_s y_{(s)}(t)|a_\eta(t)\,dt\\
+&\leq C\int_{y_{(s)}(x_{0,\eta})}^{y_{(s)}(x)}
+\bigl|t_{(s)}(y)J_\eta(t_{(s)}(y))\bigr|\,dy
+\leq C'|\eta|y_{(s)}(x).
+\end{align*}
+In the difference quotient of $w_F(y_\eta)f_\eta e^{-B_1}-w_F(x)f_\eta e^{-B_0}$,
+because $w_F\leq\mu$, the upper tail above any interior $R$ of the
+$\partial_s B_s$ term is bounded uniformly in $s$ by
+$C'\mu\int_R^{\bar\theta}e^{-B_s(x)}B_s'(x)\,dx\leq C'\mu e^{-B_s(R)}\to C'\mu e^{-\beta_F(R)}$
+(which vanishes as $R\uparrow\bar\theta$), its lower tail on
+$(x_{0,\eta},R_{\mathrm{low}})$ is at most $C'\mu[1-e^{-B_s(R_{\mathrm{low}})}]$
+(which vanishes as $\eta\to0$ and then $R_{\mathrm{low}}\downarrow\underline\theta$),
+and changing variables to $y=y_{(s)}(x)$ bounds the $\partial_s w_F(y_{(s)})$
+term by $C''|w_F'(y)|$ with $\int_{\underline\theta}^{\bar\theta}|w_F'(y)|\,dy\leq2\mu$.
+Second, comparing $w_F(x)f_\eta(x)e^{-B_0(x)}$ with $w_F(x)f(x)e^{-\beta_F(x)}$,
+we have $|(f_\eta-f)/\eta|w_F e^{-B_0}\leq K\mu f\in L^1$, while
+$B_0(x)-[\beta_F(x)-\beta_F(x_{0,\eta})]=\int_{x_{0,\eta}}^x t[a_\eta(t)-a_0(t)]\,dt$
+with $|a_\eta-a_0|\leq C|\eta|a_0$ gives
+$B_0(x)\geq\frac12[\beta_F(x)-\beta_F(x_{0,\eta})]$ and a hazard-change
+remainder dominated by $C'''f(x)\beta_F(x)e^{-\beta_F(x)/2}\in L^1$ after
+separating the cutoff shift $-\beta_F(x_{0,\eta})$.
+
+
+Combining pointwise convergence on compact subintervals of
+$(\underline\theta,\bar\theta)$ with these uniform tail bounds yields the
+stated expansion, with the cutoff shift separated as above.
+\end{proof}
+
+
+\begin{lemma}[Differentiability along the reversal path]\label{lem:path-differentiability}
+Along the path \eqref{M-onesided-family}, the probability of peace
+$q_t=q[F_t,F_2]$ is continuous on $[0,1]$ and differentiable on $(0,1)$.
+\end{lemma}
+
+\begin{proof}{of Lemma}{\ref{lem:path-differentiability}}
+Along
+\eqref{M-onesided-family}, write $Q_t=F_t^{-1}$ and
+$L_t(u)=\log[v_t(u)/(1-v_t(u))]$.  For $t<1$, the density
+$f_t(x)=(1-t)+tH_{20}'(x)$ is bounded above and bounded below by $1-t>0$.
+Implicit differentiation of $F_t(Q_t(u))=u$ gives
+\[
+\partial_tQ_t(u)=-\frac{H_{20}(Q_t(u))-Q_t(u)}{f_t(Q_t(u))}.
+\]
+Because $H_{20}(x)-x$ vanishes at $0$ and $1$ with bounded derivative while
+$Q_t(u)\asymp u$ and $1-Q_t(u)\asymp1-u$, we have $Q_t(u)\geq c_0u$ and
+$|\partial_tQ_t(u)|\leq C\min\{u,1-u\}$.  Differentiating the matching equation
+therefore yields
+\[
+\partial_tL_t(u)=\int_u^1\frac{\partial_tQ_t(s)}{Q_t(s)^2(1-s)}\,ds,
+\]
+which is $O(1+|\log u|)$ near zero and $O(1-u)$ near one.  Since
+$\partial_tv_t=v_t(1-v_t)\partial_tL_t$, dominated convergence justifies
+differentiating $\mathcal Z_t(u)=\int_0^uv_t(s)/(1-s)\,ds$ and the disaster
+integral \eqref{M-disaster-eq} on $(0,1)$, and establishes continuity at $t=0$.
+At $t=1$, the bound $Q_{20}(s)\leq Q_t(s)\leq s$ for $s\geq1/2$ dominates the
+matching-shift integrand by the integrable majorant obtained for $n=20$ in the
+proof of Theorem~\ref{M-onesided}(ii) (Appendix~\ref{M-app:local}), which gives
+$q_t\to q_1$ as $t\uparrow1$ by dominated convergence.
+\end{proof}
+
+
+\section{The baseline condition}\label{app:baseline}
+
+Assumption~\ref{M-ass:shape} requires an increasing generalized failure rate,
+a condition studied by \citet{Lariviere2006}, who gives characterizations and
+families of distributions that satisfy it.  It also has a direct equilibrium
+meaning.  Since $\beta'_{F_0}(x)=xf_0(x)/[1-F_0(x)]$, it states that planned
+exposure in the symmetric baseline equilibrium is convex in the value: higher
+values accumulate exposure at a nondecreasing marginal rate.
+
+\begin{proposition}[Sufficient conditions for the baseline shape condition]\label{prop:sufficient}
+Let $F_0$ satisfy Assumption~\ref{M-ass:regularity}(a).  Assumption~\ref{M-ass:shape}
+holds if and only if $\beta_{F_0}$ is convex on
+$(\underline\theta_0,\bar\theta_0)$.  It holds whenever $f_0$ is log-concave on
+$(\underline\theta_0,\bar\theta_0)$, for every Beta distribution on
+$[0,\bar\theta_0]$ and every uniform distribution, and for every exponential,
+gamma, Weibull, lognormal, and finite-mean Pareto distribution.
+\end{proposition}
+
+Log-concavity of $f_0$ makes the hazard rate $\lambda_{F_0}$ nondecreasing,
+which already implies the condition.  Multiplying the hazard rate by $x$
+extends the condition to U-shaped Beta distributions, gamma distributions with
+shape below one, and heavy-tailed distributions whose hazard rates fall at high
+values.  Starting distributions whose values cluster in separated modes,
+with little probability between them, can violate both
+Assumption~\ref{M-ass:shape} and the weaker condition below; whether
+Theorem~\ref{M-thm:global-peace} extends to such distributions is an open
+question.
+\begin{proof}{of Proposition}{\ref{prop:sufficient}}
+Since $\beta_{F_0}'(x)=x\lambda_{F_0}(x)$ on $(\underline\theta_0,\bar\theta_0)$,
+Assumption~\ref{M-ass:shape} holds if and only if $\beta_{F_0}'$ is nondecreasing,
+that is, if and only if $\beta_{F_0}$ is convex.  We verify directly that
+$x\lambda_{F_0}(x)$ is nondecreasing for log-concave densities and for each
+parametric family.  Write $f=f_0$, $S_F=1-F_0$, and $\lambda_F=f/S_F$.  If $f$ is
+log-concave on $(\underline\theta_0,\bar\theta_0)$, then for every $y\geq0$,
+$f(x+y)/f(x)$ is nonincreasing in $x$, so
+$S_F(x)/f(x)=\int_0^{\bar\theta_0-x}[f(x+y)/f(x)]\,dy$ is nonincreasing; hence
+$\lambda_F(x)$ and $x\lambda_F(x)$ are nondecreasing on
+$(\underline\theta_0,\bar\theta_0)$.  Uniform distributions on
+$[\underline\theta_0,\bar\theta_0]$ and exponential distributions have
+log-concave densities.  For any gamma distribution with shape $a>0$ and scale
+$\theta>0$, $Y=\log X$ has density proportional to $\exp(ay-e^y/\theta)$, which
+is log-concave on $\mathbb R$, so its hazard rate $\lambda_Y(\log x)=x\lambda_F(x)$
+is nondecreasing for all $a>0$.
+
+For a $\mathrm{Beta}(a,b)$ distribution on $[0,\bar\theta_0]$ ($a,b>0$),
+rescaling to $[0,1]$ leaves $x\lambda_F(x)$ unchanged and gives
+$x\lambda_F(x)=x^a(1-x)^{b-1}/\int_x^1y^{a-1}(1-y)^{b-1}\,dy$.  If $b\leq1$, the
+numerator increases and the denominator decreases with $x$.  If $b>1$,
+substituting $y=xv$ gives
+$[x\lambda_F(x)]^{-1}=\int_1^{1/x}v^{a-1}[(1-xv)/(1-x)]^{b-1}\,dv$, whose upper
+limit and positive integrand both decrease with $x$.  Finally,
+$x\lambda_F(x)=k(x/s)^k$ for the Weibull distribution with shape $k$ and scale
+$s$; it equals $\sigma^{-1}$ times the standard normal hazard rate at
+$(\log x-m)/\sigma$ for the lognormal distribution with parameters $m$ and
+$\sigma$; and it equals the constant tail index $\alpha$ on
+$(\underline\theta_0,\infty)$ for the Pareto distribution with index
+$\alpha>1$, which is the range in which the mean is finite.  All are
+nondecreasing.
+\end{proof}
+
+\emph{A weaker baseline condition.}  Step~3 of the proof of
+Theorem~\ref{M-thm:global-peace} is the only place where the proof uses
+Assumption~\ref{M-ass:shape}, and it uses the assumption only through the
+concavity of $t\mapsto\log M_{F_0}(1-e^{-t})$ on $(0,\infty)$.  By the
+computation in that step, this concavity is equivalent to the requirement that
+the elasticity $xS_0(x)/\int_0^xS_0(y)\,dy$ of the capped mean
+$E[\min\{\theta,x\}]=\int_0^xS_0(y)\,dy$ be nonincreasing.
+Theorem~\ref{M-thm:global-peace} and Proposition~\ref{cor:asym-exposure}(ii)
+therefore remain valid under this weaker condition.
+
+
+\section{Exposure comparisons and local refinements}\label{app:exposure}
+
+\emph{The symmetric exposure ordering.}  Lemma~\ref{M-lem:integrated-quantile}
+orders the whole distribution of exposure at the first concession.  Let $F^0$
+and $F^1$ satisfy Assumption~\ref{M-ass:regularity}(a), and let $F^1$ be a
+mean-preserving spread of $F^0$.  As in the proof of Theorem~\ref{M-thm:info}(i),
+Lemma~\ref{M-lem:integrated-quantile} with $F=F^1$ and $\hat F=F^0$ gives, for
+every continuously differentiable, decreasing, convex function $\Phi$ on
+$[0,\infty)$,
+\begin{equation}\label{mps-dcx}
+E[\Phi(Z_{F^1})]\geq E[\Phi(Z_{F^0})],
+\end{equation}
+strictly if $F^1\neq F^0$ and $\Phi'<0$ everywhere.  The choice
+$\Phi(z)=e^{-z}$ gives Theorem~\ref{M-thm:info}(i), and the choice $\Phi(z)=-z$
+shows that better information lowers expected planned exposure at the first
+concession.  The increase in the probability of peace is thus one consequence
+of a broader improvement in the distribution of exposure.
+
+Several notions of exposure should be kept apart.  A party's
+\emph{individual} expected planned exposure is unchanged by information: by
+Fubini's theorem, $E[\beta_F(\theta)]=E[\theta]$.  What falls is planned
+exposure \emph{at the first concession}, $Z_F$.  Better information leaves the
+parties' average caution unchanged and brings the first concession forward.
+\emph{Realized} exposure, the hazard actually accumulated before the
+confrontation ends, is $\min\{Z_F,H(T)\}$; because $H(T)$ is a unit exponential
+variable independent of $Z_F$, its expectation is $1-q[F]$.  \emph{Physical}
+escalation $E[\min\{a_1,a_2,T\}]$ depends on $G$.  When the disaster hazard
+rate $\lambda_G$ is nondecreasing, so that continued confrontation becomes
+increasingly dangerous, $H^{-1}$ is concave, and integrating out $H(T)$ and
+applying \eqref{mps-dcx} (by monotone approximation at zero if
+$\lambda_G(0^+)=0$) shows that better information also lowers expected physical
+escalation.
+
+\emph{Expected dissipation.}  Fubini's theorem gives
+\[
+E[Z_F]=2\int_0^1(1-u)\mathcal Z_Q(u)\,du
+=\int_0^1(1-v)Q(v)\,dv
+=\frac12E[\theta_{(1)}],
+\]
+where $\theta_{(1)}=\min\{\theta_1,\theta_2\}$.  In the standard symmetric
+private-value war of attrition with linear costs, in which each bidder pays the
+elapsed time and the bidder with the higher value wins, the equilibrium bid
+function is $\beta_F$ \citep{w-o-a-all-pay,BulowKlemperer}; $Z_F$ is the time at
+which the contest ends, and total dissipation is $2Z_F$.  The identity
+$2E[Z_F]=E[\theta_{(1)}]$ is the standard expected-dissipation identity, and a
+mean-preserving spread lowers it, which is the linear case $\Phi(z)=-z$ of
+\eqref{mps-dcx}.
+
+\emph{Unequal learning.}  The same distinctions apply when the parties learn
+unequally.  Let $Z_{12}$ denote planned exposure at the first concession in
+the selected equilibrium, that is, the smaller of the two parties' planned
+exposures $H(a_1)$ and $H(a_2)$.
+
+\begin{proposition}[Asymmetric planned-exposure ordering]\label{cor:asym-exposure}
+Let $F_0$, $F_1$, and $F_2$ satisfy Assumption~\ref{M-ass:regularity}(a), let
+$F_1$ and $F_2$ be mean-preserving spreads of $F_0$, and suppose that the
+selected equilibrium exists.
+\begin{enumerate}
+\item[(i)] Expected planned exposure at the first concession falls, without
+any shape condition: $E[Z_{12}]\leq E[Z_{F_0}]$, strictly if $F_1\neq F_0$ or
+$F_2\neq F_0$.
+\item[(ii)] If, in addition, $F_0$ satisfies Assumption~\ref{M-ass:shape}, then
+$E[\Phi(Z_{12})]\geq E[\Phi(Z_{F_0})]$ for every continuously differentiable,
+decreasing, convex function $\Phi$ on $[0,\infty)$, strictly if $F_1\neq F_0$
+or $F_2\neq F_0$ and $\Phi'<0$ everywhere.
+\end{enumerate}
+\end{proposition}
+
+Part~(i) needs no shape condition: expected exposure is a quadratic form
+along the matching index, and the Cauchy--Schwarz inequality ranks it
+directly.  As in the symmetric case, part~(ii) implies that unequal
+improvements lower expected physical escalation whenever $\lambda_G$ is
+nondecreasing.
+\begin{proof}{of Proposition}{\ref{cor:asym-exposure}}
+Mean exposure in part~(i) is a quadratic form along the common index $\xi$, so
+the Cauchy--Schwarz inequality ranks it directly, without
+Assumption~\ref{M-ass:shape}; part~(ii) applies
+Lemma~\ref{M-lem:integrated-quantile} to the auxiliary distribution of the proof
+of Theorem~\ref{M-thm:global-peace}.
+
+For part~(i), set $A_i=\int_0^1Q_i(u)(1-u)\,du=\int_0^1M_i(u)\,du$.  For every
+admissible $k$, and in particular in case~(c) of
+Proposition~\ref{prop:selection}, Tonelli's theorem and $u_i'=x_i(1-u_i)$ in
+$E_k$ give
+\[
+E[Z_{12}]=\int_{-\infty}^{\bar\xi}(1-u_1(\xi))(1-u_2(\xi))b'(\xi)\,d\xi
+=\int_{-\infty}^{\bar\xi}u_1'(\xi)u_2'(\xi)\,d\xi.
+\]
+Since $\int_{-\infty}^{\bar\xi}u_i'(\xi)^2\,d\xi=\int_0^1Q_i(u)(1-u)\,du=A_i$,
+the Cauchy--Schwarz inequality and $M_i\leq M_0$ give
+$E[Z_{12}]\leq\sqrt{A_1A_2}\leq A_0=E[Z_{F_0}]$, strictly if $F_1\neq F_0$ or
+$F_2\neq F_0$, because then $M_i<M_0$ on an open interval and $A_i<A_0$.  In
+case~(a), $E[Z_{12}]=0<A_0=E[Z_{F_0}]$.
+
+For part~(ii), under Assumption~\ref{M-ass:shape}, in case~(c) Steps~1--3 of the
+proof of Theorem~\ref{M-thm:global-peace} show that $Z_{12}$ has the same
+distribution as $Z_{\widetilde F}$ in $E_\kappa$, with
+$M_{\widetilde F}\leq M_0$, so Lemma~\ref{M-lem:integrated-quantile} yields
+$E[\Phi(Z_{12})]\geq E[\Phi(Z_{F_0})]$, strictly when $\Phi'<0$ and
+$F_1\neq F_0$ or $F_2\neq F_0$.  In case~(a), $Z_{12}=0$ almost surely and
+$\Phi(0)\geq E[\Phi(Z_{F_0})]$, strictly if $\Phi'<0$, since
+$P(Z_{F_0}>0)>0$.
+\end{proof}
+
+\emph{Local refinements.}  The expansion \eqref{M-first-variation-final} in the
+proof of Theorem~\ref{M-onesided}(i) also compares one-sided and two-sided
+improvements and describes small contractions.
+
+\begin{lemma}[First-order comparison of one-sided and two-sided effects]
+\label{onesided-half}
+Under the conditions of part~(i) of Theorem~\ref{M-onesided}, write
+$D(x)=\int_{\underline\theta}^x\delta(z)\,dz$.  If $\underline\theta=0$, then
+$q(\eta):=q[F_\eta,F]$ is differentiable at zero and
+\begin{equation}\label{onesided-half-identity}
+\left.\frac{d}{d\eta}q[F_\eta,F]\right|_{\eta=0}
+=\frac12\left.\frac{d}{d\eta}q[F_\eta,F_\eta]\right|_{\eta=0}.
+\end{equation}
+For general $\underline\theta\geq0$, the right-hand derivative $q'_+(0)$ exists
+and satisfies
+\begin{equation}\label{onesided-half-general}
+\begin{aligned}
+q'_+(0)
+&=\frac12\left.\frac{d}{d\eta}q[F_\eta,F_\eta]\right|_{\eta=0}
++\mathbf 1_{\{\underline\theta>0\}}\frac{\underline\theta^2}{2}q[F]
+\left|\int_{\underline\theta}^{\bar\theta}\frac{D(x)}{x^2 S_F(x)}\,dx\right|\\
+&\geq\frac12\left.\frac{d}{d\eta}q[F_\eta,F_\eta]\right|_{\eta=0},
+\end{aligned}
+\end{equation}
+where the two-sided derivative of the symmetric probability of peace
+$q[F_\eta,F_\eta]$ at $\eta=0$ exists and is positive.
+\end{lemma}
+
+\begin{proof}{of Lemma}{\ref{onesided-half}}
+We compute the derivative of the symmetric peace probability $q[F_\eta,F_\eta]$
+at $\eta=0$ in the same type coordinates and compare it with
+\eqref{M-first-variation-final}.  Retaining $D$, $S_\eta$, $\beta_F$, and
+$\Theta_F$ from the proof of Theorem~\ref{M-onesided}(i), we have
+\[
+q[F_\eta,F_\eta]
+=2\int_{\underline\theta}^{\bar\theta}S_\eta(x)f_\eta(x)e^{-\beta_{F_\eta}(x)}\,dx,
+\qquad
+\beta_{F_\eta}(x)=\int_{\underline\theta}^x\frac{tf_\eta(t)}{S_\eta(t)}\,dt.
+\]
+Since $|\partial_\eta[tf_\eta(t)/S_\eta(t)]|\leq Ctf(t)/S(t)$, we obtain
+$|\partial_\eta\beta_{F_\eta}(x)|\leq C\beta_F(x)$, and hence
+$|S_\eta f_\eta\partial_\eta e^{-\beta_{F_\eta}}|
+\leq Cf(x)\beta_F(x)e^{-\beta_F(x)/2}\leq C'f(x)$,
+while $|\partial_\eta(S_\eta f_\eta)|\leq C''f(x)$.  Dominated convergence
+justifies differentiating under the integral at $\eta=0$.  Using
+$\left.\partial_\eta(f_\eta/S_\eta)\right|_0=d'(x)$, integrating
+$\int_{\underline\theta}^x td'(t)\,dt=xd(x)-\int_{\underline\theta}^x d(t)\,dt$,
+and integrating the $\delta=D'$ term by parts gives
+\[
+\left.\frac{d}{d\eta}q[F_\eta,F_\eta]\right|_{\eta=0}
+=2\int_{\underline\theta}^{\bar\theta}\frac{D(x)\Theta_F(x)}{S(x)}\,dx.
+\]
+The last step of the proof of Theorem~\ref{M-onesided}(i) shows that this
+integral is positive.
+Comparing with \eqref{M-first-variation-final} yields \eqref{onesided-half-identity}
+and \eqref{onesided-half-general}.
+\end{proof}
+
+\begin{remark}[Less information near symmetry]\label{rem:onesided-reverse}
+When $\underline\theta=0$, \eqref{M-first-variation-final} gives the same positive
+two-sided derivative $q'(0)$ for either sign of $\eta$, so $q(\eta)<q(0)=q[F]$
+for small $\eta<0$, when $F_\eta$ is a mean-preserving contraction of $F$.  When
+$\underline\theta>0$, the immediate-concession term in
+\eqref{onesided-half-general} enters with $|\eta|$, so the left-hand derivative
+at $\eta=0$ equals half the symmetric derivative minus that term.  A small
+contraction therefore lowers peace when half the symmetric derivative exceeds
+the boundary term, and raises peace when the boundary term is larger.  The
+second case occurs: for $F$ uniform on $[2,3]$ and
+$\delta(x)=6(x-2)-24(x-2)^2+20(x-2)^3$, the distribution $F_\eta$ is a
+mean-preserving spread of $F$ for small $\eta>0$, and small contractions
+$\eta<0$ raise the probability of peace.  The formal package proves this
+example; numerically, the boundary term is about $0.026$ and half the symmetric
+derivative about $0.002$.
+\end{remark}
+
+\section{Bounds, benchmarks, and further examples}\label{app:oe}
+
+
+\emph{Bounds.}  The quantile formula \eqref{M-peace1} is well defined for every
+distribution on $[0,\infty)$ with a finite mean, including distributions with
+atoms.  We use this extension, which we continue to denote by $q[F]$, to state
+bounds.
+
+\begin{proposition}[Bounds on the probability of peace]\label{maxminsp}
+Suppose that posterior values lie in a bounded interval
+$[\underline\theta,\bar\theta]$, with $0\leq\underline\theta<\bar\theta<\infty$,
+and have mean $\mu$, and write
+\[
+\pi=\frac{\mu-\underline\theta}{\bar\theta-\underline\theta}.
+\]
+Across all such distributions, the probability of peace given by
+\eqref{M-peace1} satisfies
+\[
+\frac{2}{2+\mu}
+\leq q[F]\leq
+\bigl(1-\pi^{2+\underline\theta}\bigr)\frac{2}{2+\underline\theta}
++\pi^{2+\underline\theta}\frac{2}{2+\bar\theta}.
+\]
+For distributions satisfying Assumption~\ref{M-ass:regularity}(a), $q[F]$ is the
+equilibrium probability of peace.
+\end{proposition}
+
+The lower bound is attained by the point mass at $\mu$, the minimum in the
+convex order, and the upper bound by the distribution that places probability
+$1-\pi$ on $\underline\theta$ and $\pi$ on $\bar\theta$, the maximum.  These
+extreme distributions have atoms, and the quantile argument behind
+Theorem~\ref{M-thm:info} applies to them directly.  With $\underline\theta=0$, the
+upper bound simplifies to $1-\mu^2/[\bar\theta(2+\bar\theta)]$.
+
+How close can peace come to certainty when high values become arbitrarily
+large?  Since $Q(u)\geq\underline\theta$, equation \eqref{M-peace1} implies
+\begin{equation}\label{lower-support-bound}
+q[F]\leq2\int_0^1(1-u)^{1+\underline\theta}\,du=\frac{2}{2+\underline\theta},
+\end{equation}
+the probability of peace when every value equals the lowest one.  Holding
+$\underline\theta$ and $\mu$ fixed and letting the upper endpoint grow, the
+upper bound in Proposition~\ref{maxminsp} converges to this ceiling:
+\[
+\lim_{\bar\theta\to\infty}
+\sup_{\substack{\operatorname{supp}(F)\subseteq[\underline\theta,\bar\theta]\\ E_F[\theta]=\mu}}
+q[F]=\frac{2}{2+\underline\theta}.
+\]
+If $\underline\theta=0$, peace can therefore come arbitrarily close to
+certainty: with probability approaching one, at least one party has zero value
+and concedes at once.  The ceiling is approached by placing almost all
+probability on the lowest value and a vanishing probability on a very high
+value that preserves the mean; unless $\mu=\underline\theta$, it is a supremum that no
+distribution attains.
+\begin{proof}{of Proposition}{\ref{maxminsp}}
+We place any distribution on $[\underline\theta,\bar\theta]$ with mean $\mu$
+between the point mass at $\mu$ and the two-point distribution on
+$\{\underline\theta,\bar\theta\}$ in the integrated-quantile order, and then
+evaluate \eqref{M-peace1} at the two extremes.
+
+Among distributions on $[\underline\theta,\bar\theta]$ with mean $\mu$, the
+minimum in the convex order is the point mass at $\mu$, and the maximum places
+probability $1-\pi=(\bar\theta-\mu)/(\bar\theta-\underline\theta)$ on
+$\underline\theta$ and $\pi=(\mu-\underline\theta)/(\bar\theta-\underline\theta)$
+on $\bar\theta$.  Equivalently, the integrated quantile function of any such
+distribution lies between those of the two extremes.  These extremes have
+atoms, but Lemma~\ref{M-lem:integrated-quantile} allows atoms, so applying it
+with $\Phi(z)=e^{-z}$ identifies them as the minimizer and the maximizer of
+\eqref{M-peace1}.  For distributions satisfying Assumption~\ref{M-ass:regularity}(a),
+\eqref{M-peace1} is the equilibrium probability of peace by Lemma~\ref{M-FOC}.
+
+For the point mass, the quantile function is identically $\mu$, so
+\eqref{M-peace1} gives
+\[
+q[F]=2\int_0^1(1-u)^{1+\mu}\,du=\frac{2}{2+\mu}.
+\]
+If $\mu$ equals either endpoint of the interval, the point mass is the only
+admissible distribution, and both bounds follow from this calculation.
+Otherwise $0<\pi<1$, and the quantile function of the two-point distribution
+equals $\underline\theta$ on $[0,1-\pi)$ and $\bar\theta$ on $[1-\pi,1]$.
+Equation \eqref{M-peace1} then gives
+\begin{align*}
+q[F]
+&=2\int_0^{1-\pi}(1-u)^{1+\underline\theta}\,du
++2\pi^{\underline\theta-\bar\theta}\int_{1-\pi}^1(1-u)^{1+\bar\theta}\,du\\
+&=\bigl(1-\pi^{2+\underline\theta}\bigr)\frac{2}{2+\underline\theta}
++\pi^{2+\underline\theta}\frac{2}{2+\bar\theta},
+\end{align*}
+which is the stated upper bound.
+
+For the limit stated above, hold $\underline\theta$ and $\mu$
+fixed.  As $\bar\theta\to\infty$,
+$\pi=(\mu-\underline\theta)/(\bar\theta-\underline\theta)\to0$, and the last
+display converges to $2/(2+\underline\theta)$.  The two-point distributions
+attain the bound for every finite $\bar\theta$ and thus approach this limit.  If
+$\mu>\underline\theta$, attaining the limit itself would require zero
+probability above $\underline\theta$, which is inconsistent with the mean.
+\end{proof}
+
+\emph{Fixed priors.}  The bounds range over all distributions with the given
+support and mean, including distributions that no signal about a given prior
+can generate.  For a fixed prior, the feasible distributions of posterior
+values are its mean-preserving contractions, from the point mass at the prior
+mean (no information) to the prior itself (full information).  For a benefit
+uniform on $[0,B]$, the full-information values in Table~\ref{M-tab:peace} stay
+below the upper bound of Proposition~\ref{maxminsp}: at $B=1$ the probability
+of peace under full information is $0.873$, against a bound of $0.917$, and at
+$B=10$ it is $0.533$, against $0.792$.  The bound is attained only by two-point
+distributions of posterior values, which no signal about a uniform benefit can
+generate.
+
+
+\emph{No information with unequal means.}  The proof of
+Corollary~\ref{M-cor:noinfo} does not use equal means.
+
+\begin{proposition}[Unequal means]\label{cor:noinfo-general}
+Let $F_1$, $F_2$, and $G$ satisfy Assumption~\ref{M-ass:regularity}, and let
+$\mu_i$ be the mean of $F_i$.  Then
+\[
+\liminf_{c\uparrow1}q_c[F_1,F_2]>\frac{2}{2+\sqrt{\mu_1\mu_2}}.
+\]
+\end{proposition}
+
+\begin{proof}{of Proposition}{\ref{cor:noinfo-general}}
+Repeat the proof of Corollary~\ref{M-cor:noinfo} with $\mu$ replaced by
+$m=\sqrt{\mu_1\mu_2}$.  The Cauchy--Schwarz bound \eqref{M-eq:CS-bound} gives
+$M_{\widetilde F}(1)\leq m$, so that $M_{\widetilde F}(u)\leq mu$, and
+Lemma~\ref{M-lem:integrated-quantile} then gives $q(E_k)>2/(2+m)$ for every
+admissible $k$.
+\end{proof}
+
+With unequal means, $2/(2+\sqrt{\mu_1\mu_2})$ is a benchmark: two uninformed
+parties with different constant values $\mu_1\neq\mu_2$ face a different
+mixed-strategy game, and we do not compute its probability of peace.  The
+proposition covers regular distributions however concentrated around the prior
+means, and so covers parties that are almost uninformed.
+
+
+\emph{Covert information.}  Theorem~\ref{M-thm:info} compares equilibria in
+which the improvement in precision is commonly understood.  The comparison can
+reverse when one party's improvement is hidden and its opponent does not
+adjust.  Let both parties' baseline posterior values be uniform on $[0,1]$, so
+that both use the baseline strategy $\tau_0=H^{-1}\circ\beta_{F^0}$ with
+$F^0(x)=x$.  Suppose party~1 privately observes an additional signal that
+spreads its posterior value, while party~2 continues to believe that party~1's
+values are uniform and keeps using $\tau_0$.  A party's interim payoff depends
+only on its opponent's distribution and strategy, so $\tau_0$ remains every type's interim best response given these beliefs,
+evaluated at the new posterior value.  A party of value $x$ facing an opponent
+who follows $\tau_0$ generates peace with probability
+\[
+p(x)=E\bigl[e^{-\beta_{F^0}(\min\{x,\theta_2\})}\bigr],
+\qquad
+p''(x)=-(1-x-x^2)e^x<0\quad\text{for }x<\tfrac{\sqrt5-1}{2}.
+\]
+Hence a covert mean-preserving spread of party~1's value confined to
+$[0,(\sqrt5-1)/2)$ strictly lowers the probability of peace.  The comparison
+holds party~2's beliefs fixed and describes a single covert improvement,
+outside any equilibrium model of covert acquisition.  The covert learner itself cannot lose: its interim payoff from
+any given concession level is affine in its own value, so its maximal interim
+payoff is convex in the value, and a mean-preserving spread weakly raises its
+expected payoff.
+
+\emph{Stakes and the normalization of payoffs.}  \citet[Proposition~4]{N1}
+gives a comparison complementary to Proposition~\ref{M-FOD}.  He normalizes
+the payoffs from victory and disaster to $1$ and $0$, so that conceding gives
+$1-X$, where, in our notation,
+\[
+X=\frac{\theta}{1+\theta},
+\]
+and he shows that, in a symmetric equilibrium, a first-order shift of the
+distribution of $X$ toward lower costs raises both countries' expected
+utilities.  His proof compares the optimized payoff of a fixed type as the
+common distribution changes \citep[pp.~27 and 29--30]{N1}.  Let $V_F(\theta)$
+be the interim payoff of type $\theta$ in the selected symmetric equilibrium
+under $F$, in our units, and let $V^*_F(X)$ be the same payoff in Nalebuff's
+units, as a function of the type's cost-benefit index.  Dividing all of a
+type's payoffs by $1+\theta$ gives
+\[
+V_F(\theta)=(1+\theta)\,V^*_F\!\left(\frac{\theta}{1+\theta}\right),
+\qquad
+\overline U[F]=E_F\!\left[(1+\theta)\,V^*_F\!\left(\frac{\theta}{1+\theta}\right)\right].
+\]
+For a fixed type the factor $1+\theta$ is constant, so Nalebuff's ranking holds
+type by type in our units: a first-order increase in the distribution of
+benefits weakly lowers every type's interim payoff.  Ex-ante utility also
+averages over the distribution of benefits, which moves toward larger prizes,
+so the interim ranking does not determine it.  Proposition~\ref{M-FOD}(ii)
+gives a first-order increase that lowers each party's utility.  Changing both
+parties' benefits from uniform on $[0,1]$ to uniform on $[0,2]$ lowers the
+probability of peace from $4e-10\approx0.873$ to $(3e^2-19)/4\approx0.792$ and
+raises each party's utility from $3e-7\approx1.155$ to
+$(3e^2-17)/4\approx1.292$.  In these units, first-order increases in benefits
+have no universal effect on ex-ante utility.
+
+\emph{Information about the cost of disaster.}  Maintain independence across
+parties and from the disaster threshold.  If a party's primitive payoffs
+$D_i<L_i<W_i$ under disaster, concession, and victory are uncertain and have
+finite expectations, condition on its signal before normalizing.  Subtracting
+$E[D_i\mid s_i]$ and dividing
+by $E[L_i-D_i\mid s_i]>0$ gives the effective posterior value
+\[
+\theta_i=\frac{E[W_i-L_i\mid s_i]}{E[L_i-D_i\mid s_i]}.
+\]
+Our model holds the disaster loss fixed and studies information about the net
+benefit.  If instead the net benefit $b>0$ is fixed and only the disaster loss
+$C>0$ is uncertain, the effective type is $b/E[C\mid s_i]$.  A Blackwell
+improvement spreads the posterior expected loss in the convex order, so
+convexity of the reciprocal weakly raises the mean effective type whenever the
+relevant expectations are finite.  The change need not be a mean-preserving
+spread of effective types, so our information comparison does not apply
+directly.
+
+\emph{Negative values.}  If prevailing could be worth less than conceding,
+types with negative values would concede at once, peace would depend only on
+$\max\{\theta_i,0\}$, and a mean-preserving spread could raise the effective
+stakes.  For example, moving both parties' posterior values from the uniform
+distribution on $[-1,1]$ to the uniform distribution on $[-2,2]$ lowers the
+probability of peace from $e-7/4\approx0.968$ to $(3e^2-7)/16\approx0.948$.
+
+\emph{Certain peace under unequal learning.}  For a benefit uniform on $[0,B]$,
+suppose one party is fully informed and the other's posterior distribution has
+an upper support endpoint strictly below $B$.  By
+Lemma~\ref{M-limit-matching}(b), the less informed party concedes immediately in
+the selected equilibrium, so peace is certain, the fully informed party always
+prevails, and aggregate welfare is $2+B/2$.  Under symmetric full information,
+\eqref{M-utility-quantile} with $Q(u)=Bu$ gives aggregate welfare
+$6e-14\approx2.31$ at $B=1$ and approximately $4.20$ at $B=10$, against $2.5$
+and $7$.
+
+
+\section{Numerical computations and formal verification}\label{app:numerics}
+
+\emph{Reproduction.}  The script \texttt{scripts/reproduce\_figure1.py}
+computes the probability of peace and the equilibrium rank matching along the
+path \eqref{M-onesided-family}.  It evaluates the matching constant, the rank
+matching, and the disaster integral of Lemma~\ref{M-disaster-formula} by
+quadrature in logarithmic coordinates, produces Figure~\ref{M-fig:onesided-peace}
+of the paper and Figure~\ref{fig:onesided-matching} below, and prints the
+benchmark values along the path reported in this section:
+\begin{verbatim}
+python3 scripts/reproduce_figure1.py \
+    --save-peace figures/onesided-peace-path.png \
+    --save-matching figures/onesided-rank-matching.png
+\end{verbatim}
+The companion script \texttt{scripts/reproduce\_tables.py} evaluates the
+other numerical values in the paper from the formulas established in the text
+and prints each with its rounding:
+\begin{verbatim}
+python3 scripts/reproduce_tables.py
+\end{verbatim}
+
+\emph{Exact and numerical values.}  Values written as closed-form expressions,
+such as $4e-10$, $(9-e^2)/2$, $3e-7$, and $(3e^2-17)/4$, are exact; their
+decimals are rounded.  The following values are computed numerically:
+the full-information value in Table~\ref{M-tab:peace} for $B=10$, obtained by
+quadrature of \eqref{M-peace1} (for $B=2$ it equals $(3e^2-19)/4$); the baseline
+values in Table~\ref{M-tab:welfare}; the utility under $F^1$ in
+Table~\ref{M-tab:stakes}; the symmetric full-information welfare at $B=10$ in
+Section~\ref{M-sec:asym-welfare} and Section~\ref{app:oe}; the boundary term and the symmetric derivative in
+Remark~\ref{rem:onesided-reverse}; and the values along the path in
+Figure~\ref{M-fig:onesided-peace} and below.  Every inequality used in a proof
+is established analytically; numerical agreement is reported as an
+illustration.
+
+Figure~\ref{M-fig:onesided-peace} in Section~\ref{M-sec:mech-peace} plots
+$q_t$ along the path.  Appendix~\ref{M-app:local} shows analytically that
+$q_1\geq19/20-10e^{-10}>0.94$; numerically, $q_1\approx0.999987$.  As party~1's
+information improves, the probability of peace falls, first to $q_0$ near
+$t\approx0.544$ and then to a local minimum of about $0.8696$ near
+$t\approx0.306$, before rising to $q_0$ at full information.  These values are
+numerical; the proof of Theorem~\ref{M-onesided}(ii) uses only the analytical
+bound and an interior reversal.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\textwidth]{onesided-rank-matching.png}
+\caption{Equilibrium rank matching along \eqref{M-onesided-family}: the rank
+$v_t(u)$ of party~2 that concedes at the same exposure as party~1's rank $u$,
+at full information ($t=0$), at the local minimum of $q_t$ ($t\approx0.306$),
+and at the most garbled point ($t=1$).}
+\label{fig:onesided-matching}
+\end{figure}
+
+Figure~\ref{fig:onesided-matching} shows the matching behind these outcomes.
+At $t=0$, $f_0=1$, the garbling direction $H_{20}'(x)-1$ is bounded, and
+$\underline\theta=0$, so a small garbling initially lowers peace, as
+Remark~\ref{rem:onesided-reverse} predicts, before further garbling raises it.
+At $t=1$, the matching constant is $\kappa_{20}\approx-18.653$, which pairs
+party~1's $99$th percentile with rank $v_1(0.99)\approx1.26\times10^{-5}$ of
+party~2, keeps party~1's planned exposure below $7\times10^{-6}$ across its
+lower $99\%$ of types, and raises peace to $q_1\approx0.999987$, whereas a
+constant posterior value $1/2$ on both sides would give $0.8$.  Because
+$H_{20}'$ vanishes at $0$ and $1$, the relative-density bound in
+Theorem~\ref{M-onesided}(ii) holds along the path only at interior points
+$t<1$, which is where the proof locates the reversal.
+
+\emph{Formal verification.}  The Lean~4/Mathlib package in \texttt{Lean/}
+(Mathlib v4.33.1) states the paper's results as formal specifications in
+\texttt{Escalation/PaperInterface.lean} and proves them in
+\texttt{Escalation/ProofInterface.lean}; \texttt{\#print axioms} reports only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} for every
+certified theorem.  The package states the game and the information
+comparisons in terms of distributions of posterior values; for
+Theorem~\ref{M-onesided}(ii) it also models the signals, as Markov kernels, and
+compares them in Blackwell's order.  Two bridge statements connect its
+definitions to Section~\ref{M-sec:outcomes}:
+\texttt{symmetricPeaceIsLimitSpec} shows that the probability of peace at the
+selected symmetric strategy equals $\lim_{c\uparrow1}q_c[F,F]$, and
+\texttt{nontrivialComparisonIffNeSpec} shows that two distributions differ
+exactly when their quantile functions differ on a set of positive measure.
+The correspondence is as follows.
+\begingroup\raggedright
+\begin{itemize}
+\item Theorem~\ref{M-thm:info}: \texttt{thmInformationPeaceAndWelfareSpec}.
+\item Theorem~\ref{M-thm:global-peace}: \texttt{thmGlobalPeaceSpec}.
+\item Theorem~\ref{M-onesided}: \texttt{thmLocalOnesidedAndReversalSpec}.  For
+part~(i), the formal statement requires each perturbed distribution to be a
+probability distribution, which implies the condition $\int\delta=0$ of
+Assumption~\ref{M-ass:onesided-regularity}; Lemma~\ref{onesided-half} and
+Remark~\ref{rem:onesided-reverse} are stated in the same way.  For
+part~(ii), the formal proof garbles a uniform benefit with a polynomial family
+of Markov kernels; the printed proof uses the path \eqref{M-onesided-family}.
+\item Proposition~\ref{M-prop:equilibrium}:
+\texttt{propEquilibriumAndSelectionSpec}, which also shows that setting the
+actions of the lowest types to zero preserves equilibrium, the probability of
+peace, and both utilities.
+\item Observation~\ref{M-indie}: \texttt{obsTechnologyNeutralitySpec}, which also
+identifies $q[F]$ with the quantile formula \eqref{M-peace1}.
+\item Proposition~\ref{M-prop:asym-welfare}: \texttt{propAsymWelfareCanFallSpec}.
+\item Proposition~\ref{M-FOD}: \texttt{propHigherStakesSpec}, the conjunction of
+part~(i), \texttt{propHigherStakesLowerPeaceSpec}, and part~(ii) for the named
+distributions, \texttt{propHigherStakesExampleSpec}.
+\item Corollary~\ref{M-cor:noinfo}: \texttt{corAnyInfoBeatsNoneEqualMeansSpec}.
+\item Lemmas~\ref{M-wild-type-uniqueness} and~\ref{M-FOC}:
+\texttt{propPerturbedEquilibriumUniquenessSpec} and
+\texttt{propSelectedSymmetricEquilibriumSpec}.
+\item Lemmas~\ref{M-limit-matching}, \ref{M-disaster-formula},
+and~\ref{M-lem:integrated-quantile}: \texttt{lemmaLimitMatchingSpec},
+\texttt{lemmaDisasterFormulaSpec}, and
+\texttt{lemmaIntegratedQuantileComparisonSpec}.
+\item Lemma~\ref{lem:tail-criterion}, Proposition~\ref{prop:selection}, and
+Remark~\ref{rem:finite-c}: \texttt{lemmaComparableTailsSpec},
+\texttt{propUpperTailSelectionSpec}, and \texttt{remRareWildTypesSpec}.
+\item Proposition~\ref{prop:sufficient}:
+\texttt{propSufficientShapeConditionsSpec}.
+\item The ordering \eqref{mps-dcx}: \texttt{propPlannedExposureOrderingSpec}.
+Proposition~\ref{cor:asym-exposure}: \texttt{corAsymExposureOrderingSpec},
+stated separately for the two cases in which the selected equilibrium exists
+(Proposition~\ref{prop:selection}), immediate concession and a finite limit of
+the matching constant.
+\item Lemma~\ref{onesided-half}: \texttt{lemmaOnesidedHalfComparisonSpec}.
+Remark~\ref{rem:onesided-reverse}: \texttt{remOnesidedReverseSpec}, and, for
+its example, \texttt{remOnesidedReverseExampleSpec}.
+\item Propositions~\ref{maxminsp} and~\ref{cor:noinfo-general}:
+\texttt{corPeaceBoundsSpec} and \texttt{corAnyInfoBeatsNoneSpec}.
+\end{itemize}
+\par\endgroup
+Lemmas~\ref{lem:regularity}, \ref{lem:local-domination},
+and~\ref{lem:path-differentiability}, which serve the printed proofs, have no
+separate formal statements.  The no-information benchmark, the unnumbered
+statements of the main text and of this appendix, including the weaker
+baseline condition and the covert-information calculation, and all numerical
+values are established analytically or numerically and are outside the
+certified package.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

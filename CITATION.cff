@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the associated paper using the preferred citation below."
+title: "Informational Effects in Conflict Escalation"
+authors:
+  - family-names: Sorokin
+    given-names: Constantine
+  - family-names: Winter
+    given-names: Eyal
+repository-code: "https://github.com/ConstantineSorokin/conflict-escalation"
+url: "https://arxiv.org/abs/2609.12210"
+preferred-citation:
+  type: article
+  title: "Informational Effects in Conflict Escalation"
+  authors:
+    - family-names: Sorokin
+      given-names: Constantine
+    - family-names: Winter
+      given-names: Eyal
+  year: 2026
+  url: "https://arxiv.org/abs/2609.12210"
