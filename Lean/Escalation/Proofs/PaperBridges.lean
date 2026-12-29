@@ -8,11 +8,13 @@ import Escalation.Proofs.AsymLimitMatching
 import Escalation.Proofs.AsymPeaceFormula
 import Escalation.Proofs.GlobalPeace
 import Escalation.Proofs.LocalOnesided
+import Escalation.Proofs.LocalOnesidedTwoRate
 import Escalation.Proofs.OnesidedReversal
 import Escalation.Proofs.Stakes
 import Escalation.Proofs.SymmetricEquilibrium
 import Escalation.Proofs.SymmetricPeace
 import Escalation.Proofs.SymmetricWelfare
+import Escalation.Proofs.TwoRateWildTypes
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Convex.Deriv
@@ -30,12 +32,12 @@ proof modules:
    `corAsymExposureOrdering_v27` directly for $\Phi$ defined on $[0, \infty)$;
 3. **Symmetric peace-limit bridge (`symmetricPeaceIsLimit`):** $q_c[F, F] \to q_G[F]$ as
    $c \uparrow 1$ across all `IsAsymPerturbedEquilibrium G F F c` families;
-4. **Proposition 1 (`propEquilibriumAndSelection`) and Lemma 2
+4. **Proposition 2 (`propEquilibriumAndSelection`) and Lemma OA.3
    (`propSelectedSymmetricEquilibriumFull`):** canonical lowest-type-zero type-coordinate
    characterization, outcome invariance modulo the null lowest types, explicit continuity of $\tau$,
    and the exact equivalence between `IsPerturbedEquilibrium G F c` and lowest-type-zero
    `IsAsymPerturbedEquilibrium G F F c`;
-5. **Lemma 3 (`lemmaLimitMatchingFull`) and Lemma OA.2 (`lemmaComparableTails`):** sequential
+5. **Lemma OA.5 (`lemmaLimitMatchingFull`) and Lemma OA.4 (`lemmaComparableTails`):** sequential
    physical-strategy convergence on the open interiors, the $C_{c_n} \to -\infty$ mirror case, and
    the standalone comparable-tails criterion;
 6. **Direct statements and named witnesses:** `thmInformationPeaceAndWelfare`, `thmGlobalPeace_v27`,
@@ -264,7 +266,7 @@ private theorem exists_contDiff_extension_Ici_zero {Φ : ℝ → ℝ}
   · exact hneg z hz
   · exact hneg 0 le_rfl
 
-/-! ## 3. Lemma 5, Inequality (OD.1), and Proposition OD.1 on `[0, ∞)` -/
+/-! ## 3. Lemma 1, Inequality (OD.1), and Proposition OD.1 on `[0, ∞)` -/
 
 private theorem measurable_piecewise_Ioo_of_monotoneOn {f : ℝ → ℝ}
     (hf : MonotoneOn f (Ioo (0 : ℝ) 1)) :
@@ -551,7 +553,7 @@ private theorem lemmaIntegratedQuantileComparison_univ :
         by linarith [le_abs_self (Φ 0), mul_nonneg (abs_nonneg (Φ (-1) - Φ 0)) hz]⟩
     exact (firstConcessionExposure_expectation_eq F hΦc.continuous.measurable hΦ_bdd).2
 
-/-- **Lemma 5** (`\ref{lem:integrated-quantile}`, Integrated-quantile comparison; `main.tex`,
+/-- **Lemma 1** (`\ref{lem:integrated-quantile}`, Integrated-quantile comparison; `main.tex`,
 Appendix B) on $[0, \infty)$. -/
 theorem lemmaIntegratedQuantileComparison : lemmaIntegratedQuantileComparisonSpec := by
   intro μ μ_hat _ _ hsupp hsupp_hat hid hid_hat M M_hat hM Φ hΦc hΦdec hΦcx
@@ -680,7 +682,7 @@ theorem symmetricPeaceIsLimit : symmetricPeaceIsLimitSpec := by
     ((lemmaDisasterFormula F F 0 hadm₀ G G).2.2.2.2 (fun _ _ ↦ rfl) rfl).1
   exact hshift_eq ▸ hq_shift
 
-/-! ## 5. Lemma 2 (`propSelectedSymmetricEquilibriumFull`) & Proposition 1
+/-! ## 5. Lemma OA.3 (`propSelectedSymmetricEquilibriumFull`) & Proposition 2
 (`propEquilibriumAndSelection`, `R2` + `O4`) -/
 
 private theorem tendsto_quantileExposure_atTop_aux (F : RegularValueDist) :
@@ -938,9 +940,9 @@ private theorem isAsymWildTypeSelectedProfile_symmetric (F : RegularValueDist)
       dsimp only [s2_zero]
       rw [if_pos hc, Function.update_of_ne hy.1.ne']
 
-/-- **Lemma 2** (`\ref{FOC}`, Selected symmetric equilibrium; `main.tex`, Appendix A) including
-continuity on $[\underline\theta, \bar\theta)$, interior `IsAsymPerturbedEquilibrium` selection,
-surjectivity onto $[0, \bar T)$, and $\tau(x) \uparrow \bar T$. -/
+/-- **Lemma OA.3** (`\ref{FOC}`, Selected symmetric equilibrium, `online.tex`, Online Appendix OA),
+including continuity on $[\underline\theta, \bar\theta)$, interior `IsAsymPerturbedEquilibrium`
+selection, surjectivity onto $[0, \bar T)$, and $\tau(x) \uparrow \bar T$. -/
 theorem propSelectedSymmetricEquilibriumFull : propSelectedSymmetricEquilibriumSpec := by
   intro F G
   obtain ⟨h_sel, h_uniq, h_zero, h_mono, h_foc, h_ident, h_br⟩ :=
@@ -1215,8 +1217,8 @@ private theorem canonical_type_props_one_side (F₁ F₂ : RegularValueDist) (G 
     hsSup_eq F₁.halfOpenSupport (fun _ hx ↦ ⟨hx.1.le, hx.2⟩) (fun _ hx ↦ ⟨hx.1, hx.2.le⟩),
     hsSup_eq F₁.supportInterval (fun _ hx ↦ ⟨hx.1.le, hx.2.le⟩) Subset.rfl⟩
 
-/-- **Proposition 1** (`\ref{prop:equilibrium}`, Equilibrium and selection; `main.tex`,
-Section 3.1, proved in Appendix A). -/
+/-- **Proposition 2** (`\ref{prop:equilibrium}`, Equilibrium and selection; `main.tex`,
+Section 3.1, derived in Appendix A and proved in `online.tex`, Online Appendix OA). -/
 theorem propEquilibriumAndSelection : propEquilibriumAndSelectionSpec := by
   refine ⟨fun F₁ F₂ G c hc ↦ ?_, fun F G ↦ ?_⟩
   · obtain ⟨h_eq, h_uniq, hlt1, hlt2, _, _, _, _, hmul, _, _, _, hbTop_pos, hbTop_eq,
@@ -1309,10 +1311,10 @@ theorem propEquilibriumAndSelection : propEquilibriumAndSelectionSpec := by
     exact ⟨fun c hc s₁ s₂ ↦ symmetric_perturbed_iff F G hc s₁ s₂,
       h_sel, h_asym_sel, h_cont, h_mono, h_surj, h_zero, h_tend_fin, h_tend_top, h_br⟩
 
-/-! ## 6. Lemma OA.2 (`lemmaComparableTails`) and Lemma 3 (`lemmaLimitMatchingFull`,
+/-! ## 6. Lemma OA.4 (`lemmaComparableTails`) and Lemma OA.5 (`lemmaLimitMatchingFull`,
 `R5` + `O3`) -/
 
-/-- **Lemma OA.2** (`\ref{lem:tail-criterion}`, Comparable upper tails; `online.tex`, Online
+/-- **Lemma OA.4** (`\ref{lem:tail-criterion}`, Comparable upper tails; `online.tex`, Online
 Appendix OA). -/
 theorem lemmaComparableTails : lemmaComparableTailsSpec :=
   fun F₁ F₂ ↦ ⟨(lemmaLimitMatching F₁ F₂).2.2.2.1, (lemmaLimitMatching F₁ F₂).2.1,
@@ -1348,9 +1350,9 @@ private theorem shiftedExposure₁_nonneg_aux (F₁ F₂ : RegularValueDist) (k 
           (quantile_ge_of_support_Ici F₂.measure_compl_Ici_θMin ⟨hpos, hlt1⟩)
     exact div_nonneg hq_nn (sub_pos.mpr hs_lt1).le
 
-/-- **Lemma 3** (`\ref{limit-matching}`, Selected rank matching and wild-type limits; `main.tex`,
-Appendix A) including sequential physical-strategy convergence and the $C_{c_n} \to -\infty$
-mirror case. -/
+/-- **Lemma OA.5** (`\ref{limit-matching}`, Selected rank matching and wild-type limits,
+`online.tex`, Online Appendix OA) including sequential physical-strategy convergence and the
+$C_{c_n} \to -\infty$ mirror case. -/
 theorem lemmaLimitMatchingFull : lemmaLimitMatchingSpec := by
   intro F₁ F₂
   obtain ⟨hseq_k, heq_top, hdens_top, hiff_tail, hconv_κ, hseq_top, hgt_top, hlt_bot⟩ :=
@@ -1495,41 +1497,16 @@ theorem thmInformationPeaceAndWelfare : thmInformationPeaceAndWelfareSpec :=
         ⟨(thmInformationPeace F₀ F₁ G hmps).2 hnt, (thmInformationWelfare F₀ F₁ G hmps).2 hnt⟩⟩
 
 /-- **Theorem 2** (`\ref{thm:global-peace}`, Unequal improvements from a common baseline;
-`main.tex`, Section 2.3, proved in Appendix C). -/
-theorem thmGlobalPeace_v27 : thmGlobalPeaceSpec := by
-  intro F₀ F₁ F₂ G hshape hmps₁ hmps₂
-  obtain ⟨hex_pert, hfam⟩ :=
-    thmGlobalPeace_core_of_limitMatching lemmaLimitMatching F₀ F₁ F₂ G hshape hmps₁ hmps₂
-  have hne_iff : (F₀.μ ≠ F₁.μ ∨ F₀.μ ≠ F₂.μ) →
-      (IsNontrivialComparison F₀.μ F₁.μ ∨ IsNontrivialComparison F₀.μ F₂.μ) :=
-    Or.imp (isNontrivialComparison_iff_ne F₀.μ F₁.μ).mpr
-      (isNontrivialComparison_iff_ne F₀.μ F₂.μ).mpr
-  refine ⟨hex_pert, fun σ₁ σ₂ hσ ↦ ?_⟩
-  obtain ⟨hle_r, hle_e, hlt_lim, hsel⟩ := hfam σ₁ σ₂ hσ
-  exact ⟨hle_r, hle_e, fun hne ↦ hlt_lim (hne_iff hne),
-    fun p₁ p₂ hp ↦ ⟨(hsel p₁ p₂ hp).1, (hsel p₁ p₂ hp).2.1,
-      fun hne ↦ (hsel p₁ p₂ hp).2.2 (hne_iff hne)⟩⟩
+`main.tex`, Section 2.3, proved in Appendix C & Online Appendix OA). -/
+theorem thmGlobalPeace_v27 : thmGlobalPeaceSpec :=
+  thmGlobalPeace_twoRate
 
 /-- **Theorem 3** (`\ref{onesided}`, Local improvements and reversals; `main.tex`, Section 2.3,
-proved in Appendix D). -/
-theorem thmLocalOnesidedAndReversal_v27 : thmLocalOnesidedAndReversalSpec := by
-  refine ⟨fun F δ hδ ⟨η₁, hη₁_pos, hη₁⟩ ↦ ?_, ?_⟩
-  · refine thmLocalOnesidedPartOne F δ hδ ⟨η₁, hη₁_pos, fun η hη ↦ ?_⟩
-    obtain ⟨hprob, hmps, hne⟩ := hη₁ η hη
-    have := hprob
-    exact ⟨hprob, hmps, (isNontrivialComparison_iff_ne F.μ _).mpr hne.symm⟩
-  · obtain ⟨μ_prior, F₂, F₁_start, κ₂, κ_start, F₁_imp, κ_imp, hBar,
-      hp, hsupp, hint, hhBar, hne_st, hind₂, hind_st, htail_st, hf_lip, hcdf_unif, hfam⟩ :=
-      thmLocalOnesidedPartTwo
-    refine ⟨μ_prior, F₂, F₁_start, κ₂, κ_start, F₁_imp, κ_imp, hBar,
-      hp, hsupp, hint, hhBar, hne_st, hind₂, hind_st, htail_st, hf_lip, hcdf_unif,
-      fun h hh ↦ ?_⟩
-    obtain ⟨hmin, hind_h, hbw, hmps, hnt, htail_h, hG⟩ := hfam h hh
-    exact ⟨hmin, hind_h, hbw, hmps,
-      ((isNontrivialComparison_iff_ne F₁_start.μ (F₁_imp h).μ).mp hnt).symm,
-      hnt, htail_h, hG⟩
+proved in Appendix D & Online Appendix OB). -/
+theorem thmLocalOnesidedAndReversal_v27 : thmLocalOnesidedAndReversalSpec :=
+  ⟨thmLocalOnesidedPartOne_twoRate, thmLocalOnesidedPartTwo_twoRate⟩
 
-/-- **Proposition 3(i)** (`\ref{FOD}`, Higher stakes lower peace; `main.tex`, Section 4.2, proved in
+/-- **Proposition 4(i)** (`\ref{FOD}`, Higher stakes lower peace; `main.tex`, Section 4.2, proved in
 Appendix E). -/
 theorem propHigherStakesLowerPeace_v27 : propHigherStakesLowerPeaceSpec :=
   fun F₀ F₁ G hfosd ↦
@@ -1537,19 +1514,19 @@ theorem propHigherStakesLowerPeace_v27 : propHigherStakesLowerPeaceSpec :=
       fun hne ↦ (propHigherStakesLowerPeace F₀ F₁ G hfosd).2
         ((isNontrivialComparison_iff_ne F₀.μ F₁.μ).mpr hne)⟩
 
-/-- **Proposition 3(ii)** (`\ref{FOD}`, alias `\ref{fod-welfare}`, Higher stakes — named
+/-- **Proposition 4(ii)** (`\ref{FOD}`, alias `\ref{fod-welfare}`, Higher stakes — named
 distributions on $[0, 1]$; `main.tex`, Section 4.2, proved in Appendix E). -/
 theorem propHigherStakesExample : propHigherStakesExampleSpec := by
   obtain ⟨hfosd, hnt, hG⟩ := propHigherStakesExample_core
   exact ⟨hfosd, (isNontrivialComparison_iff_ne uniformZeroOne.μ quadraticZeroOne.μ).mp hnt,
     hnt, hG⟩
 
-/-- **Proposition 3** (`\ref{FOD}`, alias `\ref{fod-welfare}`, Higher stakes; `main.tex`,
+/-- **Proposition 4** (`\ref{FOD}`, alias `\ref{fod-welfare}`, Higher stakes; `main.tex`,
 Section 4.2, proved in Appendix E). -/
 theorem propHigherStakes : propHigherStakesSpec :=
   ⟨propHigherStakesLowerPeace_v27, propHigherStakesExample⟩
 
-/-- **Proposition 3(ii) (existential consequence)** (`\ref{FOD}`, alias `\ref{fod-welfare}`). -/
+/-- **Proposition 4(ii) (existential consequence)** (`\ref{FOD}`, alias `\ref{fod-welfare}`). -/
 theorem propHigherStakesCanLowerWelfare_v27 : propHigherStakesCanLowerWelfareSpec :=
   ⟨uniformZeroOne, quadraticZeroOne, propHigherStakesExample.1, propHigherStakesExample.2.1,
     propHigherStakesExample.2.2.1, fun G ↦ (propHigherStakesExample.2.2.2 G).symm⟩
@@ -1568,7 +1545,7 @@ theorem corAnyInfoBeatsNoneEqualMeans : corAnyInfoBeatsNoneEqualMeansSpec := by
   rw [hsqrt] at hlt_r hlt_e
   exact ⟨hlt_r, hlt_e⟩
 
-/-- **Remark OA.4** (`\ref{rem:finite-c}`, Rare wild types; `online.tex`, Online Appendix OA). -/
+/-- **Remark OA.8** (`\ref{rem:finite-c}`, Rare wild types; `online.tex`, Online Appendix OA). -/
 theorem remRareWildTypes_of_globalPeace
     (hThm2 : thmGlobalPeaceSpec) :
     remRareWildTypesSpec := by
@@ -1578,7 +1555,7 @@ theorem remRareWildTypes_of_globalPeace
     symmetricPeaceIsLimit F₀ G σ₀₁ σ₀₂ hσ₀
   have hlt_ereal : (peaceProb G F₀ : EReal) <
       Filter.liminf (fun c ↦ (q_c c : EReal)) (𝓝[<] (1 : ℝ)) :=
-    (((hThm2 F₀ F₁ F₂ G hshape hmps₁ hmps₂).2 σ₁ σ₂ hσ).2.2.1 hne).2
+    (((hThm2 F₀ F₁ F₂ G hshape hmps₁ hmps₂).2.2 σ₁ σ₂ hσ).2.2.1 hne).2
   have hex_mid : ∃ m : ℝ, peaceProb G F₀ < m ∧
       (m : EReal) < Filter.liminf (fun c ↦ (q_c c : EReal)) (𝓝[<] (1 : ℝ)) := by
     generalize hL : Filter.liminf (fun c ↦ (q_c c : EReal)) (𝓝[<] (1 : ℝ)) = L at hlt_ereal ⊢

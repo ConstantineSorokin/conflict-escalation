@@ -86,11 +86,13 @@ for env in ['theorem', 'proposition', 'lemma', 'corollary', 'remark']:
 # Every appendix citation is already in the main bibliography. Use one reference
 # list, preserving its position before the print appendix.
 online_body = online_body.replace('\\bibliographystyle{elsarticle-harv}\n\\bibliography{references}', '')
-main_body = main_body.replace(r'(\texttt{Lean/}) contains', r'(\texttt{Lean/}, supplied among the ancillary files) contains')
-online_body = online_body.replace(r'\emph{Reproduction.}  The script',
-    r'\emph{Reproduction.}  The scripts are supplied among the ancillary files; the paths below are relative to that collection.\par' + '\n' + r'The script')
-online_body = online_body.replace(r'The Lean~4/Mathlib package in \texttt{Lean/}',
-    r'The Lean~4/Mathlib package supplied among the ancillary files in \texttt{Lean/}')
+# In the single-file submission the proofs and scripts travel under anc/.
+archive = r'\texttt{research.zip}'
+relative_root = r'\texttt{source/}'
+if (main_body.count(archive), online_body.count(archive), online_body.count(relative_root)) != (1, 1, 1):
+    raise SystemExit('Check the companion-file notices in the two manuscripts.')
+main_body = main_body.replace(archive, r'\texttt{anc/}')
+online_body = online_body.replace(archive, 'the ancillary files').replace(relative_root, r'\texttt{anc/}')
 
 (dst / 'arxiv.tex').write_text(main_pre + extra + '\n\\begin{document}\n\\input{main-body}\n' + transition + '\n\\input{online-body}\n\\end{document}\n')
 (dst / 'main-body.tex').write_text(main_body)
@@ -134,7 +136,14 @@ for relative in lean_paths:
     if not (lean_root / relative).is_file():
         raise SystemExit(f'Missing Lean release input: {relative}')
 
-lean_readme = """Lean source for Informational Effects in Conflict Escalation
+root_module = (lean_root / 'Escalation.lean').read_text()
+proof_interface = (lean_root / 'Escalation' / 'ProofInterface.lean').read_text()
+checked = re.findall(r'^#print axioms (certified_\w+)\b', root_module, re.M)
+exported = re.findall(r'^theorem (certified_\w+)\b', proof_interface, re.M)
+if not checked or sorted(checked) != sorted(exported) or '#print axioms assumptions_nonempty' not in root_module:
+    raise SystemExit('The root axiom checks must cover every exported result and the witness.')
+
+lean_readme = f"""Lean source for Informational Effects in Conflict Escalation
 Constantine Sorokin and Eyal Winter
 Paper: https://arxiv.org/abs/2609.12210
 Repository: https://github.com/ConstantineSorokin/conflict-escalation
@@ -149,9 +158,9 @@ and lake-manifest.json; lake update is not a reproduction step. A fresh
 installation requires network access for toolchain and dependency downloads.
 All project Lean source files are included; dependency and build caches are not.
 
-The root module prints axiom checks for 29 certified endpoints and the
+The root module prints axiom checks for {len(checked)} certified endpoints and the
 non-vacuity witness. Consult Lean/VALIDATION_REPORT.md and
-Lean/RELEASE_VALIDATION.txt for scope, historical checks and exclusions.
+Lean/RELEASE_VALIDATION.txt for scope, validation history and exclusions.
 Compilation and axiom checks are distinct from manuscript-to-Lean semantic review.
 
 The Lean sources retain Apache-2.0 licensing and third-party attribution in

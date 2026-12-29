@@ -9,9 +9,9 @@ import Escalation.Defs.SymmetricEquilibrium
 # Asymmetric Wild-Type Equilibrium Selection, Rank Matching, and Peace
 
 Formalizes the asymmetric equilibrium, wild-type limit, and probability-of-peace primitives in
-Sections 2.2 & 3.1 (`main.tex`), Appendix A (`Lemma \ref{wild-type-uniqueness}`,
-`Lemma \ref{limit-matching}`, `Lemma \ref{disaster-formula}`), and Online Appendix OA
-(`online.tex`):
+Sections 2.2 and 3.1 and Appendix A (`main.tex`), and in Online Appendix OA (`online.tex`),
+specifically Lemmas OA.2 (`\ref{wild-type-uniqueness}`), OA.5 (`\ref{limit-matching}`),
+and OA.6 (`\ref{disaster-formula}`).
 
 * `IsAsymPerturbedEquilibrium` — Pure-strategy interim equilibrium of the $c$-wild-type-perturbed
   game with ordinary-type distributions $(F_1, F_2)$ on general supports.
@@ -36,9 +36,9 @@ open scoped ENNReal Topology
 party 1's ordinary types follow $F_1$ and party 2's ordinary types follow $F_2$: both ordinary
 strategies are Borel measurable and every ordinary type in `Fᵢ.posSupportInterval`
 ($(\underline\theta_i, \bar\theta_i] \cap \mathbb R$) chooses a global best response in
-$[0, \infty]$ (`main.tex` Lemma `\ref{wild-type-uniqueness}`; excluding the measure-zero lower
-endpoint $\underline\theta_i$, where fair-coin tie-breaking precludes a pure best response when
-$\underline\theta_i > 0$ and the opponent has an atom at $0$). -/
+$[0, \infty]$ (`online.tex`, Lemma OA.2, `\ref{wild-type-uniqueness}`), excluding the measure-zero
+lower endpoint $\underline\theta_i$, where fair-coin tie-breaking precludes a pure best response
+when $\underline\theta_i > 0$ and the opponent has an atom at $0$. -/
 def IsAsymPerturbedEquilibrium (G : EscalationTech) (F₁ F₂ : RegularValueDist) (c : ℝ)
     (σ₁ σ₂ : ℝ → ℝ≥0∞) : Prop :=
   Measurable σ₁ ∧ Measurable σ₂ ∧
@@ -48,13 +48,13 @@ def IsAsymPerturbedEquilibrium (G : EscalationTech) (F₁ F₂ : RegularValueDis
       perturbedInterimPayoff G F₁ c θ a σ₁ ≤ perturbedInterimPayoff G F₁ c θ (σ₂ θ) σ₁)
 
 /-- Perturbed rank-matching index $\Lambda_{Q,c}(w) = \int_{1/2}^w \frac{ds}{Q(s)(1 - c s)}$
-(`main.tex`, Appendix A, Lemma 1). -/
+(`main.tex`, Appendix A and `online.tex`, Lemma OA.2). -/
 def perturbedMatchingIndex (Q : ℝ → ℝ) (c w : ℝ) : ℝ :=
   ∫ s in (1 / 2 : ℝ)..w, 1 / (Q s * (1 - c * s))
 
 /-- Perturbed top-endpoint matching shift
 $C_c(Q_1, Q_2) = \Lambda_{Q_2,c}(1) - \Lambda_{Q_1,c}(1)$
-(`main.tex`, Appendix A, eq. `\eqref{wild-type-matching}`). -/
+(`online.tex`, Online Appendix OA, eq. `\eqref{wild-type-matching}`). -/
 def perturbedMatchingShift (Q₁ Q₂ : ℝ → ℝ) (c : ℝ) : ℝ :=
   perturbedMatchingIndex Q₂ c 1 - perturbedMatchingIndex Q₁ c 1
 
@@ -133,7 +133,7 @@ def shiftedRankMatch (Q₁ Q₂ : ℝ → ℝ) (k u : ℝ) : ℝ :=
 
 /-- Party 1's planned exposure in rank coordinates in $E_k$:
 $b_{1,k}(u) = \int_{u_{0,k}}^u \frac{Q_2(v_k(s))}{1 - s}\,ds$ for $u > u_{0,k}$, and $0$ for
-$u \le u_{0,k}$ (`main.tex`, Appendix A, eq. `\eqref{limit-strategies}`). -/
+$u \le u_{0,k}$ (`online.tex`, Online Appendix OA, eq. `\eqref{limit-strategies}`). -/
 def shiftedExposure₁ (Q₁ Q₂ : ℝ → ℝ) (k u : ℝ) : ℝ :=
   if u ≤ shiftedLowestRank₁ Q₁ Q₂ k then 0
   else ∫ s in shiftedLowestRank₁ Q₁ Q₂ k..u, Q₂ (shiftedRankMatch Q₁ Q₂ k s) / (1 - s)
@@ -208,10 +208,10 @@ def asymSelectedExtendedStrategy₁ (G : EscalationTech) (F₁ F₂ : RegularVal
 def asymSelectedExtendedStrategy₂ (G : EscalationTech) (F₁ F₂ : RegularValueDist) : ℝ → ℝ≥0∞ :=
   toExtendedStrategy F₂ (asymSelectedPhysicalStrategy₂ G F₁ F₂)
 
-/-- Party 1's limiting extended strategy when $C_c \to +\infty$ (`main.tex`, Appendix A, Lemma
-`\ref{limit-matching}(b)`): exposure $\bar\theta_2 \log[1 / (1 - F_1(x))]$ when $\bar\theta_2 <
-\infty$, and `G.tMax` (infinite planned exposure / never conceding before the disaster ceiling
-$\bar T$) on $(\underline\theta_1, \bar\theta_1)$ when $\bar\theta_2 = \infty$. -/
+/-- Party 1's limiting extended strategy when $C_c \to +\infty$ (`online.tex`, Lemma OA.5(b),
+`\ref{limit-matching}`). Exposure is $\bar\theta_2 \log[1 / (1 - F_1(x))]$ if $\bar\theta_2 <
+\infty$. If $\bar\theta_2 = \infty$, the physical strategy is `G.tMax` (never conceding before
+the disaster ceiling $\bar T$) on $(\underline\theta_1, \bar\theta_1)$. -/
 def instantExitExtendedStrategy₁ (G : EscalationTech) (F₁ F₂ : RegularValueDist) (x : ℝ) : ℝ≥0∞ :=
   if x ≤ F₁.θMin then 0
   else if ENNReal.ofReal x < F₁.θMax then
@@ -227,7 +227,7 @@ for $(F_1, F_2)$ if:
    converges to `ENNReal.ofReal (τ₁ x)` for all $x \in F_1.\mathrm{interiorInterval}$ and
    $\sigma_{2,c}(y)$ converges to `ENNReal.ofReal (τ₂ y)` for all
    $y \in F_2.\mathrm{interiorInterval}$ as $c \uparrow 1$, with $\tau_i$ taking values in
-   `G.halfOpenSupport` (`main.tex` Lemma `\ref{limit-matching}(a)`). -/
+   `G.halfOpenSupport` (`online.tex`, Lemma OA.5(a), `\ref{limit-matching}`). -/
 def IsAsymWildTypeSelectedProfile (G : EscalationTech) (F₁ F₂ : RegularValueDist)
     (τ₁ τ₂ : ℝ → ℝ) : Prop :=
   (∀ x ∈ F₁.halfOpenSupport, τ₁ x ∈ G.halfOpenSupport) ∧
@@ -260,6 +260,71 @@ $(F_1 \otimes F_2) \otimes G$ at the selected extended strategy pair. -/
 def asymPeaceProb (G : EscalationTech) (F₁ F₂ : RegularValueDist) : ℝ :=
   strategyPeaceProb G F₁.μ F₂.μ
     (asymSelectedExtendedStrategy₁ G F₁ F₂) (asymSelectedExtendedStrategy₂ G F₁ F₂)
+
+/-! ### Unequal Wild-Type Probabilities (`main.tex`, §2.2; `online.tex`, Online Appendix OA) -/
+
+/-- A pure-strategy equilibrium $(\sigma_1, \sigma_2)$ of the $(c_1, c_2)$-wild-type-perturbed game
+where party $i$ is independently ordinary with probability $c_i \in (0, 1)$ (values from $F_i$) and
+wild with probability $p_i = 1 - c_i$ (`main.tex`, Section 2.2; `online.tex`, Online Appendix OA,
+"Unequal wild-type probabilities"). Party 1 faces opponent probability $c_2$ and party 2 faces
+opponent probability $c_1$; when $c_1 = c_2 = c$ this coincides definitionally with
+`IsAsymPerturbedEquilibrium`. -/
+def IsTwoRatePerturbedEquilibrium (G : EscalationTech) (F₁ F₂ : RegularValueDist) (c₁ c₂ : ℝ)
+    (σ₁ σ₂ : ℝ → ℝ≥0∞) : Prop :=
+  Measurable σ₁ ∧ Measurable σ₂ ∧
+    (∀ θ ∈ F₁.posSupportInterval, ∀ a : ℝ≥0∞,
+      perturbedInterimPayoff G F₂ c₂ θ a σ₂ ≤ perturbedInterimPayoff G F₂ c₂ θ (σ₁ θ) σ₂) ∧
+    (∀ θ ∈ F₂.posSupportInterval, ∀ a : ℝ≥0∞,
+      perturbedInterimPayoff G F₁ c₁ θ a σ₁ ≤ perturbedInterimPayoff G F₁ c₁ θ (σ₂ θ) σ₁)
+
+/-- Unconditional probability of peace $q_{c_1, c_2}[F_1, F_2]$ in the $(c_1, c_2)$-perturbed game
+when ordinary types follow $(\sigma_1, \sigma_2)$ and party $i$ is independently ordinary with
+probability $c_i$ and wild (`⊤`, never conceding) with probability $1 - c_i$ (`main.tex`,
+Section 2.2). -/
+def twoRatePerturbedStrategyPeaceProb (G : EscalationTech) (μ₁ μ₂ : Measure ℝ) (c₁ c₂ : ℝ)
+    (σ₁ σ₂ : ℝ → ℝ≥0∞) : ℝ :=
+  c₁ * c₂ * strategyPeaceProb G μ₁ μ₂ σ₁ σ₂ +
+    c₁ * (1 - c₂) * strategyPeaceProb G μ₁ μ₂ σ₁ (fun _ ↦ ⊤) +
+    (1 - c₁) * c₂ * strategyPeaceProb G μ₁ μ₂ (fun _ ↦ ⊤) σ₂
+
+/-- Two-rate perturbed matching index $A_i(w) = c_i \Lambda_{i, c_i}(w) =
+\int_{1/2}^w \frac{c_i\,ds}{Q_i(s)(1 - c_i s)}$ (`online.tex`, Online Appendix OA,
+eq. `\eqref{two-rate-matching}`). -/
+def twoRateMatchingIndex (Q : ℝ → ℝ) (c w : ℝ) : ℝ :=
+  c * perturbedMatchingIndex Q c w
+
+/-- Two-rate top-endpoint matching shift $C(c_1, c_2) = A_2(1) - A_1(1)$ (`online.tex`, Online
+Appendix OA, eq. `\eqref{two-rate-matching}`). -/
+def twoRateMatchingShift (Q₁ Q₂ : ℝ → ℝ) (c₁ c₂ : ℝ) : ℝ :=
+  twoRateMatchingIndex Q₂ c₂ 1 - twoRateMatchingIndex Q₁ c₁ 1
+
+/-- Filter $(c_1, c_2) \to (1^-, 1^-)$ over pairs of ordinary-type probabilities in $(0, 1)^2$
+(`main.tex`, Section 2.3, eq. `\eqref{eq:global-peace}`). -/
+def twoRateWildTypeFilter : Filter (ℝ × ℝ) :=
+  𝓝[<] (1 : ℝ) ×ˢ 𝓝[<] (1 : ℝ)
+
+/-- Filter $(c_1, c_2) \to (1^-, 1^-)$ with vanishing wild-type probability ratio
+$p_1 / p_2 = (1 - c_1) / (1 - c_2) \to r \in (0, \infty)$ (`main.tex`, Section 2.2; `online.tex`,
+Online Appendix OA, eq. `\eqref{rate-shift}`). -/
+def ratioWildTypeFilter (r : ℝ) : Filter (ℝ × ℝ) :=
+  twoRateWildTypeFilter ⊓ Filter.comap (fun p : ℝ × ℝ ↦ (1 - p.1) / (1 - p.2)) (𝓝 r)
+
+/-- The limiting probability of peace $q^{(r)}_G[F_1, F_2] = q$ exists at wild-type ratio $r > 0$
+(`main.tex`, Section 2.2): every pair $(c_1, c_2) \in (0, 1)^2$ admits a $(c_1, c_2)$-perturbed
+equilibrium, and across every family $(\sigma_1, \sigma_2)$ of $(c_1, c_2)$-perturbed equilibria,
+$q_{c_1, c_2}[F_1, F_2] \to q$ along `ratioWildTypeFilter r` (i.e. as $p_1, p_2 \downarrow 0$ with
+$p_1 / p_2 \to r$). -/
+def HasTwoRatePeaceLimit (G : EscalationTech) (F₁ F₂ : RegularValueDist) (r q : ℝ) : Prop :=
+  0 < r ∧
+    (∀ c₁ ∈ Ioo (0 : ℝ) 1, ∀ c₂ ∈ Ioo (0 : ℝ) 1,
+      ∃ s₁ s₂, IsTwoRatePerturbedEquilibrium G F₁ F₂ c₁ c₂ s₁ s₂) ∧
+    ∀ (σ₁ σ₂ : ℝ → ℝ → ℝ → ℝ≥0∞),
+      (∀ c₁ ∈ Ioo (0 : ℝ) 1, ∀ c₂ ∈ Ioo (0 : ℝ) 1,
+        IsTwoRatePerturbedEquilibrium G F₁ F₂ c₁ c₂ (σ₁ c₁ c₂) (σ₂ c₁ c₂)) →
+      Tendsto
+        (fun p : ℝ × ℝ ↦
+          twoRatePerturbedStrategyPeaceProb G F₁.μ F₂.μ p.1 p.2 (σ₁ p.1 p.2) (σ₂ p.1 p.2))
+        (ratioWildTypeFilter r) (𝓝 q)
 
 end
 

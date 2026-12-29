@@ -16,24 +16,25 @@ import Mathlib.Order.LiminfLimsup
 
 Human-readable and semantic-audit specification surface for *Informational Effects in Conflict
 Escalation* (`current version/main.tex` and `current version/online.tex`, Sorokin & Winter,
-December 5, 2026), organized in manuscript and online-appendix order:
+December 29, 2026 revision), with the following source references:
 
 - **Section 2.2 (`\ref{sec:outcomes}`, `main.tex`):** Foundational bridges for symmetric wild-type
   peace limits (`symmetricPeaceIsLimitSpec`) and distributional inequality versus quantile
   separation (`nontrivialComparisonIffNeSpec`);
 - **Section 2.3 (`\ref{sec:results}`, `main.tex`):** Theorems 1–3 (`\ref{thm:info}`,
-  `\ref{thm:global-peace}`, `\ref{onesided}`);
-- **Section 3.1 (`\ref{sec:equilibrium}`, `main.tex`):** Proposition 1 (`\ref{prop:equilibrium}`)
+  `\ref{thm:global-peace}`, `\ref{onesided}`) and Proposition 1 (`\ref{prop:symmetric-minimum}`);
+- **Section 3.1 (`\ref{sec:equilibrium}`, `main.tex`):** Proposition 2 (`\ref{prop:equilibrium}`)
   and Observation 1 (`\ref{indie}`);
-- **Section 4 (`\ref{sec:implications}`, `main.tex`):** Proposition 2 (`\ref{prop:asym-welfare}`),
-  Proposition 3 (`\ref{FOD}` / `\ref{fod-welfare}`: part (i), named part (ii), combined statement,
+- **Section 4 (`\ref{sec:implications}`, `main.tex`):** Proposition 3 (`\ref{prop:asym-welfare}`),
+  Proposition 4 (`\ref{FOD}` / `\ref{fod-welfare}`: part (i), named part (ii), combined statement,
   and existential consequence), and Corollary 1 (`\ref{cor:noinfo}`);
-- **Appendix A (`\ref{app:equilibrium}`, `main.tex`):** Lemmas 1–4 (`\ref{wild-type-uniqueness}`,
-  `\ref{FOC}`, `\ref{limit-matching}`, `\ref{disaster-formula}`);
-- **Appendix B (`\ref{app:symmetric}`, `main.tex`):** Lemma 5 (`\ref{lem:integrated-quantile}`);
-- **Online Appendix OA (`\ref{app:oa}`, `online.tex`):** Lemma OA.2 (`\ref{lem:tail-criterion}`),
-  Proposition OA.3 (`\ref{prop:selection}` / `\ref{cor:tail-classification}`), and Remark OA.4
-  (`\ref{rem:finite-c}`);
+- **Appendix B (`\ref{app:symmetric}`, `main.tex`):** Lemma 1 (`\ref{lem:integrated-quantile}`).
+- **Online Appendix OA (`\ref{app:oa}`, `online.tex`):** Lemmas OA.2–OA.6
+  (`\ref{wild-type-uniqueness}`, `\ref{FOC}`, `\ref{lem:tail-criterion}`, `\ref{limit-matching}`,
+  `\ref{disaster-formula}`), Proposition OA.7 (`\ref{prop:selection}` /
+  `\ref{cor:tail-classification}`), Remark OA.8 (`\ref{rem:finite-c}`), and unequal wild-type
+  probabilities (`lemmaTwoRateWildTypeLimitsSpec`, `\eqref{two-rate-matching}` &
+  `\eqref{rate-shift}`).
 - **Online Appendix OC (`\ref{app:baseline}`, `online.tex`):** Proposition OC.1
   (`\ref{prop:sufficient}`);
 - **Online Appendix OD (`\ref{app:exposure}`, `online.tex`):** Inequality (OD.1)
@@ -44,9 +45,8 @@ December 5, 2026), organized in manuscript and online-appendix order:
   `\ref{cor:noinfo-general}`).
 
 **Intentional exclusions (Online Appendix OF, `\ref{app:numerics}`):**
-Internal proof-step Lemmas OA.1
-(`\ref{lem:regularity}`), OB.1 (`\ref{lem:local-domination}`), and OB.2
-(`\ref{lem:path-differentiability}`); the mixed-strategy no-information benchmark; unnumbered
+Internal proof-step Lemmas OA.1 (`\ref{lem:regularity}`), OB.1 (`\ref{lem:local-domination}`), and
+OB.2 (`\ref{lem:path-differentiability}`); the mixed-strategy no-information benchmark; unnumbered
 prose claims in Section 3.2 and Online Appendices OC–OE; and numerical values, tables, and figures.
 
 Every specification is stated as a standalone transparent `Prop` importing *only*
@@ -63,7 +63,7 @@ open scoped ENNReal Topology
 -/
 
 /-- **Symmetric peace-limit bridge** (`main.tex`, Section 2.2, `\ref{sec:outcomes}`; proved from
-Lemmas 3 and 4 in Appendix A): for any $F$ and $G$ satisfying Assumption 1 and any family
+Lemmas OA.5 and OA.6): for any $F$ and $G$ satisfying Assumption 1 and any family
 $(\sigma_{1,c}, \sigma_{2,c})$ of $c$-perturbed equilibria of the symmetric game $(F, F)$, the
 perturbed probabilities of peace $q_c[F, F]$ converge as $c \uparrow 1$ to the selected symmetric
 probability of peace $q_G[F]$ (`peaceProb G F`). -/
@@ -101,24 +101,42 @@ def thmInformationPeaceAndWelfareSpec : Prop :=
           peaceProb G F₀ < peaceProb G F₁ ∧ exAnteUtility G F₀ < exAnteUtility G F₁)
 
 /-- **Theorem 2** (`\ref{thm:global-peace}`, Unequal improvements from a common baseline;
-`main.tex`, Section 2.3, proved in Appendix C):
+`main.tex`, Section 2.3, eq. `\eqref{eq:global-peace}`, proved in Appendix C & Online Appendix OA):
 Suppose $F_0, F_1, F_2$ and $G$ satisfy Assumption 1, $F_0$ satisfies Assumption 2
 (`\ref{ass:shape}`, `HasConvexBaselineExposure F₀`), and $F_1, F_2$ are mean-preserving spreads of
-$F_0$. Then every $c \in (0, 1)$ admits a $c$-perturbed equilibrium, and for every family
-$(\sigma_{1,c}, \sigma_{2,c})$ of $c$-perturbed equilibria with peace probabilities
-$q_c = q_c[F_1, F_2]$:
-1. $\liminf_{c \uparrow 1} q_c \ge q_G[F_0]$ (in both $\mathbb R$ and `EReal`), strictly if
-   $F_1 \ne F_0$ or $F_2 \ne F_0$;
-2. whenever a selected extended equilibrium $(p_1, p_2)$ exists
-   (`IsAsymWildTypeSelectedExtendedProfile G F₁ F₂ p₁ p₂`), $q_c$ converges as $c \uparrow 1$ to
-   $q_{\mathrm{sel}} = \mathrm{strategyPeaceProb}\,G\,F_1.\mu\,F_2.\mu\,p_1\,p_2$, and
-   $q_{\mathrm{sel}} \ge q_G[F_0]$, strictly if $F_1 \ne F_0$ or $F_2 \ne F_0$. -/
+$F_0$. Then:
+1. **(Unequal wild-type probabilities, eq. `\eqref{eq:global-peace}`):** Every
+   $(c_1, c_2) \in (0, 1)^2$ admits a $(c_1, c_2)$-perturbed equilibrium, and across every family
+   $(\sigma_1, \sigma_2)$ of $(c_1, c_2)$-perturbed equilibria with peace probabilities
+   $q_{c_1, c_2} = q_{c_1, c_2}[F_1, F_2]$,
+   $$\liminf_{(c_1, c_2) \to (1, 1)} q_{c_1, c_2}[F_1, F_2] \ge q_G[F_0]$$
+   (in both $\mathbb R$ and `EReal`), with strict inequality if $F_1 \ne F_0$ or $F_2 \ne F_0$;
+2. **(Common wild-type probabilities & selected equilibrium):** For every family
+   $(\sigma_{1,c}, \sigma_{2,c})$ of $c$-perturbed equilibria with peace probabilities
+   $q_c = q_c[F_1, F_2]$, $\liminf_{c \uparrow 1} q_c \ge q_G[F_0]$ (strictly if $F_1 \ne F_0$ or
+   $F_2 \ne F_0$), and whenever a selected extended equilibrium $(p_1, p_2)$ exists
+   (`IsAsymWildTypeSelectedExtendedProfile G F₁ F₂ p₁ p₂`), $q_c \to q_{\mathrm{sel}}$ and
+   $q_{\mathrm{sel}} \ge q_G[F_0]$ (strictly if $F_1 \ne F_0$ or $F_2 \ne F_0$). -/
 def thmGlobalPeaceSpec : Prop :=
   ∀ (F₀ F₁ F₂ : RegularValueDist) (G : EscalationTech),
     HasConvexBaselineExposure F₀ →
       IsMeanPreservingSpread F₀.μ F₁.μ →
       IsMeanPreservingSpread F₀.μ F₂.μ →
-      (∀ c ∈ Ioo (0 : ℝ) 1, ∃ s₁ s₂, IsAsymPerturbedEquilibrium G F₁ F₂ c s₁ s₂) ∧
+      ((∀ c₁ ∈ Ioo (0 : ℝ) 1, ∀ c₂ ∈ Ioo (0 : ℝ) 1,
+          ∃ s₁ s₂, IsTwoRatePerturbedEquilibrium G F₁ F₂ c₁ c₂ s₁ s₂) ∧
+        ∀ (σ₁ σ₂ : ℝ → ℝ → ℝ → ℝ≥0∞),
+          (∀ c₁ ∈ Ioo (0 : ℝ) 1, ∀ c₂ ∈ Ioo (0 : ℝ) 1,
+            IsTwoRatePerturbedEquilibrium G F₁ F₂ c₁ c₂ (σ₁ c₁ c₂) (σ₂ c₁ c₂)) →
+          let q₂ := fun p : ℝ × ℝ ↦
+            twoRatePerturbedStrategyPeaceProb G F₁.μ F₂.μ p.1 p.2 (σ₁ p.1 p.2) (σ₂ p.1 p.2)
+          peaceProb G F₀ ≤ Filter.liminf q₂ twoRateWildTypeFilter ∧
+            ((peaceProb G F₀ : EReal) ≤
+              Filter.liminf (fun p ↦ (q₂ p : EReal)) twoRateWildTypeFilter) ∧
+            ((F₀.μ ≠ F₁.μ ∨ F₀.μ ≠ F₂.μ) →
+              peaceProb G F₀ < Filter.liminf q₂ twoRateWildTypeFilter ∧
+                (peaceProb G F₀ : EReal) <
+                  Filter.liminf (fun p ↦ (q₂ p : EReal)) twoRateWildTypeFilter)) ∧
+      ((∀ c ∈ Ioo (0 : ℝ) 1, ∃ s₁ s₂, IsAsymPerturbedEquilibrium G F₁ F₂ c s₁ s₂) ∧
         ∀ (σ₁ σ₂ : ℝ → ℝ → ℝ≥0∞),
           (∀ c ∈ Ioo (0 : ℝ) 1, IsAsymPerturbedEquilibrium G F₁ F₂ c (σ₁ c) (σ₂ c)) →
           let q_c := fun c ↦ perturbedStrategyPeaceProb G F₁.μ F₂.μ c (σ₁ c) (σ₂ c)
@@ -134,26 +152,58 @@ def thmGlobalPeaceSpec : Prop :=
               let q_sel := strategyPeaceProb G F₁.μ F₂.μ p₁ p₂
               Tendsto q_c (𝓝[<] (1 : ℝ)) (𝓝 q_sel) ∧
                 peaceProb G F₀ ≤ q_sel ∧
-                ((F₀.μ ≠ F₁.μ ∨ F₀.μ ≠ F₂.μ) → peaceProb G F₀ < q_sel))
+                ((F₀.μ ≠ F₁.μ ∨ F₀.μ ≠ F₂.μ) → peaceProb G F₀ < q_sel)))
+
+/-- **Proposition 1** (`\ref{prop:symmetric-minimum}`, Symmetry and the probability of peace;
+`main.tex`, Section 2.3, proved in Online Appendix OB):
+If both parties have the same distribution $F$ satisfying Assumption 1(a) with
+$\bar\theta < \infty$, then every $k \in \mathbb R$ is admissible for $(F, F)$ and defines an
+unperturbed equilibrium $E_k$ on `F.interiorInterval`, $q_G(E_0) = q_G[F]$, and
+$$q_G(E_k) > q_G(E_0) = q_G[F]$$
+for all sufficiently small $k \ne 0$ (uniformly across all escalation technologies $G$), and for
+every $k \ne 0$ if $F$ also satisfies Assumption 2 (`HasConvexBaselineExposure F`). -/
+def propSymmetricMinimumSpec : Prop :=
+  ∀ (F : RegularValueDist),
+    F.θMax < ⊤ →
+      (∀ k : ℝ, IsAdmissibleShift F.quantileFn F.quantileFn k) ∧
+        (∀ (k : ℝ) (G : EscalationTech),
+          let σ₁ := shiftedExtendedStrategy₁ G F F k
+          let σ₂ := shiftedExtendedStrategy₂ G F F k
+          (∀ θ₁ ∈ F.interiorInterval, ∀ a : ℝ≥0∞,
+            unperturbedInterimPayoff G F θ₁ a σ₂ ≤
+              unperturbedInterimPayoff G F θ₁ (σ₁ θ₁) σ₂) ∧
+          (∀ θ₂ ∈ F.interiorInterval, ∀ a : ℝ≥0∞,
+            unperturbedInterimPayoff G F θ₂ a σ₁ ≤
+              unperturbedInterimPayoff G F θ₂ (σ₂ θ₂) σ₁)) ∧
+        (∀ G : EscalationTech, shiftedPeaceProb G F F 0 = peaceProb G F) ∧
+        (∃ δ > 0, ∀ k : ℝ, k ≠ 0 → |k| < δ →
+          ∀ G : EscalationTech, peaceProb G F < shiftedPeaceProb G F F k) ∧
+        (HasConvexBaselineExposure F →
+          ∀ k : ℝ, k ≠ 0 →
+            ∀ G : EscalationTech, peaceProb G F < shiftedPeaceProb G F F k)
 
 /-- **Theorem 3** (`\ref{onesided}`, Local improvements and reversals; `main.tex`, Section 2.3,
-proved in Appendix D):
+proved in Appendix D with Proposition 1 and Lemmas OB.1–OB.2 in Online Appendix OB):
 1. **(i) At symmetry, a small one-sided improvement promotes peace:**
    Under Assumption 3 (`\ref{ass:onesided-regularity}`, `IsLocalOnesidedDirection F δ`), suppose
    that for all sufficiently small $\eta > 0$, $F_\eta$ (`perturbedDensityMeasure F δ η`) is a
-   probability distribution, a mean-preserving spread of $F$, and $F_\eta \ne F$. Then there exists
-   $\bar\eta > 0$ such that for every $\eta \in (0, \bar\eta)$, $F_\eta$ satisfies Assumption 1(a)
-   with support endpoints $(\underline\theta, \bar\theta)$, $(F_\eta, F)$ has comparable upper
-   tails and selects an interior equilibrium, and $q_G[F_\eta, F] > q_G[F]$ across all escalation
-   technologies $G$.
+   probability distribution, a mean-preserving spread of $F$, and $F_\eta \ne F$. Then there exist
+   $\bar\eta > 0$ and $\rho > 0$ such that for every $\eta \in (0, \bar\eta)$, $F_\eta$ satisfies
+   Assumption 1(a) with support endpoints $(\underline\theta, \bar\theta)$, $(F_\eta, F)$ has
+   comparable upper tails and selects an interior equilibrium at equal wild-type probabilities, and
+   for every escalation technology $G$ and every $r > 0$, the limiting peace probability
+   $q^{(r)}_G[F_\eta, F]$ exists (`HasTwoRatePeaceLimit`), equals $q_G[F_\eta, F]$ at $r = 1$, and
+   satisfies $q^{(r)}_G[F_\eta, F] > q_G[F]$ whenever $|r - 1| < \rho$ — and for every $r > 0$
+   whenever $\bar\theta = \infty$.
 2. **(ii) Away from symmetry, a small one-sided improvement can lower peace:**
-   There exist a nonnegative integrable prior benefit distribution $\mu_{\mathrm{prior}}$, regular
-   distributions $F_{1,*} \ne F_2$ induced by Markov signals $\kappa_*, \kappa_2$ about benefits
-   drawn from $\mu_{\mathrm{prior}}$, and a family of signals $h \mapsto (F_{1,h}, \kappa_h)$ for
-   party 1 ($h \in (0, \bar h)$) such that each $\kappa_h$ is more informative than $\kappa_*$ in
-   Blackwell's sense, $|f_1^h - f_1| \le C h f_1$ on $(\underline\theta_1, \bar\theta_1)$ (with
-   uniform CDF convergence), and the selected equilibria exist and satisfy
-   $q_G[F_{1,h}, F_2] < q_G[F_{1,*}, F_2]$ across all escalation technologies $G$. -/
+   For every $r > 0$, there exist a nonnegative integrable prior benefit distribution
+   $\mu_{\mathrm{prior}}$, regular distributions $F_{1,*} \ne F_2$ induced by Markov signals
+   $\kappa_*, \kappa_2$ about benefits drawn from $\mu_{\mathrm{prior}}$, and a family of signals
+   $h \mapsto (F_{1,h}, \kappa_h)$ for party 1 ($h \in (0, \bar h)$) such that each $\kappa_h$ is
+   more informative than $\kappa_*$ in Blackwell's sense, $|f_1^h - f_1| \le C h f_1$ on
+   $(\underline\theta_1, \bar\theta_1)$ (with uniform CDF convergence), and for every escalation
+   technology $G$, the limits $q^{(r)}_G[F_{1,h}, F_2]$ and $q^{(r)}_G[F_{1,*}, F_2]$ exist and
+   satisfy $q^{(r)}_G[F_{1,h}, F_2] < q^{(r)}_G[F_{1,*}, F_2]$. -/
 def thmLocalOnesidedAndReversalSpec : Prop :=
   (∀ (F : RegularValueDist) (δ : ℝ → ℝ),
     IsLocalOnesidedDirection F δ →
@@ -162,7 +212,7 @@ def thmLocalOnesidedAndReversalSpec : Prop :=
         IsProbabilityMeasure μ_η ∧
           IsMeanPreservingSpread F.μ μ_η ∧
           μ_η ≠ F.μ) →
-      ∃ ηBar > 0, ∀ η ∈ Ioo (0 : ℝ) ηBar,
+      ∃ ηBar > 0, ∃ ρ > 0, ∀ η ∈ Ioo (0 : ℝ) ηBar,
         (∃ F_η : RegularValueDist,
           F_η.μ = perturbedDensityMeasure F δ η ∧
             F_η.θMin = F.θMin ∧ F_η.θMax = F.θMax ∧
@@ -177,58 +227,49 @@ def thmLocalOnesidedAndReversalSpec : Prop :=
                 (∀ c ∈ Ioo (0 : ℝ) 1, IsAsymPerturbedEquilibrium G F_η F c (s₁ c) (s₂ c)) →
                 Tendsto (fun c ↦ perturbedStrategyPeaceProb G F_η.μ F.μ c (s₁ c) (s₂ c))
                   (𝓝[<] (1 : ℝ)) (𝓝 (asymPeaceProb G F_η F))) ∧
-              peaceProb G F < asymPeaceProb G F_η F) ∧
-    ∃ (μ_prior : Measure ℝ) (F₂ F₁_start : RegularValueDist)
-      (κ₂ κ_start : ProbabilityTheory.Kernel ℝ ℝ)
-      (F₁_imp : ℝ → RegularValueDist) (κ_imp : ℝ → ProbabilityTheory.Kernel ℝ ℝ)
-      (hBar : ℝ),
-      IsProbabilityMeasure μ_prior ∧
-        μ_prior (Ici (0 : ℝ))ᶜ = 0 ∧
-        Integrable (fun x : ℝ ↦ x) μ_prior ∧
-        0 < hBar ∧
-        F₁_start.μ ≠ F₂.μ ∧
-        InducesPosteriorValueDist μ_prior κ₂ F₂ ∧
-        InducesPosteriorValueDist μ_prior κ_start F₁_start ∧
-        HasComparableUpperTails F₁_start F₂ ∧
-        (∃ C > 0, ∀ h ∈ Ioo (0 : ℝ) hBar, ∀ x ∈ F₁_start.interiorInterval,
-          |(F₁_imp h).f x - F₁_start.f x| ≤ C * h * F₁_start.f x) ∧
-        (∀ ε > 0, ∃ δ₀ > 0, ∀ h ∈ Ioo (0 : ℝ) δ₀, ∀ x : ℝ,
-          |(F₁_imp h).cdfFn x - F₁_start.cdfFn x| < ε) ∧
-        ∀ h ∈ Ioo (0 : ℝ) hBar,
-          (F₁_imp h).θMin = F₁_start.θMin ∧
-            InducesPosteriorValueDist μ_prior (κ_imp h) (F₁_imp h) ∧
-            IsBlackwellMoreInformative μ_prior (κ_imp h) κ_start ∧
-            IsMeanPreservingSpread F₁_start.μ (F₁_imp h).μ ∧
-            (F₁_imp h).μ ≠ F₁_start.μ ∧
-            IsNontrivialComparison F₁_start.μ (F₁_imp h).μ ∧
-            HasComparableUpperTails (F₁_imp h) F₂ ∧
-            ∀ G : EscalationTech,
-              IsAsymWildTypeSelectedProfile G (F₁_imp h) F₂
-                (asymSelectedPhysicalStrategy₁ G (F₁_imp h) F₂)
-                (asymSelectedPhysicalStrategy₂ G (F₁_imp h) F₂) ∧
-                IsAsymWildTypeSelectedProfile G F₁_start F₂
-                  (asymSelectedPhysicalStrategy₁ G F₁_start F₂)
-                  (asymSelectedPhysicalStrategy₂ G F₁_start F₂) ∧
-                (∀ (s₁ s₂ : ℝ → ℝ → ℝ≥0∞),
-                  (∀ c ∈ Ioo (0 : ℝ) 1,
-                    IsAsymPerturbedEquilibrium G (F₁_imp h) F₂ c (s₁ c) (s₂ c)) →
-                  Tendsto
-                    (fun c ↦ perturbedStrategyPeaceProb G (F₁_imp h).μ F₂.μ c (s₁ c) (s₂ c))
-                    (𝓝[<] (1 : ℝ)) (𝓝 (asymPeaceProb G (F₁_imp h) F₂))) ∧
-                (∀ (s₁ s₂ : ℝ → ℝ → ℝ≥0∞),
-                  (∀ c ∈ Ioo (0 : ℝ) 1,
-                    IsAsymPerturbedEquilibrium G F₁_start F₂ c (s₁ c) (s₂ c)) →
-                  Tendsto
-                    (fun c ↦ perturbedStrategyPeaceProb G F₁_start.μ F₂.μ c (s₁ c) (s₂ c))
-                    (𝓝[<] (1 : ℝ)) (𝓝 (asymPeaceProb G F₁_start F₂))) ∧
-                asymPeaceProb G (F₁_imp h) F₂ < asymPeaceProb G F₁_start F₂
+              ∀ r : ℝ, 0 < r →
+                ∃ q_r : ℝ,
+                  HasTwoRatePeaceLimit G F_η F r q_r ∧
+                    (r = 1 → q_r = asymPeaceProb G F_η F) ∧
+                    (|r - 1| < ρ → peaceProb G F < q_r) ∧
+                    (F.θMax = ⊤ → peaceProb G F < q_r)) ∧
+    ∀ r : ℝ, 0 < r →
+      ∃ (μ_prior : Measure ℝ) (F₂ F₁_start : RegularValueDist)
+        (κ₂ κ_start : ProbabilityTheory.Kernel ℝ ℝ)
+        (F₁_imp : ℝ → RegularValueDist) (κ_imp : ℝ → ProbabilityTheory.Kernel ℝ ℝ)
+        (hBar : ℝ),
+        IsProbabilityMeasure μ_prior ∧
+          μ_prior (Ici (0 : ℝ))ᶜ = 0 ∧
+          Integrable (fun x : ℝ ↦ x) μ_prior ∧
+          0 < hBar ∧
+          F₁_start.μ ≠ F₂.μ ∧
+          InducesPosteriorValueDist μ_prior κ₂ F₂ ∧
+          InducesPosteriorValueDist μ_prior κ_start F₁_start ∧
+          HasComparableUpperTails F₁_start F₂ ∧
+          (∃ C > 0, ∀ h ∈ Ioo (0 : ℝ) hBar, ∀ x ∈ F₁_start.interiorInterval,
+            |(F₁_imp h).f x - F₁_start.f x| ≤ C * h * F₁_start.f x) ∧
+          (∀ ε > 0, ∃ δ₀ > 0, ∀ h ∈ Ioo (0 : ℝ) δ₀, ∀ x : ℝ,
+            |(F₁_imp h).cdfFn x - F₁_start.cdfFn x| < ε) ∧
+          ∀ h ∈ Ioo (0 : ℝ) hBar,
+            (F₁_imp h).θMin = F₁_start.θMin ∧
+              InducesPosteriorValueDist μ_prior (κ_imp h) (F₁_imp h) ∧
+              IsBlackwellMoreInformative μ_prior (κ_imp h) κ_start ∧
+              IsMeanPreservingSpread F₁_start.μ (F₁_imp h).μ ∧
+              (F₁_imp h).μ ≠ F₁_start.μ ∧
+              IsNontrivialComparison F₁_start.μ (F₁_imp h).μ ∧
+              HasComparableUpperTails (F₁_imp h) F₂ ∧
+              ∀ G : EscalationTech,
+                ∃ q_imp q_start : ℝ,
+                  HasTwoRatePeaceLimit G (F₁_imp h) F₂ r q_imp ∧
+                    HasTwoRatePeaceLimit G F₁_start F₂ r q_start ∧
+                    q_imp < q_start
 
 /-!
 ## Section 3.1: Selection and Concession Behavior (`\ref{sec:equilibrium}`, `main.tex`)
 -/
 
-/-- **Proposition 1** (`\ref{prop:equilibrium}`, Equilibrium and selection; `main.tex`, Section 3.1,
-proved in Appendix A via Lemmas 1 and 2):
+/-- **Proposition 2** (`\ref{prop:equilibrium}`, Equilibrium and selection; `main.tex`, Section 3.1,
+proved in Appendix A via Lemmas OA.2 and OA.3):
 Let $F_1, F_2$, and $G$ satisfy Assumption 1 (`\ref{ass:regularity}`).
 1. **(a) Perturbed equilibrium in type coordinates and lowest-type normalization:**
    For every $c \in (0, 1)$, there exist a canonical lowest-type-zero perturbed equilibrium
@@ -346,7 +387,7 @@ def obsTechnologyNeutralitySpec : Prop :=
 ## Section 4: Economic Implications and Limits (`\ref{sec:implications}`, `main.tex`)
 -/
 
-/-- **Proposition 2** (`\ref{prop:asym-welfare}`, One-sided information can lower welfare;
+/-- **Proposition 3** (`\ref{prop:asym-welfare}`, One-sided information can lower welfare;
 `main.tex`, Section 4.1, proved in Appendix E):
 There exist a baseline distribution $F_0$ satisfying Assumptions 1(a) and 2 (`\ref{ass:shape}`,
 `HasConvexBaselineExposure F₀`) and a mean-preserving spread $F_1 \ne F_0$ of $F_0$ satisfying
@@ -387,7 +428,7 @@ def propAsymWelfareCanFallSpec : Prop :=
           strategyExAnteUtility G F₁.μ F₀.μ σ₁_exit σ₂_exit +
             strategyExAnteUtility G F₀.μ F₁.μ σ₂_exit σ₁_exit < 2 * exAnteUtility G F₀
 
-/-- **Proposition 3(i)** (`\ref{FOD}`, Higher stakes — first-order dominance lowers peace;
+/-- **Proposition 4(i)** (`\ref{FOD}`, Higher stakes — first-order dominance lowers peace;
 `main.tex`, Section 4.2, proved in Appendix E):
 If $F^0$ and $F^1$ satisfy Assumption 1(a) and $F^1$ first-order stochastically dominates $F^0$,
 then $q_G[F^1] \le q_G[F^0]$ for every escalation technology $G$, strictly if $F^1 \ne F^0$. -/
@@ -397,7 +438,7 @@ def propHigherStakesLowerPeaceSpec : Prop :=
       peaceProb G F₁ ≤ peaceProb G F₀ ∧
         (F₀.μ ≠ F₁.μ → peaceProb G F₁ < peaceProb G F₀)
 
-/-- **Proposition 3(ii)** (`\ref{FOD}`, alias `\ref{fod-welfare}`, Higher stakes — named
+/-- **Proposition 4(ii)** (`\ref{FOD}`, alias `\ref{fod-welfare}`, Higher stakes — named
 distributions on $[0, 1]$; `main.tex`, Section 4.2, proved in Appendix E):
 For $F^0(x) = x$ (`uniformZeroOne`) and $F^1(x) = x^2$ (`quadraticZeroOne`) on $[0, 1]$, $F^1$
 strictly first-order stochastically dominates $F^0$, and for every escalation technology $G$, both
@@ -410,12 +451,12 @@ def propHigherStakesExampleSpec : Prop :=
       peaceProb G quadraticZeroOne < peaceProb G uniformZeroOne ∧
         exAnteUtility G quadraticZeroOne < exAnteUtility G uniformZeroOne
 
-/-- **Proposition 3** (`\ref{FOD}`, alias `\ref{fod-welfare}`, Higher stakes; `main.tex`,
+/-- **Proposition 4** (`\ref{FOD}`, alias `\ref{fod-welfare}`, Higher stakes; `main.tex`,
 Section 4.2, proved in Appendix E): combined statement of parts (i) and (ii). -/
 def propHigherStakesSpec : Prop :=
   propHigherStakesLowerPeaceSpec ∧ propHigherStakesExampleSpec
 
-/-- **Proposition 3(ii) (existential consequence)** (`\ref{FOD}`, alias `\ref{fod-welfare}`, Higher
+/-- **Proposition 4(ii) (existential consequence)** (`\ref{FOD}`, alias `\ref{fod-welfare}`, Higher
 stakes can lower utility; `main.tex`, Section 4.2, proved in Appendix E):
 There exist regular posterior-value distributions $F^0, F^1$ such that $F^1$ strictly first-order
 stochastically dominates $F^0$, yet for every escalation technology $G$, both the probability of
@@ -444,12 +485,11 @@ def corAnyInfoBeatsNoneEqualMeansSpec : Prop :=
               Filter.liminf (fun c ↦ (q_c c : EReal)) (𝓝[<] (1 : ℝ))
 
 /-!
-## Appendix A: Equilibrium Foundations (`\ref{app:equilibrium}`, `main.tex`)
+## Online Appendix OA (`\ref{app:oa}`, `online.tex`) — Equilibrium results used in Appendix A
 -/
 
-/-- **Lemma 1** (`\ref{wild-type-uniqueness}`, eq. `\eqref{wild-type-matching}`, Characterization of
-the perturbed equilibrium; `main.tex`, Appendix A; the proof is completed in `online.tex`,
-Online Appendix OA: differentiability in Step 2 and Step 3):
+/-- **Lemma OA.2** (`\ref{wild-type-uniqueness}`, `\eqref{wild-type-matching}`),
+Characterization of the perturbed equilibrium (`online.tex`, Online Appendix OA):
 For any $c \in (0, 1)$, escalation technology $G$, and posterior-value distributions $F_1, F_2$
 satisfying Assumption 1(a) with quantile functions $Q_1, Q_2$:
 1. the $c$-perturbed game has a Borel pure-strategy equilibrium $(\sigma_1, \sigma_2)$ (the
@@ -507,8 +547,9 @@ def propPerturbedEquilibriumUniquenessSpec : Prop :=
             perturbedMatchingShift Q₁ Q₂ c = 0 ∧ u₀ = 0 ∧ v₀ = 0 ∧
               EqOn v_c id (Icc 0 1) ∧ EqOn σ₁ σ₂ F₁.supportInterval)
 
-/-- **Lemma 2** (`\ref{FOC}`, eqs. `\eqref{beta-definition}`, `\eqref{equilibrium-survival}`,
-`\eqref{FOC-i}`, Selected symmetric equilibrium; `main.tex`, Appendix A):
+/-- **Lemma OA.3** (`\ref{FOC}`, `\eqref{FOC-i}`, `online.tex`, Online Appendix OA),
+Selected symmetric equilibrium. See `\eqref{beta-definition}` and `\eqref{equilibrium-survival}`
+in Appendix A of `main.tex`.
 Under Assumption 1 (`F : RegularValueDist`, `G : EscalationTech`):
 1. `selectedPhysicalStrategy G F` ($\tau = H_G^{-1} \circ \beta_F$) is selected both on
    $[\underline\theta, \bar\theta)$ among lowest-type-zero perturbed equilibria
@@ -549,9 +590,9 @@ def propSelectedSymmetricEquilibriumSpec : Prop :=
       (∀ θ ∈ F.halfOpenSupport, ∀ a : ℝ≥0∞,
         unperturbedInterimPayoff G F θ a σ ≤ unperturbedInterimPayoff G F θ (σ θ) σ)
 
-/-- **Lemma 3** (`\ref{limit-matching}`, eqs. `\eqref{kappa-condition}`, `\eqref{eq:tail}`,
-`\eqref{limit-matching-eq}`, Selected rank matching and wild-type limits; stated in `main.tex`,
-Appendix A; proved in `online.tex`, Online Appendix OA, with Lemma OA.2):
+/-- **Lemma OA.5** (`\ref{limit-matching}`, `online.tex`, Online Appendix OA),
+Selected rank matching and wild-type limits. See Lemma OA.4 and Appendix A of `main.tex`,
+`\eqref{kappa-condition}`, `\eqref{eq:tail}` and `\eqref{limit-matching-eq}`.
 For any $F_1, F_2$ and $G$ satisfying Assumption 1 with $Q_i = F_i.\mathrm{quantileFn}$:
 1. **(Sequential convergence to $E_k$, part (a)):** Along any sequence $c_n \in (0, 1)$ with
    $c_n \uparrow 1$ and $C_{c_n} \to k \in \mathbb R$, $k$ is admissible
@@ -732,9 +773,9 @@ def lemmaLimitMatchingSpec : Prop :=
       (F₂.θMax < F₁.θMax → Tendsto (perturbedMatchingShift Q₁ Q₂) (𝓝[<] (1 : ℝ)) atTop) ∧
       (F₁.θMax < F₂.θMax → Tendsto (perturbedMatchingShift Q₁ Q₂) (𝓝[<] (1 : ℝ)) atBot)
 
-/-- **Lemma 4** (`\ref{disaster-formula}`, eqs. `\eqref{disaster-eq}`,
-`\eqref{symmetric-disaster-formula}`, Disaster probability under rank matching; `main.tex`,
-Appendix A):
+/-- **Lemma OA.6** (`\ref{disaster-formula}`, `\eqref{symmetric-disaster-formula}`, `online.tex`,
+Online Appendix OA), Disaster probability under rank matching. See `\eqref{disaster-eq}` in
+Appendix A of `main.tex`.
 For any $F_1, F_2$ satisfying Assumption 1(a), any admissible shift $k \in \mathbb R$
 (`IsAdmissibleShift F₁.quantileFn F₂.quantileFn k`), and any escalation technologies $G_1, G_2$:
 1. the probability of peace $q_{G_1}(E_k)$ satisfies the disaster formula (`\eqref{disaster-eq}`)
@@ -770,7 +811,7 @@ def lemmaDisasterFormulaSpec : Prop :=
 ## Appendix B: The Comparison Lemma and the Symmetric Results (`\ref{app:symmetric}`, `main.tex`)
 -/
 
-/-- **Lemma 5** (`\ref{lem:integrated-quantile}`, Integrated-quantile comparison; `main.tex`,
+/-- **Lemma 1** (`\ref{lem:integrated-quantile}`, Integrated-quantile comparison; `main.tex`,
 Appendix B):
 Let $\mu$ and $\hat\mu$ be Borel probability distributions on $[0, \infty)$ with finite means,
 possibly with atoms, whose integrated quantile functions
@@ -806,10 +847,10 @@ def lemmaIntegratedQuantileComparisonSpec : Prop :=
                  2 * ∫ u in (0 : ℝ)..1, (1 - u) * Φ (quantileExposure (quantile μ) u)))
 
 /-!
-## Online Appendix OA: Equilibrium Verification and Selection (`\ref{app:oa}`, `online.tex`)
+## Online Appendix OA: Upper tails and selection (`\ref{app:oa}`, `online.tex`)
 -/
 
-/-- **Lemma OA.2** (`\ref{lem:tail-criterion}`, Comparable upper tails; `online.tex`, Online
+/-- **Lemma OA.4** (`\ref{lem:tail-criterion}`, Comparable upper tails; `online.tex`, Online
 Appendix OA):
 Let $F_1$ and $F_2$ satisfy Assumption 1(a) with quantile functions $Q_i = F_i^{-1}$. The
 top-rank matching integral `\eqref{kappa-condition}` converges absolutely
@@ -830,7 +871,7 @@ def lemmaComparableTailsSpec : Prop :=
           (∃ l₂ > 0, Tendsto F₂.f (𝓝[<] θTop) (𝓝 l₂))) →
         HasConvergentMatchingShift Q₁ Q₂)
 
-/-- **Proposition OA.3** (`\ref{prop:selection}`, alias `\ref{cor:tail-classification}`, Upper tails
+/-- **Proposition OA.7** (`\ref{prop:selection}`, alias `\ref{cor:tail-classification}`, Upper tails
 and equilibrium selection; `online.tex`, Online Appendix OA):
 Let $F_1, F_2$ and $G$ satisfy Assumption 1 (`\ref{ass:regularity}`), and let
 $C_c = \mathrm{perturbedMatchingShift}\,Q_1\,Q_2\,c$. Every $c \in (0, 1)$ admits a $c$-perturbed
@@ -930,7 +971,7 @@ def propUpperTailSelectionSpec : Prop :=
                     strategyPeaceProb G F₁.μ F₂.μ p₁ p₂ = shiftedPeaceProb G F₁ F₂ κ) ∧
               Tendsto q_c (𝓝[<] (1 : ℝ)) (𝓝 (shiftedPeaceProb G F₁ F₂ κ)))
 
-/-- **Remark OA.4** (`\ref{rem:finite-c}`, Rare wild types; `online.tex`, Online Appendix OA):
+/-- **Remark OA.8** (`\ref{rem:finite-c}`, Rare wild types; `online.tex`, Online Appendix OA):
 Under the hypotheses of Theorem 2 (`\ref{thm:global-peace}`), if $F_1 \ne F_0$ or $F_2 \ne F_0$,
 then in the perturbed game itself $q_c[F_0, F_0] \to q_G[F_0]$ as $c \uparrow 1$ and there exists a
 threshold $c_0 \in (0, 1)$ such that $q_c[F_1, F_2] > q_c[F_0, F_0]$ for every $c \in (c_0, 1)$
@@ -948,6 +989,122 @@ def remRareWildTypesSpec : Prop :=
         let q₀_c := fun c ↦ perturbedStrategyPeaceProb G F₀.μ F₀.μ c (σ₀₁ c) (σ₀₂ c)
         Tendsto q₀_c (𝓝[<] (1 : ℝ)) (𝓝 (peaceProb G F₀)) ∧
           ∃ c₀ ∈ Ioo (0 : ℝ) 1, ∀ c ∈ Ioo c₀ 1, q₀_c c < q_c c
+
+/-- **Unequal wild-type probabilities** (`online.tex`, Online Appendix OA,
+eqs. `\eqref{two-rate-matching}` & `\eqref{rate-shift}`):
+For any $F_1, F_2$ and $G$ satisfying Assumption 1 with quantile functions $Q_1, Q_2$:
+1. **(Existence, uniqueness, and rank matching `\eqref{two-rate-matching}`):** Every pair
+   $(c_1, c_2) \in (0, 1)^2$ admits a $(c_1, c_2)$-perturbed equilibrium $(\sigma_1, \sigma_2)$,
+   unique on `F₁.posSupportInterval × F₂.posSupportInterval`, with finite common top exposure
+   $\bar b > 0$, lowest escalating ranks $u_0, v_0 \in [0, 1)$ ($u_0 v_0 = 0$), rank matching
+   $A_2(v) = A_1(u) + C(c_1, c_2)$, and exposure derivatives
+   $b_1'(u) = c_1 Q_2(v(u)) / (1 - c_1 u)$ and $b_2'(v) = c_2 Q_1(u(v)) / (1 - c_2 v)$;
+2. **(Two-rate sequential limits):** Along any $(c_{1,n}, c_{2,n}) \in (0, 1)^2$ tending to
+   $(1, 1)$: if $C(c_{1,n}, c_{2,n}) \to k \in \mathbb R$, then $k$ is admissible, $E_k$ is an
+   equilibrium of the unperturbed game on `F₁.interiorInterval × F₂.interiorInterval`, and matched
+   ranks, planned exposures, physical strategies on interiors, and peace probabilities converge to
+   those of $E_k$; if $C(c_{1,n}, c_{2,n}) \to \pm\infty$, then
+   $q_{c_{1,n}, c_{2,n}}[F_1, F_2] \to 1$;
+3. **(Ratio shift `\eqref{rate-shift}`):** If $\bar\theta_1 = \bar\theta_2 = \bar\theta$ and
+   $C_c \to \kappa \in \mathbb R$ as $c \uparrow 1$, then for every $r > 0$, setting
+   $a = (\log r) / \bar\theta$ (with $1 / \infty := 0$), $C(c_1, c_2) \to \kappa + a$ along
+   `ratioWildTypeFilter r`, $\kappa + a$ is admissible, and
+   `HasTwoRatePeaceLimit G F₁ F₂ r (shiftedPeaceProb G F₁ F₂ (κ + a))`. -/
+def lemmaTwoRateWildTypeLimitsSpec : Prop :=
+  ∀ (F₁ F₂ : RegularValueDist) (G : EscalationTech),
+    let Q₁ := F₁.quantileFn
+    let Q₂ := F₂.quantileFn
+    (∀ c₁ ∈ Ioo (0 : ℝ) 1, ∀ c₂ ∈ Ioo (0 : ℝ) 1,
+      ∃ (σ₁ σ₂ : ℝ → ℝ≥0∞) (u₀ v₀ bTop : ℝ) (v_c u_c : ℝ → ℝ),
+        IsTwoRatePerturbedEquilibrium G F₁ F₂ c₁ c₂ σ₁ σ₂ ∧
+          (∀ σ₁' σ₂' : ℝ → ℝ≥0∞, IsTwoRatePerturbedEquilibrium G F₁ F₂ c₁ c₂ σ₁' σ₂' →
+            EqOn σ₁' σ₁ F₁.posSupportInterval ∧ EqOn σ₂' σ₂ F₂.posSupportInterval) ∧
+          (∀ x ∈ F₁.supportInterval, σ₁ x < G.tMax) ∧
+          (∀ y ∈ F₂.supportInterval, σ₂ y < G.tMax) ∧
+          u₀ ∈ Ico (0 : ℝ) 1 ∧ v₀ ∈ Ico (0 : ℝ) 1 ∧ u₀ * v₀ = 0 ∧ 0 < bTop ∧
+          (let b₁ := fun u ↦ G.hazardClock (σ₁ (Q₁ u)).toReal
+           let b₂ := fun v ↦ G.hazardClock (σ₂ (Q₂ v)).toReal
+           ContinuousOn b₁ (Ico 0 1) ∧ ContinuousOn b₂ (Ico 0 1) ∧
+             Tendsto b₁ (𝓝[<] 1) (𝓝 bTop) ∧ Tendsto b₂ (𝓝[<] 1) (𝓝 bTop) ∧
+             (∀ u ∈ Icc 0 u₀, b₁ u = 0) ∧ (∀ v ∈ Icc 0 v₀, b₂ v = 0) ∧
+             StrictMonoOn b₁ (Ico u₀ 1) ∧ StrictMonoOn b₂ (Ico v₀ 1) ∧
+             ContinuousOn v_c (Icc u₀ 1) ∧ StrictMonoOn v_c (Icc u₀ 1) ∧
+             MapsTo v_c (Icc u₀ 1) (Icc v₀ 1) ∧ MapsTo u_c (Icc v₀ 1) (Icc u₀ 1) ∧
+             LeftInvOn u_c v_c (Icc u₀ 1) ∧ RightInvOn u_c v_c (Icc v₀ 1) ∧
+             v_c u₀ = v₀ ∧ v_c 1 = 1 ∧
+             (∀ u ∈ Ioo u₀ 1, ∀ v ∈ Ioo v₀ 1,
+               b₁ u = b₂ v ↔
+                 twoRateMatchingIndex Q₂ c₂ v =
+                   twoRateMatchingIndex Q₁ c₁ u + twoRateMatchingShift Q₁ Q₂ c₁ c₂) ∧
+             (∀ u ∈ Ioo u₀ 1,
+               b₁ u = b₂ (v_c u) ∧ DifferentiableAt ℝ b₁ u ∧
+                 deriv b₁ u = c₁ * Q₂ (v_c u) / (1 - c₁ * u)) ∧
+             (∀ v ∈ Ioo v₀ 1,
+               b₂ v = b₁ (u_c v) ∧ DifferentiableAt ℝ b₂ v ∧
+                 deriv b₂ v = c₂ * Q₁ (u_c v) / (1 - c₂ * v)))) ∧
+      (∀ (c₁_seq c₂_seq : ℕ → ℝ) (k : ℝ),
+        (∀ n, c₁_seq n ∈ Ioo (0 : ℝ) 1 ∧ c₂_seq n ∈ Ioo (0 : ℝ) 1) →
+        Tendsto c₁_seq atTop (𝓝 1) →
+        Tendsto c₂_seq atTop (𝓝 1) →
+        Tendsto (fun n ↦ twoRateMatchingShift Q₁ Q₂ (c₁_seq n) (c₂_seq n)) atTop (𝓝 k) →
+        let u₀ := shiftedLowestRank₁ Q₁ Q₂ k
+        let v₀ := shiftedLowestRank₂ Q₁ Q₂ k
+        let v := shiftedRankMatch Q₁ Q₂ k
+        let b₁ := shiftedExposure₁ Q₁ Q₂ k
+        let b₂ := shiftedExposure₂ Q₁ Q₂ k
+        let σ₁_k := shiftedExtendedStrategy₁ G F₁ F₂ k
+        let σ₂_k := shiftedExtendedStrategy₂ G F₁ F₂ k
+        IsAdmissibleShift Q₁ Q₂ k ∧
+          u₀ ∈ Ico (0 : ℝ) 1 ∧ v₀ ∈ Ico (0 : ℝ) 1 ∧ u₀ * v₀ = 0 ∧
+          (∀ θ₁ ∈ F₁.interiorInterval, ∀ a : ℝ≥0∞,
+            unperturbedInterimPayoff G F₂ θ₁ a σ₂_k ≤
+              unperturbedInterimPayoff G F₂ θ₁ (σ₁_k θ₁) σ₂_k) ∧
+          (∀ θ₂ ∈ F₂.interiorInterval, ∀ a : ℝ≥0∞,
+            unperturbedInterimPayoff G F₁ θ₂ a σ₁_k ≤
+              unperturbedInterimPayoff G F₁ θ₂ (σ₂_k θ₂) σ₁_k) ∧
+          ∀ (σ₁ σ₂ : ℝ → ℝ → ℝ → ℝ≥0∞),
+            (∀ c₁ ∈ Ioo (0 : ℝ) 1, ∀ c₂ ∈ Ioo (0 : ℝ) 1,
+              IsTwoRatePerturbedEquilibrium G F₁ F₂ c₁ c₂ (σ₁ c₁ c₂) (σ₂ c₁ c₂)) →
+            (∀ u ∈ Ioo u₀ 1,
+              Tendsto
+                (fun n ↦ sInf {w ∈ Ioo (0 : ℝ) 1 |
+                  σ₁ (c₁_seq n) (c₂_seq n) (Q₁ u) ≤ σ₂ (c₁_seq n) (c₂_seq n) (Q₂ w)})
+                atTop (𝓝 (v u))) ∧
+              (∀ u ∈ Ioo (0 : ℝ) 1,
+                Tendsto (fun n ↦ G.hazardClock (σ₁ (c₁_seq n) (c₂_seq n) (Q₁ u)).toReal)
+                  atTop (𝓝 (b₁ u))) ∧
+              (∀ w ∈ Ioo (0 : ℝ) 1,
+                Tendsto (fun n ↦ G.hazardClock (σ₂ (c₁_seq n) (c₂_seq n) (Q₂ w)).toReal)
+                  atTop (𝓝 (b₂ w))) ∧
+              (∀ x ∈ F₁.interiorInterval,
+                Tendsto (fun n ↦ σ₁ (c₁_seq n) (c₂_seq n) x) atTop (𝓝 (σ₁_k x))) ∧
+              (∀ y ∈ F₂.interiorInterval,
+                Tendsto (fun n ↦ σ₂ (c₁_seq n) (c₂_seq n) y) atTop (𝓝 (σ₂_k y))) ∧
+              Tendsto
+                (fun n ↦ twoRatePerturbedStrategyPeaceProb G F₁.μ F₂.μ (c₁_seq n) (c₂_seq n)
+                  (σ₁ (c₁_seq n) (c₂_seq n)) (σ₂ (c₁_seq n) (c₂_seq n)))
+                atTop (𝓝 (shiftedPeaceProb G F₁ F₂ k))) ∧
+      (∀ (c₁_seq c₂_seq : ℕ → ℝ),
+        (∀ n, c₁_seq n ∈ Ioo (0 : ℝ) 1 ∧ c₂_seq n ∈ Ioo (0 : ℝ) 1) →
+        Tendsto c₁_seq atTop (𝓝 1) →
+        Tendsto c₂_seq atTop (𝓝 1) →
+        (Tendsto (fun n ↦ twoRateMatchingShift Q₁ Q₂ (c₁_seq n) (c₂_seq n)) atTop atTop ∨
+          Tendsto (fun n ↦ twoRateMatchingShift Q₁ Q₂ (c₁_seq n) (c₂_seq n)) atTop atBot) →
+        ∀ (σ₁ σ₂ : ℝ → ℝ → ℝ → ℝ≥0∞),
+          (∀ c₁ ∈ Ioo (0 : ℝ) 1, ∀ c₂ ∈ Ioo (0 : ℝ) 1,
+            IsTwoRatePerturbedEquilibrium G F₁ F₂ c₁ c₂ (σ₁ c₁ c₂) (σ₂ c₁ c₂)) →
+          Tendsto
+            (fun n ↦ twoRatePerturbedStrategyPeaceProb G F₁.μ F₂.μ (c₁_seq n) (c₂_seq n)
+              (σ₁ (c₁_seq n) (c₂_seq n)) (σ₂ (c₁_seq n) (c₂_seq n)))
+            atTop (𝓝 1)) ∧
+      (∀ κ : ℝ, F₁.θMax = F₂.θMax →
+        Tendsto (perturbedMatchingShift Q₁ Q₂) (𝓝[<] (1 : ℝ)) (𝓝 κ) →
+        ∀ r : ℝ, 0 < r →
+          let a := if F₁.θMax = ⊤ then 0 else Real.log r / F₁.θMax.toReal
+          Tendsto (fun p : ℝ × ℝ ↦ twoRateMatchingShift Q₁ Q₂ p.1 p.2)
+            (ratioWildTypeFilter r) (𝓝 (κ + a)) ∧
+            IsAdmissibleShift Q₁ Q₂ (κ + a) ∧
+            HasTwoRatePeaceLimit G F₁ F₂ r (shiftedPeaceProb G F₁ F₂ (κ + a)))
 
 /-!
 ## Online Appendix OC: The Baseline Condition (`\ref{app:baseline}`, `online.tex`)
@@ -1019,7 +1176,7 @@ def propPlannedExposureOrderingSpec : Prop :=
 Suppose $F_0, F_1, F_2$ satisfy Assumption 1(a) and $F_1, F_2$ are mean-preserving spreads of
 $F_0$:
 1. **(i) Shape-free expected exposure reduction:** Without Assumption 2 (`\ref{ass:shape}`),
-   $Z_{F_0}$ is integrable with $\mathbb E[Z_{F_0}] > 0$ (covering Case (a) of Proposition OA.3
+   $Z_{F_0}$ is integrable with $\mathbb E[Z_{F_0}] > 0$ (covering Case (a) of Proposition OA.7
    where $Z_{12} = 0$), and for every admissible $k \in \mathbb R$ (`IsAdmissibleShift`, including
    Case (c) at $k = \kappa$), $Z_{12,k}$ is integrable under $F_1 \otimes F_2$ and satisfies
    $\mathbb E[Z_{12,k}] \le \mathbb E[Z_{F_0}]$, strictly if $F_1 \ne F_0$ or $F_2 \ne F_0$;

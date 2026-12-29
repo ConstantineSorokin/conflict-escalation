@@ -20,9 +20,10 @@ open Escalation Escalation.MathEcon
 #print axioms certified_symmetricPeaceIsLimit
 #print axioms certified_nontrivialComparisonIffNe
 
--- Section 2.3 main theorems (`main.tex`)
+-- Section 2.3 main theorems & Proposition 1 (`main.tex`)
 #print axioms certified_thmInformationPeaceAndWelfare
 #print axioms certified_thmGlobalPeace
+#print axioms certified_propSymmetricMinimum
 #print axioms certified_thmLocalOnesidedAndReversal
 
 -- Section 3.1 equilibrium & selection (`main.tex`)
@@ -37,17 +38,20 @@ open Escalation Escalation.MathEcon
 #print axioms certified_propHigherStakesCanLowerWelfare
 #print axioms certified_corAnyInfoBeatsNoneEqualMeans
 
--- Appendices A & B (`main.tex`)
+-- Equilibrium lemmas OA.2, OA.3, OA.5 and OA.6 used in Appendix A
 #print axioms certified_propPerturbedEquilibriumUniqueness
 #print axioms certified_propSelectedSymmetricEquilibrium
 #print axioms certified_lemmaLimitMatching
 #print axioms certified_lemmaDisasterFormula
+
+-- Appendix B, Lemma 1
 #print axioms certified_lemmaIntegratedQuantileComparison
 
 -- Online Appendices OA, OC, OD, & OE (`online.tex`)
 #print axioms certified_lemmaComparableTails
 #print axioms certified_propUpperTailSelection
 #print axioms certified_remRareWildTypes
+#print axioms certified_lemmaTwoRateWildTypeLimits
 #print axioms certified_propSufficientShapeConditions
 #print axioms certified_propPlannedExposureOrdering
 #print axioms certified_corAsymExposureOrdering

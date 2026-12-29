@@ -12,8 +12,8 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 Proves that for every $c \in (0, 1)$, `perturbedExtendedStrategy G F c` is a pure-strategy
 interim equilibrium of the $c$-wild-type-perturbed escalation game (`IsPerturbedEquilibrium`),
 and that *every* `IsPerturbedEquilibrium` agrees with `perturbedExtendedStrategy G F c` everywhere
-on `F.supportInterval` (`main.tex`, Section 3.1 & Appendix A, Lemmas 1–2), for general supports
-$0 \le \underline\theta < \bar\theta \le \infty$ (finite mean) and $0 < \bar T \le \infty$.
+on `F.supportInterval` (`main.tex`, Section 3.1, and `online.tex`, Lemmas OA.2–OA.3), for general
+supports $0 \le \underline\theta < \bar\theta \le \infty$ (finite mean) and $0 < \bar T \le \infty$.
 -/
 
 namespace Escalation
@@ -25,12 +25,12 @@ open scoped ENNReal Topology
 
 /-- Perturbed planned exposure
 $\beta_{F,c}(x) = \int_{\underline\theta}^x \frac{z c f(z)}{1 - c F(z)}\,dz$
-(`main.tex`, Appendix A, Lemma 2). -/
+(`online.tex`, Lemma OA.3, eq. `\eqref{perturbed-survival}`). -/
 def perturbedPlannedExposure (F : RegularValueDist) (c : ℝ) (x : ℝ) : ℝ :=
   ∫ z in F.θMin..x, z * c * F.f z / (1 - c * F.cdfFn z)
 
 /-- Perturbed physical concession strategy $\tau_c(x) = H_G^{-1}(\beta_{F,c}(x))$
-(`main.tex`, Appendix A, Lemma 2). -/
+(`online.tex`, Lemma OA.3, eq. `\eqref{perturbed-survival}`). -/
 def perturbedPhysicalStrategy (G : EscalationTech) (F : RegularValueDist) (c : ℝ) (x : ℝ) : ℝ :=
   G.invHazardClock (perturbedPlannedExposure F c x)
 

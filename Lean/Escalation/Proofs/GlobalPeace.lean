@@ -20,7 +20,7 @@ parameterized by the core wild-type limit characterization (`lemmaLimitMatchingC
 * **Part 2:** **Proposition OD.1** (`corAsymExposureOrdering_core_of_limitMatching`,
   `\ref{cor:asym-exposure}`) and harmonic peace bounds for `shiftedPeaceProb`;
 * **Part 3:** **Proposition OE.2** (`corAnyInfoBeatsNone_of_limitMatching`,
-  `\ref{cor:noinfo-general}`), **Proposition OA.3** (`propUpperTailSelection_of_limitMatching`,
+  `\ref{cor:noinfo-general}`), **Proposition OA.7** (`propUpperTailSelection_of_limitMatching`,
   `\ref{prop:selection}` / `\ref{cor:tail-classification}`), and **Theorem 2**
   (`thmGlobalPeace_core_of_limitMatching`, `\ref{thm:global-peace}`).
 -/
@@ -1145,7 +1145,7 @@ private lemma exists_shiftedExposure₁_lt_of_admissible_lt (F₁ F₂ : Regular
 
 /-! ## 2. Connecting `shiftedPeaceProb`, `asymFirstConcessionExposure`, and `HarmonicBound` -/
 
-private theorem shiftedPeaceProb_eq_unitSq_integral (G : EscalationTech)
+theorem shiftedPeaceProb_eq_unitSq_integral (G : EscalationTech)
     (F₁ F₂ : RegularValueDist) {k : ℝ}
     (hadm : IsAdmissibleShift F₁.quantileFn F₂.quantileFn k) :
     shiftedPeaceProb G F₁ F₂ k =
@@ -1165,7 +1165,7 @@ private theorem shiftedPeaceProb_anyInfoBeatsNone (G : EscalationTech)
   rw [shiftedPeaceProb_eq_unitSq_integral G F₁ F₂ hadm]
   exact rankMatched_anyInfoBeatsNone F₁ F₂ (admissibleShift_isRankMatchedPair F₁ F₂ hadm)
 
-private theorem peaceProb_le_and_lt_shiftedPeaceProb (G : EscalationTech)
+theorem peaceProb_le_and_lt_shiftedPeaceProb (G : EscalationTech)
     (F₀ F₁ F₂ : RegularValueDist) (hshape : HasConvexBaselineExposure F₀)
     (hmps₁ : IsMeanPreservingSpread F₀.μ F₁.μ) (hmps₂ : IsMeanPreservingSpread F₀.μ F₂.μ)
     {k : ℝ} (hadm : IsAdmissibleShift F₁.quantileFn F₂.quantileFn k) :
@@ -1262,7 +1262,7 @@ def corAsymExposureOrderingCoreSpec : Prop :=
                     ∫ θ, Φ (firstConcessionExposure F₀ θ) ∂(F₀.μ.prod F₀.μ) < Φ 0)))
 
 /-- **Proposition OD.1 (core $\mathbb R$-domain form)** (`\ref{cor:asym-exposure}`, Asymmetric
-planned-exposure ordering; `online.tex`, Online Appendix OD), parameterized by Lemma 3
+planned-exposure ordering; `online.tex`, Online Appendix OD), parameterized by Lemma OA.5
 (`lemmaLimitMatchingCoreSpec`). -/
 theorem corAsymExposureOrdering_core_of_limitMatching (hL2 : lemmaLimitMatchingCoreSpec) :
     corAsymExposureOrderingCoreSpec := by
@@ -1682,7 +1682,7 @@ private lemma mapClusterPt_peaceProb_dichotomy (hL2 : lemmaLimitMatchingCoreSpec
     exact Or.inl (tendsto_nhds_unique hq'_lim hq_one)
 
 /-- **Proposition OE.2** (`\ref{cor:noinfo-general}`, Unequal means; `online.tex`, Online Appendix
-OE), parameterized by Lemma 3 (`lemmaLimitMatchingCoreSpec`). -/
+OE), parameterized by Lemma OA.5 (`lemmaLimitMatchingCoreSpec`). -/
 theorem corAnyInfoBeatsNone_of_limitMatching (hL2 : lemmaLimitMatchingCoreSpec) :
     corAnyInfoBeatsNoneSpec := by
   intro F₁ F₂ G
@@ -2158,8 +2158,8 @@ private lemma strategyPeaceProb_eq_of_eqOn_interior (G : EscalationTech)
     (strategyPeaceProb_le_of_eqOn_interior G F₁ F₂
       (fun x hx ↦ (h₁ x hx).symm) (fun y hy ↦ (h₂ y hy).symm))
 
-/-- **Proposition OA.3** (`\ref{prop:selection}`, alias `\ref{cor:tail-classification}`, Upper tails
-and equilibrium selection; `online.tex`, Online Appendix OA), parameterized by Lemma 3
+/-- **Proposition OA.7** (`\ref{prop:selection}`, alias `\ref{cor:tail-classification}`, Upper tails
+and equilibrium selection; `online.tex`, Online Appendix OA), parameterized by Lemma OA.5
 (`lemmaLimitMatchingCoreSpec`). -/
 theorem propUpperTailSelection_of_limitMatching (hL2 : lemmaLimitMatchingCoreSpec) :
     propUpperTailSelectionSpec := by
@@ -2396,7 +2396,7 @@ theorem propUpperTailSelection_of_limitMatching (hL2 : lemmaLimitMatchingCoreSpe
 
 /-- **Theorem 2 (core `IsNontrivialComparison` form)** (`\ref{thm:global-peace}`, Unequal
 improvements from a common baseline; `main.tex`, Section 2.3, proved in Appendix C), parameterized
-by Lemma 3 (`lemmaLimitMatchingCoreSpec`). -/
+by Lemma OA.5 (`lemmaLimitMatchingCoreSpec`). -/
 theorem thmGlobalPeace_core_of_limitMatching (hL2 : lemmaLimitMatchingCoreSpec) :
     ∀ (F₀ F₁ F₂ : RegularValueDist) (G : EscalationTech),
       HasConvexBaselineExposure F₀ →

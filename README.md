@@ -19,7 +19,7 @@ from these sources; they are not separate editable versions of the paper.
 | `scripts/reproduce_figure1.py` | Garbling-path benchmarks and figures |
 | `scripts/prepare_arxiv.py` | Combined arXiv source and release packaging |
 | `requirements.txt` | Tested numerical Python dependencies |
-| `Lean/` | All 52 Lean source files, dependency pins, licences and validation records |
+| `Lean/` | All 55 Lean source files, dependency pins, licences and validation records |
 
 Edit the canonical sources above. Do not edit files under `build/` or `dist/`:
 the packaging script regenerates them. Figures are tracked so that compiling the
@@ -68,8 +68,13 @@ needs network access to obtain the toolchain and dependencies. Downloaded
 dependencies and compiled caches are intentionally excluded from this repository.
 
 The last command prints the axiom dependencies even if the build is cached.
-The root module contains checks for 29 certified endpoints and the non-vacuity
-witness. The release record reports only `propext`, `Classical.choice` and
+The package covers Theorems 1–3 and Proposition 1, including the unequal
+wild-type probabilities in Theorems 2 and 3 and the matching and limit
+results in (OA.10)–(OA.11). Theorem 2 bounds a lower limit across arbitrary
+relative rates. Theorem 3 studies limits for fixed positive ratios.
+
+The root module checks 31 certified results and the non-vacuity witness.
+The verification run reported only `propext`, `Classical.choice` and
 `Quot.sound`. See `Lean/RELEASE_VALIDATION.txt` and `Lean/VALIDATION_REPORT.md`
 for the checked scope, historical validation and exclusions. A successful build
 does not itself establish correspondence between a changed manuscript and the

@@ -13,8 +13,8 @@ import Mathlib.Topology.Instances.EReal.Lemmas
 /-!
 # Selected Rank Matching and Strategies in the Wild-Type Limit
 
-Proves Appendix A **Lemma 3 (`\ref{limit-matching}`)** (`main.tex`) and Online Appendix OA
-**Lemma OA.2 (`\ref{lem:tail-criterion}`)** (`online.tex`) for general supports
+Proves **Lemma OA.5 (`\ref{limit-matching}`)** and **Lemma OA.4 (`\ref{lem:tail-criterion}`)**
+in Online Appendix OA (`online.tex`) for general supports
 ($0 \le \underline\theta_i < \bar\theta_i \le \infty$ and $0 < \bar T \le \infty$) and exports clean
 properties of the admissible unperturbed family $E_k$ (`admissibleShift_props`) for downstream
 disaster-probability and global-peace arguments (`AsymPeaceFormula`, `GlobalPeace`).
@@ -1585,7 +1585,7 @@ private lemma unperturbedInterimPayoff_shifted_bestResponse₁_expTech
         rw [h_payoff_mid u hu]
         exact hU₁_le_ustar u hu
 
-private lemma unperturbedInterimPayoff_shifted_bestResponse₁ (G : EscalationTech)
+lemma unperturbedInterimPayoff_shifted_bestResponse₁ (G : EscalationTech)
     (F₁ F₂ : RegularValueDist) {k : ℝ} (hk : IsAdmissibleShift F₁.quantileFn F₂.quantileFn k)
     {θ₁ : ℝ} (hθ₁ : θ₁ ∈ F₁.interiorInterval) (a : ℝ≥0∞) :
     let σ₁ := shiftedExtendedStrategy₁ G F₁ F₂ k
@@ -4880,10 +4880,10 @@ private lemma tendsto_perturbedMatchingShift_atBot_of_θMax_lt (F₁ F₂ : Regu
   dsimp only [Function.comp_apply]
   rw [perturbedMatchingShift_symm, neg_neg]
 
-/-! ### 6. Main Theorem: Lemma 3 (`lemmaLimitMatching`) -/
+/-! ### 6. Lemma OA.5 (`lemmaLimitMatching`) -/
 
-/-- **Lemma 3 (core form)** (`\ref{limit-matching}`, Selected rank matching and wild-type limits;
-`main.tex`, Appendix A). -/
+/-- **Lemma OA.5 (core form)** (`\ref{limit-matching}`, Selected rank matching and wild-type limits,
+`online.tex`, Online Appendix OA). -/
 theorem lemmaLimitMatching (F₁ F₂ : RegularValueDist) :
     let Q₁ := F₁.quantileFn
     let Q₂ := F₂.quantileFn

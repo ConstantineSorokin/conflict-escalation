@@ -15,9 +15,9 @@ import Mathlib.Tactic.Ring
 Defines the concrete model witnesses referenced directly in public statements of *Informational
 Effects in Conflict Escalation*:
 
-* `uniformZeroOne` — $F^0(x) = x$ on $[0, 1]$ (`main.tex` §4.2, Proposition 3(ii)).
+* `uniformZeroOne` — $F^0(x) = x$ on $[0, 1]$ (`main.tex` §4.2, Proposition 4(ii)).
 * `quadraticZeroOne` — $F^1(x) = x^2$ ($f^1(x) = 2x$) on $[0, 1]$ (`main.tex` §4.2,
-  Proposition 3(ii)).
+  Proposition 4(ii)).
 * `uniformTwoThree` — Uniform distribution $F(x) = x - 2$ on $[2, 3]$ (`online.tex`, Online
   Appendix OD, Remark OD.3).
 * `onesidedReverseDirection` — Polynomial perturbation direction
@@ -68,7 +68,7 @@ private theorem quadraticZeroOne_isProb :
   norm_num
 
 /-- Uniform posterior-value distribution $F^0(x) = x$ on $[0, 1]$ (`main.tex` §4.2,
-Proposition 3(ii)). -/
+Proposition 4(ii)). -/
 def uniformZeroOne : RegularValueDist where
   μ := (volume.restrict (Ioo (0 : ℝ) 1)).withDensity (fun _ ↦ 1)
   θMin := 0
@@ -85,7 +85,7 @@ def uniformZeroOne : RegularValueDist where
   f_pos _ _ _ := zero_lt_one
 
 /-- Quadratic posterior-value distribution $F^1(x) = x^2$ with density $f^1(x) = 2x$ on $[0, 1]$
-(`main.tex` §4.2, Proposition 3(ii)). -/
+(`main.tex` §4.2, Proposition 4(ii)). -/
 def quadraticZeroOne : RegularValueDist where
   μ := (volume.restrict (Ioo (0 : ℝ) 1)).withDensity (fun x ↦ ENNReal.ofReal (2 * x))
   θMin := 0

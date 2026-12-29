@@ -10,7 +10,7 @@ import Mathlib.MeasureTheory.Function.JacobianOneDim
 /-!
 # Asymmetric Probability of Peace and Disaster Formula
 
-Proves Appendix A **Lemma 4 (`\ref{disaster-formula}`)** (`main.tex`) for general value
+Proves **Lemma OA.6 (`\ref{disaster-formula}`)** (`online.tex`) for general value
 supports ($0 \le \underline\theta_i < \bar\theta_i \le \infty$), arbitrary admissible shifts
 $k \in \mathbb R$ (`IsAdmissibleShift`), and arbitrary escalation technologies $G$:
 1. $1 - q_G(E_k) = \int_{u_{0,k}}^1 \psi_{Q_2}(v_k(u)) e^{-\mathcal Z_k(u)}\,du
@@ -499,7 +499,7 @@ theorem shiftedPeaceProb_eq_integral_Ioo (G : EscalationTech)
   rw [piecewise_eq_of_mem (Ico (0 : ℝ) 1) _ _ ⟨hu.1.le, hu.2⟩,
     piecewise_eq_of_mem (Ico (0 : ℝ) 1) _ _ ⟨hw.1.le, hw.2⟩]
 
-/-! ### 2. Tail Law of `asymFirstConcessionExposure` and Proof of Lemma 4 -/
+/-! ### 2. Tail Law of `asymFirstConcessionExposure` and Proof of Lemma OA.6 -/
 
 private theorem measure_gt_shiftedExposure₁ (F₁ F₂ : RegularValueDist) {k : ℝ}
     (hk : IsAdmissibleShift F₁.quantileFn F₂.quantileFn k)
@@ -883,8 +883,8 @@ private theorem shiftedPeaceProb_self (G : EscalationTech) (F : RegularValueDist
     exact heq.trans hσ₁
   rw [shiftedPeaceProb, peaceProb, hσ₁, hσ₂]
 
-/-- **Lemma 4** (`\ref{disaster-formula}`, Disaster probability under rank matching; `main.tex`,
-Appendix A). -/
+/-- **Lemma OA.6** (`\ref{disaster-formula}`, Disaster probability under rank matching,
+`online.tex`, Online Appendix OA). -/
 theorem lemmaDisasterFormula (F₁ F₂ : RegularValueDist) (k : ℝ) :
     let Q₁ := F₁.quantileFn
     let Q₂ := F₂.quantileFn

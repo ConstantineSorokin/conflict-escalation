@@ -1,3 +1,18 @@
+Verification of the 29 December 2026 revision
+
+Lean and Mathlib v4.33.1. The package contains 55 project Lean sources.
+The root checks 31 certified results and assumptions_nonempty. All use only
+propext, Classical.choice and Quot.sound. The build completed 3,189 jobs.
+The project modules were replayed with Lean's checker. The extracted
+standalone package was rebuilt using the cached, pinned dependencies.
+
+The manuscript comparison covered Proposition 1, Theorems 2 and 3 with
+unequal wild-type probabilities, and equations (OA.10) and (OA.11).
+The unrestricted result in Theorem 2 concerns a lower limit.
+See VALIDATION_REPORT.md for the formal statements and exclusions.
+
+Historical record
+-----------------
 Release validation — 5 December 2026
 
 The project builds with the pinned Lean/Mathlib v4.33.1 toolchain.

@@ -7,9 +7,9 @@ evaluates, from the formulas established in the paper, the values that the paper
 reports as computed numerically, and prints the exact expressions next to the
 values that have them, so that their rounding can be checked:
 
-  * Table 1 (Proposition 2): peace, utilities, and aggregate welfare in the
+  * Table 1 (Proposition 3): peace, utilities, and aggregate welfare in the
     symmetric equilibrium for the baseline F0 = Beta(1/4, 2) on [0, 1];
-  * Table 2 (Proposition 3(ii)): peace and utility for F(x) = x and F(x) = x^2;
+  * Table 2 (Proposition 4(ii)): peace and utility for F(x) = x and F(x) = x^2;
   * Table 3 (Section 4.3): peace with no information and with full information
     for a benefit uniform on [0, B], B = 1, 2, 10;
   * Section 4.1 and Online Appendix OE: aggregate welfare under symmetric full
@@ -76,7 +76,7 @@ def line(label, value, exact=None, exact_label=None, digits=3):
 
 
 def table1():
-    print("Table 1 (Proposition 2): F0 = Beta(1/4, 2) on [0, 1], before party 1 learns")
+    print("Table 1 (Proposition 3): Baseline F0 = Beta(1/4, 2) on [0, 1]")
     F0 = lambda x: 1.25 * x ** 0.25 - 0.25 * x ** 1.25
 
     def Q(u):
@@ -91,12 +91,12 @@ def table1():
     line("each party's utility U[F0]", U)
     line("aggregate welfare 2U[F0]", 2 * U)
     print(f"  analytical lower bound on welfare 15/7 = {15 / 7:.6f}; holds: {2 * U >= 15 / 7}")
-    print("  after party 1 learns (exact): peace 1, party 1 10/9 = %.6f, party 2 1, welfare 19/9 = %.6f"
+    print("  Party 1 fully informed (exact): peace 1, party 1 10/9 = %.6f, party 2 1, welfare 19/9 = %.6f"
           % (10 / 9, 19 / 9))
 
 
 def table2():
-    print("Table 2 (Proposition 3(ii)): F0(x) = x and F1(x) = x^2 on [0, 1]")
+    print("Table 2 (Proposition 4(ii)): F0(x) = x and F1(x) = x^2 on [0, 1]")
     q0, U0 = uniform_outcomes(1.0)
     line("peace under F0", q0, 4 * E - 10, "4e-10")
     line("utility under F0", U0, 3 * E - 7, "3e-7")

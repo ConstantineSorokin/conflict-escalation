@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Reproduce the garbling-path figures and numerical benchmarks of the paper.
 
-The paper (main.tex, version 2-9) shows the probability of peace along the path
-in Figure 1 (Section 3.2), with party 1's information improving from left to
-right; the online appendix (online.tex) shows the equilibrium rank matching in
-Figure O1 and reports the benchmark values printed below in Online Appendix OF.
-Appendix D of main.tex constructs the path and proves the analytical bound
-q_1 > 0.94 used in Theorem 3(ii).  The combined two-panel figure of an earlier
-version can still be produced with --save-figure.
+Figure 1 shows how the probability of peace changes as party 1's information
+improves from left to right. Figure O1 shows the corresponding rank matching.
+Online Appendix OF reports the numerical benchmarks. Appendix D establishes
+the bound q_1 > 0.94 for the illustrated case n = 20, r = 1. The general
+proof of Theorem 3(ii) allows every r > 0. The earlier two-panel figure
+can still be produced with --save-figure.
 
 Computes rank matching v_t(u), planned exposures b_{1,t}(u), and the equilibrium
 probability of peace q_t = q[F_t, F_0] along the one-sided garbling family

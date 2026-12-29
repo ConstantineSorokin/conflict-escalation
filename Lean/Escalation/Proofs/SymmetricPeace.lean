@@ -649,7 +649,7 @@ private theorem double_fubini_exposure_deriv {k Δν : ℝ → ℝ} {L : ℝ}
 
 /-- **Unified quantile-path monotonicity theorem** for general measurable, nonnegative,
 finite-mean quantile functions on $(0, 1)$ under cumulative quantile dominance
-$\int_0^u (\nu_1(v) - \nu_0(v))\,dv \le 0$ (`main.tex`, Appendix B, Lemma 5; `online.tex`, Online
+$\int_0^u (\nu_1(v) - \nu_0(v))\,dv \le 0$ (`main.tex`, Appendix B, Lemma 1; `online.tex`, Online
 Appendix OD). -/
 theorem quantilePath_le_and_lt {ν₀ ν₁ : ℝ → ℝ}
     (hmeas₀ : Measurable ν₀) (hmeas₁ : Measurable ν₁)

@@ -7,6 +7,7 @@ import Escalation.PaperInterface
 import Escalation.Proofs.AsymPeaceFormula
 import Escalation.Proofs.GlobalPeace
 import Escalation.Proofs.Stakes
+import Escalation.Proofs.TwoRateWildTypes
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
@@ -3268,6 +3269,898 @@ theorem thmLocalOnesidedPartTwo :
     refine ⟨hsel_imp, hsel_st, htend_imp, htend_st, ?_⟩
     rw [hneut_imp, hneut_st]
     change q_fam t' < q_fam t_star
+    have hball : t' ∈ Metric.ball t_star δ₁ := by
+      rw [Metric.mem_ball, Real.dist_eq]
+      have hsub : t' - t_star = -h := by dsimp [t']; ring
+      rw [hsub, abs_neg, abs_of_pos hh.1]
+      exact hh.2.trans_le hBar_le2
+    have hdq_t' : 0 < dq t' := hδ₁ hball
+    have ht'_ne : t' ≠ t_star := ht'_lt.ne
+    simp only [dq, Function.update_of_ne ht'_ne] at hdq_t'
+    have hsub_neg : t' - t_star < 0 := sub_neg.mpr ht'_lt
+    have hnum_neg := mul_neg_of_pos_of_neg hdq_t' hsub_neg
+    rw [div_mul_cancel₀ _ hsub_neg.ne] at hnum_neg
+    linarith
+
+/-! ### 7. Two-Rate Extension of Theorem 3(ii) (`thmLocalOnesidedPartTwo_twoRate`) -/
+
+private def shift_r (r t : ℝ) : ℝ :=
+  matchingShift (F_fam t).quantileFn uniformZeroOne.quantileFn + Real.log r
+
+private def q_fam_r (r t : ℝ) : ℝ :=
+  shiftedPeaceProb expOneTech (F_fam t) uniformZeroOne (shift_r r t)
+
+private def L_fam_r (r t u : ℝ) : ℝ :=
+  L_fam t u + Real.log r
+
+private def v_fam_r (r t u : ℝ) : ℝ :=
+  logistic (L_fam_r r t u)
+
+private def Z_fam_r (r t u : ℝ) : ℝ :=
+  ∫ s in Ioo 0 u, v_fam_r r t s / (1 - s)
+
+private def ψ_fam_r (r t u : ℝ) : ℝ :=
+  (1 - v_fam_r r t u) * v_fam_r r t u * Real.exp (-Z_fam_r r t u)
+
+private def v'_fam_r (r t u : ℝ) : ℝ :=
+  v_fam_r r t u * (1 - v_fam_r r t u) * L'_fam t u
+
+private def Z'_fam_r (r t u : ℝ) : ℝ :=
+  ∫ s in Ioo 0 u, v'_fam_r r t s / (1 - s)
+
+private def ψ'_fam_r (r t u : ℝ) : ℝ :=
+  ((1 - 2 * v_fam_r r t u) * v'_fam_r r t u -
+    (1 - v_fam_r r t u) * v_fam_r r t u * Z'_fam_r r t u) *
+    Real.exp (-Z_fam_r r t u)
+
+private def q'_fam_r (r t : ℝ) : ℝ :=
+  -∫ u in Ioo (0 : ℝ) 1, ψ'_fam_r r t u
+
+private lemma F_fam_μ_ne_of_lt {t' t : ℝ} (ht' : 0 ≤ t') (hlt : t' < t) (ht : t < 1) :
+    (F_fam t').μ ≠ (F_fam t).μ := by
+  intro heq
+  have hcdf : ProbabilityTheory.cdf (F_fam t').μ (1 / 3) =
+      ProbabilityTheory.cdf (F_fam t).μ (1 / 3) := by rw [heq]
+  change (F_fam t').cdfFn (1 / 3) = (F_fam t).cdfFn (1 / 3) at hcdf
+  rw [F_fam_cdfFn_eq ⟨ht', hlt.trans ht⟩ ⟨by norm_num, by norm_num⟩,
+    F_fam_cdfFn_eq ⟨ht'.trans hlt.le, ht⟩ ⟨by norm_num, by norm_num⟩,
+    H_poly_of_le le_rfl] at hcdf
+  linarith
+
+private lemma hasTwoRatePeaceLimit_F_fam {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) {r : ℝ} (hr : 0 < r)
+    (G : EscalationTech) :
+    IsAdmissibleShift (F_fam t).quantileFn uniformZeroOne.quantileFn (shift_r r t) ∧
+      HasTwoRatePeaceLimit G (F_fam t) uniformZeroOne r (q_fam_r r t) := by
+  have htwo := hasTwoRatePeaceLimit_of_comparableUpperTails G (F_fam t) uniformZeroOne
+    (hasComparableUpperTails_F_fam ht) hr
+  have hshift_eq :
+      matchingShift (F_fam t).quantileFn uniformZeroOne.quantileFn +
+        (if (F_fam t).θMax = ⊤ then 0 else Real.log r / (F_fam t).θMax.toReal) =
+      shift_r r t := by
+    rw [F_fam_θMax, if_neg ENNReal.one_ne_top, ENNReal.toReal_one, div_one, shift_r]
+  obtain ⟨hadm, hlim, _⟩ := htwo
+  rw [hshift_eq] at hadm hlim
+  have hneut :
+      shiftedPeaceProb G (F_fam t) uniformZeroOne (shift_r r t) = q_fam_r r t :=
+    (lemmaDisasterFormula (F_fam t) uniformZeroOne (shift_r r t) hadm G expOneTech).2.2.1
+  rw [hneut] at hlim
+  exact ⟨hadm, hlim⟩
+
+private lemma shiftedLowestRank₁_F_fam_r {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) {r : ℝ} (hr : 0 < r) :
+    shiftedLowestRank₁ (F_fam t).quantileFn uniformZeroOne.quantileFn (shift_r r t) = 0 := by
+  have hadm := (hasTwoRatePeaceLimit_F_fam ht hr expOneTech).1
+  obtain ⟨hu₀_Ico, _, _, hiff, _⟩ := admissibleShift_props (F_fam t) uniformZeroOne hadm
+  by_contra hne
+  have hu₀_pos :
+      0 < shiftedLowestRank₁ (F_fam t).quantileFn uniformZeroOne.quantileFn (shift_r r t) :=
+    lt_of_le_of_ne hu₀_Ico.1 (Ne.symm hne)
+  let u := shiftedLowestRank₁ (F_fam t).quantileFn uniformZeroOne.quantileFn (shift_r r t) / 2
+  have hu_Ioo : u ∈ Ioo (0 : ℝ) 1 := ⟨half_pos hu₀_pos, by dsimp [u]; linarith [hu₀_Ico.2]⟩
+  have hmem := (hiff u hu_Ioo).mp (lowerMatchingLimit_uniformZeroOne_lt_coe _)
+  dsimp [u] at hmem
+  linarith [hmem.1]
+
+private lemma shiftedRankMatch_F_fam_r {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) {r : ℝ} (hr : 0 < r)
+    {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) :
+    shiftedRankMatch (F_fam t).quantileFn uniformZeroOne.quantileFn (shift_r r t) u =
+      v_fam_r r t u := by
+  have hadm := (hasTwoRatePeaceLimit_F_fam ht hr expOneTech).1
+  have hprops := admissibleShift_props (F_fam t) uniformZeroOne hadm
+  have hu_u₀ :
+      u ∈ Ioo (shiftedLowestRank₁ (F_fam t).quantileFn uniformZeroOne.quantileFn (shift_r r t)) 1 :=
+    by rwa [shiftedLowestRank₁_F_fam_r ht hr]
+  have huniq := (hprops.2.2.2.2.1 u hu_u₀).2.2
+  have hw_Ioo : v_fam_r r t u ∈ Ioo (0 : ℝ) 1 := logistic_mem_Ioo (L_fam_r r t u)
+  symm
+  refine huniq (v_fam_r r t u) hw_Ioo ?_
+  rw [matchingIndex_uniformZeroOne hw_Ioo, v_fam_r, logistic_div_one_sub, Real.log_exp,
+    L_fam_r, ← matchingIndex_add_shift_eq_L_fam ht hu, shift_r, add_assoc]
+
+private lemma continuousOn_L_fam_r (r : ℝ) {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) :
+    ContinuousOn (L_fam_r r t) (Ioo (0 : ℝ) 1) :=
+  (continuousOn_L_fam ht).add continuousOn_const
+
+private lemma monotoneOn_L_fam_r (r : ℝ) {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) :
+    MonotoneOn (L_fam_r r t) (Ioo (0 : ℝ) 1) :=
+  fun _ hu₁ _ hu₂ hle ↦ add_le_add (monotoneOn_L_fam ht hu₁ hu₂ hle) le_rfl
+
+private lemma continuousOn_v_fam_r (r : ℝ) {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) :
+    ContinuousOn (v_fam_r r t) (Ioo (0 : ℝ) 1) :=
+  continuous_logistic.comp_continuousOn (continuousOn_L_fam_r r ht)
+
+private lemma Z_fam_r_nonneg (r t : ℝ) {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) :
+    0 ≤ Z_fam_r r t u := by
+  unfold Z_fam_r
+  refine setIntegral_nonneg measurableSet_Ioo fun s hs ↦ ?_
+  exact div_nonneg (logistic_pos _).le (by linarith [hs.2, hu.2])
+
+private lemma continuousOn_Z_fam_r (r : ℝ) {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) :
+    ContinuousOn (Z_fam_r r t) (Ioo (0 : ℝ) 1) := by
+  intro u hu
+  let b := (u + 1) / 2
+  have hu_lt_b : u < b := by dsimp [b]; linarith [hu.2]
+  have hb_lt_1 : b < 1 := by dsimp [b]; linarith [hu.2]
+  let f_clamped : ℝ → ℝ := (Ioo (0 : ℝ) 1).piecewise
+    (fun s ↦ v_fam_r r t s / (1 - s)) (fun _ ↦ 0)
+  have hf_meas : Measurable f_clamped :=
+    ((continuousOn_v_fam_r r ht).div (continuousOn_const.sub continuousOn_id)
+      fun s hs ↦ (sub_pos.mpr hs.2).ne').measurable_piecewise
+      continuousOn_const measurableSet_Ioo
+  have hf_int : IntervalIntegrable f_clamped volume 0 b := by
+    rw [intervalIntegrable_iff_integrableOn_Ioo_of_le (by dsimp [b]; linarith [hu.1, hu.2])]
+    refine (integrableOn_const (C := 1 / (1 - b))
+      (hs := by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top)).mono'
+      hf_meas.aestronglyMeasurable ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    have hs_Ioo : s ∈ Ioo (0 : ℝ) 1 := ⟨hs.1, hs.2.trans hb_lt_1⟩
+    dsimp [f_clamped, v_fam_r]
+    rw [piecewise_eq_of_mem _ _ _ hs_Ioo,
+      abs_of_pos (div_pos (logistic_pos _) (sub_pos.mpr hs_Ioo.2))]
+    exact (div_le_div_of_nonneg_right (logistic_lt_one _).le (sub_pos.mpr hs_Ioo.2).le).trans
+      (one_div_le_one_div_of_le (sub_pos.mpr hb_lt_1) (by linarith [hs.2]))
+  have hprim := intervalIntegral.continuousOn_primitive_interval' hf_int left_mem_uIcc
+  rw [uIcc_of_le (by dsimp [b]; linarith [hu.1, hu.2])] at hprim
+  have hcongr : EqOn (fun y ↦ ∫ s in (0 : ℝ)..y, f_clamped s) (Z_fam_r r t) (Ioo (0 : ℝ) b) := by
+    intro y hy
+    dsimp only
+    rw [intervalIntegral.integral_of_le hy.1.le, integral_Ioc_eq_integral_Ioo, Z_fam_r]
+    refine setIntegral_congr_fun measurableSet_Ioo fun s hs ↦ ?_
+    exact piecewise_eq_of_mem _ _ _ ⟨hs.1, hs.2.trans (hy.2.trans hb_lt_1)⟩
+  have hc_Ioo : ContinuousOn (Z_fam_r r t) (Ioo (0 : ℝ) b) :=
+    (hprim.mono Ioo_subset_Icc_self).congr hcongr.symm
+  exact (hc_Ioo.continuousAt (isOpen_Ioo.mem_nhds ⟨hu.1, hu_lt_b⟩)).continuousWithinAt
+
+private lemma continuousOn_ψ_fam_r (r : ℝ) {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) :
+    ContinuousOn (ψ_fam_r r t) (Ioo (0 : ℝ) 1) :=
+  (((continuousOn_const.sub (continuousOn_v_fam_r r ht)).mul (continuousOn_v_fam_r r ht)).mul
+    (Real.continuous_exp.comp_continuousOn (continuousOn_Z_fam_r r ht).neg))
+
+private lemma ψ_fam_r_bounds (r t : ℝ) {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) :
+    0 < ψ_fam_r r t u ∧ ψ_fam_r r t u ≤ 1 / 4 := by
+  have hv : v_fam_r r t u ∈ Ioo (0 : ℝ) 1 := logistic_mem_Ioo (L_fam_r r t u)
+  have hZ := Z_fam_r_nonneg r t hu
+  have hexp_le : Real.exp (-Z_fam_r r t u) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+  refine ⟨mul_pos (mul_pos (sub_pos.mpr hv.2) hv.1) (Real.exp_pos _), ?_⟩
+  have hprod_le : (1 - v_fam_r r t u) * v_fam_r r t u ≤ 1 / 4 :=
+    one_sub_mul_logistic_le_quarter _
+  calc ψ_fam_r r t u
+    _ ≤ (1 / 4) * 1 := mul_le_mul hprod_le hexp_le (Real.exp_pos _).le (by norm_num)
+    _ = 1 / 4 := mul_one _
+
+private lemma integrableOn_ψ_fam_r (r : ℝ) {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) :
+    IntegrableOn (ψ_fam_r r t) (Ioo (0 : ℝ) 1) volume := by
+  refine (integrableOn_const (C := (1 / 4 : ℝ))
+    (hs := by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top)).mono'
+    ((continuousOn_ψ_fam_r r ht).aestronglyMeasurable measurableSet_Ioo) ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
+  obtain ⟨h0, h1⟩ := ψ_fam_r_bounds r t hu
+  rw [Real.norm_eq_abs, abs_of_pos h0]
+  exact h1
+
+private lemma one_sub_q_fam_r_eq {r t : ℝ} (hr : 0 < r) (ht : t ∈ Ico (0 : ℝ) 1) :
+    1 - q_fam_r r t = ∫ u in Ioo (0 : ℝ) 1, ψ_fam_r r t u := by
+  have hadm := (hasTwoRatePeaceLimit_F_fam ht hr expOneTech).1
+  have hdis := lemmaDisasterFormula (F_fam t) uniformZeroOne (shift_r r t) hadm
+    expOneTech expOneTech
+  have hu₀_eq :
+      shiftedLowestRank₁ (F_fam t).quantileFn uniformZeroOne.quantileFn (shift_r r t) = 0 :=
+    shiftedLowestRank₁_F_fam_r ht hr
+  rw [q_fam_r, hdis.2.1, hu₀_eq, intervalIntegral.integral_of_le zero_le_one,
+    integral_Ioc_eq_integral_Ioo]
+  refine setIntegral_congr_fun measurableSet_Ioo fun u hu ↦ ?_
+  have hv_eq :
+      shiftedRankMatch (F_fam t).quantileFn uniformZeroOne.quantileFn (shift_r r t) u =
+        v_fam_r r t u := shiftedRankMatch_F_fam_r ht hr hu
+  have hv_Ioo : v_fam_r r t u ∈ Ioo (0 : ℝ) 1 := logistic_mem_Ioo _
+  have hQ₂ : uniformZeroOne.quantileFn (v_fam_r r t u) = v_fam_r r t u :=
+    uniformZeroOne_quantileFn_eq ⟨hv_Ioo.1.le, hv_Ioo.2.le⟩
+  have hZ_eq :
+      shiftedExposure₁ (F_fam t).quantileFn uniformZeroOne.quantileFn (shift_r r t) u =
+        Z_fam_r r t u := by
+    rw [shiftedExposure₁, hu₀_eq, if_neg (not_le.mpr hu.1),
+      intervalIntegral.integral_of_le hu.1.le, integral_Ioc_eq_integral_Ioo, Z_fam_r]
+    refine setIntegral_congr_fun measurableSet_Ioo fun s hs ↦ ?_
+    have hs_Ioo : s ∈ Ioo (0 : ℝ) 1 := ⟨hs.1, hs.2.trans hu.2⟩
+    have hvs :
+        shiftedRankMatch (F_fam t).quantileFn uniformZeroOne.quantileFn (shift_r r t) s =
+          v_fam_r r t s := shiftedRankMatch_F_fam_r ht hr hs_Ioo
+    have hvs_Ioo : v_fam_r r t s ∈ Ioo (0 : ℝ) 1 := logistic_mem_Ioo _
+    rw [hvs, uniformZeroOne_quantileFn_eq ⟨hvs_Ioo.1.le, hvs_Ioo.2.le⟩]
+  rw [hv_eq, hQ₂, hZ_eq]
+  rfl
+
+private lemma one_sub_q_fam_r_zero_bounds {r : ℝ} (hr : 0 < r) :
+    0 < 1 - q_fam_r r 0 ∧ 1 - q_fam_r r 0 ≤ 1 / 4 := by
+  rw [one_sub_q_fam_r_eq hr ⟨le_rfl, zero_lt_one⟩, ← integral_Ioc_eq_integral_Ioo,
+    ← intervalIntegral.integral_of_le zero_le_one]
+  have hψ_iv : IntervalIntegrable (ψ_fam_r r 0) volume 0 1 :=
+    (intervalIntegrable_iff_integrableOn_Ioo_of_le zero_le_one).mpr
+      (integrableOn_ψ_fam_r r ⟨le_rfl, zero_lt_one⟩)
+  refine ⟨intervalIntegral.intervalIntegral_pos_of_pos_on hψ_iv
+      (fun u hu ↦ (ψ_fam_r_bounds r 0 hu).1) zero_lt_one, ?_⟩
+  have hm := intervalIntegral.integral_mono_on_of_le_Ioo zero_le_one hψ_iv
+    (intervalIntegrable_const (c := (1 / 4 : ℝ))) (fun u hu ↦ (ψ_fam_r_bounds r 0 hu).2)
+  rw [intervalIntegral.integral_const, smul_eq_mul] at hm
+  linarith
+
+private lemma exists_t_b_q_fam_r_gt {r : ℝ} (hr : 0 < r) :
+    ∃ t_b ∈ Ioo (0 : ℝ) 1, q_fam_r r 0 < q_fam_r r t_b := by
+  obtain ⟨hd_pos, hd_le⟩ := one_sub_q_fam_r_zero_bounds hr
+  set d := 1 - q_fam_r r 0
+  set u₀ := 1 - d
+  have hu₀_ge : (3 / 4 : ℝ) ≤ u₀ := by dsimp [u₀]; linarith
+  have hu₀_lt1 : u₀ < 1 := by dsimp [u₀]; linarith
+  have hu₀_Ioo : u₀ ∈ Ioo (0 : ℝ) 1 := ⟨by linarith, hu₀_lt1⟩
+  have h1u₀ : 1 - u₀ = d := by dsimp [u₀]; ring
+  set M := Real.log (d / 2) - Real.log (u₀ / (1 - u₀)) - Real.log r
+  set ε := min (1 / 2 : ℝ) (min (3 * d / 2) (3 * d * Real.exp (8 * (M - 1))))
+  have hε_pos : 0 < ε := lt_min (by norm_num) (lt_min (by positivity) (by positivity))
+  have hε_le_half : ε ≤ 1 / 2 := min_le_left _ _
+  have hε_le_3d2 : ε ≤ 3 * d / 2 := (min_le_right _ _).trans (min_le_left _ _)
+  have hε_le_exp : ε ≤ 3 * d * Real.exp (8 * (M - 1)) :=
+    (min_le_right _ _).trans (min_le_right _ _)
+  set t_b := 1 - ε
+  have ht_b_mem : t_b ∈ Ioo (0 : ℝ) 1 := ⟨by dsimp [t_b]; linarith, by dsimp [t_b]; linarith⟩
+  have ht_b_Ico : t_b ∈ Ico (0 : ℝ) 1 := ⟨ht_b_mem.1.le, ht_b_mem.2⟩
+  refine ⟨t_b, ht_b_mem, ?_⟩
+  suffices hqb : 1 - q_fam_r r t_b < d by dsimp [d] at hqb; linarith
+  set s_b := 1 - (1 - t_b) / 3
+  have h1t_b : 1 - t_b = ε := by dsimp [t_b]; ring
+  have hu₀_lt_sb : u₀ < s_b := by dsimp [s_b, u₀]; linarith [h1t_b, hε_le_3d2]
+  have hsb_lt_1 : s_b < 1 := by dsimp [s_b]; linarith [h1t_b, hε_pos]
+  have hL_u₀ : L_fam_r r t_b u₀ < Real.log (d / 2) := by
+    have hg_int : IntegrableOn (g_fam t_b) (Ioo u₀ 1) volume :=
+      integrableOn_g_fam_Ioo ht_b_Ico hu₀_Ioo
+    have hiv1 : IntervalIntegrable (g_fam t_b) volume u₀ s_b :=
+      (intervalIntegrable_iff_integrableOn_Ioo_of_le hu₀_lt_sb.le).mpr
+        (hg_int.mono_set (Ioo_subset_Ioo_right hsb_lt_1.le))
+    have hiv2 : IntervalIntegrable (g_fam t_b) volume s_b 1 :=
+      (intervalIntegrable_iff_integrableOn_Ioo_of_le hsb_lt_1.le).mpr
+        (hg_int.mono_set (Ioo_subset_Ioo_left hu₀_lt_sb.le))
+    have hsplit : ∫ s in Ioo u₀ 1, g_fam t_b s =
+        (∫ s in u₀..s_b, g_fam t_b s) + ∫ s in s_b..(1 : ℝ), g_fam t_b s := by
+      rw [intervalIntegral.integral_add_adjacent_intervals hiv1 hiv2,
+        intervalIntegral.integral_of_le hu₀_lt1.le, integral_Ioc_eq_integral_Ioo]
+    have h_part2 : ∫ s in s_b..(1 : ℝ), g_fam t_b s ≤ 0 := by
+      rw [intervalIntegral.integral_of_le hsb_lt_1.le, integral_Ioc_eq_integral_Ioo]
+      refine setIntegral_nonpos measurableSet_Ioo fun s hs ↦ ?_
+      have hs_Ioo : s ∈ Ioo (0 : ℝ) 1 := ⟨hu₀_Ioo.1.trans (hu₀_lt_sb.trans hs.1), hs.2⟩
+      have hqs : (F_fam t_b).quantileFn s = 1 - (1 - s) / (1 - t_b) :=
+        F_fam_quantileFn_high ht_b_Ico hs.1.le hs.2.le
+      have h1t_pos : 0 < 1 - t_b := sub_pos.mpr ht_b_mem.2
+      have hq_pos : 0 < (F_fam t_b).quantileFn s := by
+        have hm := (F_fam t_b).quantileFn_mem_interiorInterval hs_Ioo
+        rw [F_fam_interiorInterval] at hm; exact hm.1
+      have hnum : (F_fam t_b).quantileFn s - s ≤ 0 := by
+        rw [hqs]
+        have hgt : 1 - s ≤ (1 - s) / (1 - t_b) := by
+          rw [le_div_iff₀ h1t_pos]
+          nlinarith [hs.2, ht_b_mem.1]
+        linarith
+      exact div_nonpos_of_nonpos_of_nonneg hnum
+        (mul_nonneg (mul_nonneg hq_pos.le hs_Ioo.1.le) (sub_pos.mpr hs_Ioo.2).le)
+    have h_part1 : ∫ s in u₀..s_b, g_fam t_b s ≤ M - 1 := by
+      have hq_sb : (F_fam t_b).quantileFn s_b = 2 / 3 := by
+        rw [F_fam_quantileFn_high ht_b_Ico le_rfl hsb_lt_1.le]
+        have h1t_ne : 1 - t_b ≠ 0 := (sub_pos.mpr ht_b_mem.2).ne'
+        field_simp [h1t_ne]
+        ring
+      have hmaj_int : IntervalIntegrable (fun s : ℝ ↦ -(1 / 8 : ℝ) / (1 - s)) volume u₀ s_b := by
+        refine (continuousOn_const.div (continuousOn_const.sub continuousOn_id) ?_)
+          |>.intervalIntegrable_of_Icc hu₀_lt_sb.le
+        intro s hs
+        exact (by linarith [hs.2, hsb_lt_1] : 0 < 1 - s).ne'
+      have hmono := intervalIntegral.integral_mono_on_of_le_Ioo hu₀_lt_sb.le hiv1 hmaj_int ?_
+      · have hderiv : ∀ s ∈ uIcc u₀ s_b,
+            HasDerivAt (fun w : ℝ ↦ (1 / 8 : ℝ) * Real.log (1 - w))
+              (-(1 / 8 : ℝ) / (1 - s)) s := by
+          intro s hs
+          rw [uIcc_of_le hu₀_lt_sb.le] at hs
+          have h1s : 0 < 1 - s := by linarith [hs.2, hsb_lt_1]
+          have hd1 : HasDerivAt (fun w : ℝ ↦ 1 - w) (0 - 1) s :=
+            (hasDerivAt_const s (1 : ℝ)).fun_sub (hasDerivAt_id s)
+          refine ((hd1.log h1s.ne').const_mul (1 / 8 : ℝ)).congr_deriv ?_
+          field_simp [h1s.ne']; ring
+        rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hmaj_int] at hmono
+        have h1sb_pos : 0 < 1 - s_b := sub_pos.mpr hsb_lt_1
+        have h1u₀_pos : 0 < 1 - u₀ := sub_pos.mpr hu₀_lt1
+        have hratio_eq : (1 - s_b) / (1 - u₀) = ε / (3 * d) := by
+          rw [h1u₀]
+          dsimp only [s_b]
+          rw [h1t_b]
+          field_simp [hd_pos.ne']
+          ring
+        have hratio_le : (1 - s_b) / (1 - u₀) ≤ Real.exp (8 * (M - 1)) := by
+          rw [hratio_eq, div_le_iff₀ (by positivity)]
+          linarith [hε_le_exp]
+        have hlog_le : Real.log ((1 - s_b) / (1 - u₀)) ≤ 8 * (M - 1) := by
+          have h := Real.log_le_log (div_pos h1sb_pos h1u₀_pos) hratio_le
+          rwa [Real.log_exp] at h
+        rw [Real.log_div h1sb_pos.ne' h1u₀_pos.ne'] at hlog_le
+        linarith
+      · intro s hs
+        have hs_Ioo : s ∈ Ioo (0 : ℝ) 1 := ⟨hu₀_Ioo.1.trans hs.1, hs.2.trans hsb_lt_1⟩
+        have hsb_nn : 0 ≤ s_b := le_trans hu₀_Ioo.1.le hu₀_lt_sb.le
+        have hqs_le : (F_fam t_b).quantileFn s ≤ 2 / 3 := by
+          rw [← hq_sb]
+          exact (F_fam t_b).strictMonoOn_quantileFn.monotoneOn
+            ⟨hs_Ioo.1.le, hs_Ioo.2⟩ ⟨hsb_nn, hsb_lt_1⟩ hs.2.le
+        have hqs_pos : 0 < (F_fam t_b).quantileFn s := by
+          have hm := (F_fam t_b).quantileFn_mem_interiorInterval hs_Ioo
+          rw [F_fam_interiorInterval] at hm; exact hm.1
+        have h1s_pos : 0 < 1 - s := sub_pos.mpr hs_Ioo.2
+        have hprod_le : (F_fam t_b).quantileFn s * s ≤ 2 / 3 := by
+          nlinarith [hqs_pos, hqs_le, hs_Ioo.1, hs_Ioo.2]
+        have hnum_le : (F_fam t_b).quantileFn s - s ≤ -(1 / 12 : ℝ) := by
+          linarith [hqs_le, hu₀_ge, hs.1]
+        rw [g_fam, div_le_div_iff₀ (mul_pos (mul_pos hqs_pos hs_Ioo.1) h1s_pos) h1s_pos]
+        have hmul1 : ((F_fam t_b).quantileFn s - s) * (1 - s) ≤ -(1 / 12 : ℝ) * (1 - s) :=
+          mul_le_mul_of_nonneg_right hnum_le h1s_pos.le
+        have hmul2 : -(1 / 12 : ℝ) * (1 - s) ≤
+            -(1 / 8 : ℝ) * ((F_fam t_b).quantileFn s * s * (1 - s)) := by
+          nlinarith [hprod_le, h1s_pos]
+        exact hmul1.trans hmul2
+    rw [L_fam_r, L_fam, hsplit]
+    dsimp [M] at h_part1
+    linarith
+  have hexp_u₀ : Real.exp (L_fam_r r t_b u₀) < d / 2 := by
+    have h := Real.exp_lt_exp.mpr hL_u₀
+    rwa [Real.exp_log (half_pos hd_pos)] at h
+  rw [one_sub_q_fam_r_eq hr ht_b_Ico, ← integral_Ioc_eq_integral_Ioo,
+    ← intervalIntegral.integral_of_le zero_le_one]
+  have hψ_int := integrableOn_ψ_fam_r r ht_b_Ico
+  have hiv_low : IntervalIntegrable (ψ_fam_r r t_b) volume 0 u₀ :=
+    (intervalIntegrable_iff_integrableOn_Ioo_of_le hu₀_Ioo.1.le).mpr
+      (hψ_int.mono_set (Ioo_subset_Ioo_right hu₀_lt1.le))
+  have hiv_high : IntervalIntegrable (ψ_fam_r r t_b) volume u₀ 1 :=
+    (intervalIntegrable_iff_integrableOn_Ioo_of_le hu₀_lt1.le).mpr
+      (hψ_int.mono_set (Ioo_subset_Ioo_left hu₀_Ioo.1.le))
+  rw [← intervalIntegral.integral_add_adjacent_intervals hiv_low hiv_high]
+  have hbound_low : ∫ u in (0 : ℝ)..u₀, ψ_fam_r r t_b u ≤ d / 2 := by
+    have hm := intervalIntegral.integral_mono_on_of_le_Ioo hu₀_Ioo.1.le hiv_low
+      (intervalIntegrable_const (c := d / 2)) ?_
+    · rw [intervalIntegral.integral_const, smul_eq_mul, sub_zero] at hm
+      nlinarith [hu₀_lt1, hd_pos]
+    · intro u hu
+      have hu_Ioo : u ∈ Ioo (0 : ℝ) 1 := ⟨hu.1, hu.2.trans hu₀_lt1⟩
+      have hLu_le : L_fam_r r t_b u ≤ L_fam_r r t_b u₀ :=
+        monotoneOn_L_fam_r r ht_b_Ico hu_Ioo hu₀_Ioo hu.2.le
+      have hv_le : v_fam_r r t_b u ≤ d / 2 :=
+        (logistic_le_exp _).trans
+          ((Real.exp_le_exp.mpr hLu_le).trans hexp_u₀.le)
+      have hv_mem : v_fam_r r t_b u ∈ Ioo (0 : ℝ) 1 := logistic_mem_Ioo _
+      have hexp_le : Real.exp (-Z_fam_r r t_b u) ≤ 1 :=
+        Real.exp_le_one_iff.mpr (neg_nonpos.mpr (Z_fam_r_nonneg r t_b hu_Ioo))
+      dsimp [ψ_fam_r]
+      calc (1 - v_fam_r r t_b u) * v_fam_r r t_b u * Real.exp (-Z_fam_r r t_b u)
+        _ ≤ 1 * (d / 2) * 1 := by
+          refine mul_le_mul (mul_le_mul (by linarith [hv_mem.1]) hv_le hv_mem.1.le zero_le_one)
+            hexp_le (Real.exp_pos _).le (by positivity)
+        _ = d / 2 := by ring
+  have hbound_high : ∫ u in u₀..(1 : ℝ), ψ_fam_r r t_b u ≤ d / 4 := by
+    have hm := intervalIntegral.integral_mono_on_of_le_Ioo hu₀_lt1.le hiv_high
+      (intervalIntegrable_const (c := (1 / 4 : ℝ))) ?_
+    · rw [intervalIntegral.integral_const, smul_eq_mul, h1u₀] at hm
+      linarith
+    · intro u hu
+      exact (ψ_fam_r_bounds r t_b ⟨hu₀_Ioo.1.trans hu.1, hu.2⟩).2
+  linarith
+
+private lemma tendsto_q_fam_r_zero_right {r : ℝ} (hr : 0 < r) :
+    Tendsto (q_fam_r r) (𝓝[Ico (0 : ℝ) (1 / 2)] 0) (𝓝 (q_fam_r r 0)) := by
+  let l := 𝓝[Ico (0 : ℝ) (1 / 2)] (0 : ℝ)
+  have ht_lim : Tendsto (id : ℝ → ℝ) l (𝓝 0) := tendsto_id.mono_left nhdsWithin_le_nhds
+  have hL_lim : ∀ u ∈ Ioo (0 : ℝ) 1, Tendsto (fun t ↦ L_fam_r r t u) l (𝓝 (L_fam_r r 0 u)) := by
+    intro u hu
+    have hg0 : EqOn (g_fam 0) (fun _ ↦ 0) (Ioo u 1) := by
+      intro s hs
+      have hs_Ioo : s ∈ Ioo (0 : ℝ) 1 := ⟨hu.1.trans hs.1, hs.2⟩
+      have hq0 : (F_fam 0).quantileFn s = s := by
+        change quantile (F_fam 0).μ s = s
+        rw [F_fam_zero_μ]
+        exact uniformZeroOne_quantileFn_eq ⟨hs_Ioo.1.le, hs_Ioo.2.le⟩
+      simp [g_fam, hq0]
+    have hL0 : L_fam 0 u = Real.log (u / (1 - u)) := by
+      rw [L_fam, setIntegral_congr_fun measurableSet_Ioo hg0, integral_zero, add_zero]
+    have h_int0 : Tendsto (fun t ↦ ∫ s in Ioo u 1, g_fam t s) l (𝓝 0) := by
+      have hub_lim : Tendsto (fun t : ℝ ↦ (63 / (2 * u ^ 2)) * t) l (𝓝 0) := by
+        simpa using ht_lim.const_mul (63 / (2 * u ^ 2))
+      refine squeeze_zero_norm' ?_ hub_lim
+      filter_upwards [self_mem_nhdsWithin] with t ht
+      have ht_Ico : t ∈ Ico (0 : ℝ) 1 := ⟨ht.1, ht.2.trans (by norm_num)⟩
+      have h1t : 1 / 2 ≤ 1 - t := by linarith [ht.2]
+      have hpt : ∀ s ∈ Ioo u 1, ‖g_fam t s‖ ≤ 63 * t / (2 * u ^ 2) := by
+        intro s hs
+        have hs_Ioo : s ∈ Ioo (0 : ℝ) 1 := ⟨hu.1.trans hs.1, hs.2⟩
+        rw [Real.norm_eq_abs]
+        refine (abs_g_fam_le_right ht_Ico hs_Ioo).trans ?_
+        have hu_pos : 0 < u := hu.1
+        have ht_nn : 0 ≤ t := ht.1
+        refine div_le_div_of_nonneg_left (by positivity) (by positivity) ?_
+        have hp : u ^ 2 ≤ s ^ 2 := pow_le_pow_left₀ hu_pos.le hs.1.le 2
+        nlinarith [hp, h1t]
+      have hnorm := norm_setIntegral_le_of_norm_le_const
+        (s := Ioo u 1) (C := 63 * t / (2 * u ^ 2))
+        (by rw [Real.volume_Ioo]; exact ENNReal.ofReal_lt_top)
+        fun s hs ↦ hpt s hs
+      rw [Measure.real, Real.volume_Ioo, ENNReal.toReal_ofReal (sub_pos.mpr hu.2).le] at hnorm
+      have hle1 : 1 - u ≤ 1 := by linarith [hu.1]
+      have hC_nn : 0 ≤ 63 * t / (2 * u ^ 2) := by
+        have ht_nn : 0 ≤ t := ht.1
+        have hu_pos : 0 < u := hu.1
+        positivity
+      calc ‖∫ s in Ioo u 1, g_fam t s‖
+        _ ≤ 63 * t / (2 * u ^ 2) * (1 - u) := hnorm
+        _ ≤ 63 * t / (2 * u ^ 2) * 1 := mul_le_mul_of_nonneg_left hle1 hC_nn
+        _ = (63 / (2 * u ^ 2)) * t := by ring
+    have hL_base : Tendsto (fun t ↦ L_fam t u) l (𝓝 (L_fam 0 u)) := by
+      rw [hL0]
+      simpa [L_fam] using tendsto_const_nhds.add h_int0
+    exact hL_base.add_const (Real.log r)
+  have hv_lim : ∀ u ∈ Ioo (0 : ℝ) 1, Tendsto (fun t ↦ v_fam_r r t u) l (𝓝 (v_fam_r r 0 u)) :=
+    fun u hu ↦ (continuous_logistic.tendsto _).comp (hL_lim u hu)
+  have hZ_lim : ∀ u ∈ Ioo (0 : ℝ) 1, Tendsto (fun t ↦ Z_fam_r r t u) l (𝓝 (Z_fam_r r 0 u)) := by
+    intro u hu
+    refine tendsto_integral_filter_of_dominated_convergence
+      (μ := volume.restrict (Ioo (0 : ℝ) u))
+      (fun _ ↦ 1 / (1 - u)) ?_ ?_ ?_ ?_
+    · filter_upwards [self_mem_nhdsWithin] with t ht
+      have ht_Ico : t ∈ Ico (0 : ℝ) 1 := ⟨ht.1, ht.2.trans (by norm_num)⟩
+      exact (((continuousOn_v_fam_r r ht_Ico).mono (Ioo_subset_Ioo_right hu.2.le)).div
+        (continuousOn_const.sub continuousOn_id)
+        fun s hs ↦ (by linarith [hs.2, hu.2] : 0 < 1 - s).ne').aestronglyMeasurable
+        measurableSet_Ioo
+    · filter_upwards [self_mem_nhdsWithin] with t _
+      filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+      have h1s : 0 < 1 - s := by linarith [hs.2, hu.2]
+      dsimp only [v_fam_r]
+      rw [Real.norm_eq_abs, abs_of_pos (div_pos (logistic_pos _) h1s)]
+      exact (div_le_div_of_nonneg_right (logistic_lt_one _).le h1s.le).trans
+        (one_div_le_one_div_of_le (sub_pos.mpr hu.2) (by linarith [hs.2]))
+    · exact integrableOn_const (hs := by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top)
+    · filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+      exact (hv_lim s ⟨hs.1, hs.2.trans hu.2⟩).div_const (1 - s)
+  have hψ_lim : ∀ u ∈ Ioo (0 : ℝ) 1, Tendsto (fun t ↦ ψ_fam_r r t u) l (𝓝 (ψ_fam_r r 0 u)) :=
+    fun u hu ↦ (((tendsto_const_nhds.sub (hv_lim u hu)).mul (hv_lim u hu)).mul
+      ((Real.continuous_exp.tendsto _).comp (hZ_lim u hu).neg))
+  have hint_lim : Tendsto (fun t ↦ ∫ u in Ioo (0 : ℝ) 1, ψ_fam_r r t u) l
+      (𝓝 (∫ u in Ioo (0 : ℝ) 1, ψ_fam_r r 0 u)) := by
+    refine tendsto_integral_filter_of_dominated_convergence
+      (μ := volume.restrict (Ioo (0 : ℝ) 1)) (fun _ ↦ (1 / 4 : ℝ)) ?_ ?_ ?_ ?_
+    · filter_upwards [self_mem_nhdsWithin] with t ht
+      have ht_Ico : t ∈ Ico (0 : ℝ) 1 := ⟨ht.1, ht.2.trans (by norm_num)⟩
+      exact (continuousOn_ψ_fam_r r ht_Ico).aestronglyMeasurable measurableSet_Ioo
+    · filter_upwards [self_mem_nhdsWithin] with t _
+      filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
+      obtain ⟨h0, h1⟩ := ψ_fam_r_bounds r t hu
+      rw [Real.norm_eq_abs, abs_of_pos h0]
+      exact h1
+    · exact integrableOn_const (hs := by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top)
+    · filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
+      exact hψ_lim u hu
+  have hsub_lim := tendsto_const_nhds (x := (1 : ℝ)).sub hint_lim
+  rw [← one_sub_q_fam_r_eq hr ⟨le_rfl, zero_lt_one⟩, sub_sub_cancel] at hsub_lim
+  refine hsub_lim.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with t ht
+  have ht_Ico : t ∈ Ico (0 : ℝ) 1 := ⟨ht.1, ht.2.trans (by norm_num)⟩
+  rw [← one_sub_q_fam_r_eq hr ht_Ico, sub_sub_cancel]
+
+private lemma logistic_mul_one_sub_add_log_le {r : ℝ} (hr : 0 < r) (x : ℝ) :
+    logistic (x + Real.log r) * (1 - logistic (x + Real.log r)) ≤
+      max r r⁻¹ * (logistic x * (1 - logistic x)) := by
+  set e := Real.exp (-x)
+  have he : 0 < e := Real.exp_pos (-x)
+  have hexp_shift : Real.exp (-(x + Real.log r)) = e * r⁻¹ := by
+    rw [neg_add, Real.exp_add, Real.exp_neg (Real.log r), Real.exp_log hr]
+  have hden_r : 0 < r + e := by positivity
+  have hden_1 : 0 < 1 + e := by positivity
+  have hden_er : 0 < 1 + e * r⁻¹ := by positivity
+  have hlhs : logistic (x + Real.log r) * (1 - logistic (x + Real.log r)) =
+      (r * e) / (r + e) ^ 2 := by
+    rw [one_sub_logistic, logistic, hexp_shift]
+    field_simp [hden_er.ne', hr.ne', hden_r.ne']
+  have hrhs : logistic x * (1 - logistic x) = e / (1 + e) ^ 2 := by
+    rw [one_sub_logistic, logistic]
+    dsimp only [e]
+    have hden_1' : 1 + Real.exp (-x) ≠ 0 := hden_1.ne'
+    field_simp [hden_1']
+  rw [hlhs, hrhs, mul_div_assoc', div_le_div_iff₀ (sq_pos_of_pos hden_r) (sq_pos_of_pos hden_1)]
+  rcases le_total 1 r with h1r | hr1
+  · have hmax : r ≤ max r r⁻¹ := le_max_left _ _
+    have hsq : (1 + e) ^ 2 ≤ (r + e) ^ 2 := by nlinarith
+    have h1 : r * (1 + e) ^ 2 ≤ max r r⁻¹ * (r + e) ^ 2 :=
+      mul_le_mul hmax hsq (sq_nonneg _) (hr.le.trans hmax)
+    nlinarith
+  · have hmax : r⁻¹ ≤ max r r⁻¹ := le_max_right _ _
+    have hle : r + r * e ≤ r + e := by nlinarith
+    have hsq : (r + r * e) ^ 2 ≤ (r + e) ^ 2 := pow_le_pow_left₀ (by positivity) hle 2
+    have h1 : r * (1 + e) ^ 2 ≤ r⁻¹ * (r + e) ^ 2 := by
+      have hmul : r * (r * (1 + e) ^ 2) ≤ (r + e) ^ 2 := by
+        calc r * (r * (1 + e) ^ 2)
+          _ = (r + r * e) ^ 2 := by ring
+          _ ≤ (r + e) ^ 2 := hsq
+      have hdiv := (le_div_iff₀ hr).mpr (by linarith : r * (1 + e) ^ 2 * r ≤ (r + e) ^ 2)
+      rwa [div_eq_inv_mul] at hdiv
+    have h2 : r * (1 + e) ^ 2 ≤ max r r⁻¹ * (r + e) ^ 2 :=
+      h1.trans (mul_le_mul_of_nonneg_right hmax (sq_nonneg _))
+    nlinarith
+
+private lemma v'_fam_r_uniform_bounds {r B t : ℝ} (hr : 0 < r) (hB : B ∈ Ioo (0 : ℝ) 1)
+    (ht0 : 0 ≤ t) (htB : t ≤ B) {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) :
+    |v'_fam_r r t u| ≤ max r r⁻¹ * v'_bound B ∧
+      |v'_fam_r r t u / (1 - u)| ≤ max r r⁻¹ * v'_bound B := by
+  have h1 : 0 < v_fam_r r t u * (1 - v_fam_r r t u) :=
+    mul_pos (logistic_pos _) (sub_pos.mpr (logistic_lt_one _))
+  have h2 : 0 < v_fam t u * (1 - v_fam t u) :=
+    mul_pos (logistic_pos _) (sub_pos.mpr (logistic_lt_one _))
+  have hrel : |v'_fam_r r t u| ≤ max r r⁻¹ * |v'_fam t u| := by
+    rw [v'_fam_r, v'_fam,
+      abs_mul (v_fam_r r t u * (1 - v_fam_r r t u)) (L'_fam t u),
+      abs_mul (v_fam t u * (1 - v_fam t u)) (L'_fam t u),
+      abs_of_pos h1, abs_of_pos h2, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right
+      (logistic_mul_one_sub_add_log_le hr (L_fam t u)) (abs_nonneg _)
+  have hmax_nn : 0 ≤ max r r⁻¹ := hr.le.trans (le_max_left _ _)
+  obtain ⟨hb1, hb2⟩ := v'_fam_uniform_bounds hB ht0 htB hu
+  have h1u : 0 < 1 - u := sub_pos.mpr hu.2
+  refine ⟨hrel.trans (mul_le_mul_of_nonneg_left hb1 hmax_nn), ?_⟩
+  rw [abs_div, abs_of_pos h1u]
+  calc |v'_fam_r r t u| / (1 - u)
+    _ ≤ (max r r⁻¹ * |v'_fam t u|) / (1 - u) := div_le_div_of_nonneg_right hrel h1u.le
+    _ = max r r⁻¹ * |v'_fam t u / (1 - u)| := by rw [abs_div, abs_of_pos h1u, mul_div_assoc]
+    _ ≤ max r r⁻¹ * v'_bound B := mul_le_mul_of_nonneg_left hb2 hmax_nn
+
+private lemma hasDerivAt_L_fam_r_t (r : ℝ) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo (0 : ℝ) 1) {u : ℝ}
+    (hu : u ∈ Ioo (0 : ℝ) 1) :
+    HasDerivAt (fun t ↦ L_fam_r r t u) (L'_fam t₀ u) t₀ :=
+  (hasDerivAt_L_fam_t ht₀ hu).add_const (Real.log r)
+
+private lemma hasDerivAt_v_fam_r_t (r : ℝ) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo (0 : ℝ) 1) {u : ℝ}
+    (hu : u ∈ Ioo (0 : ℝ) 1) :
+    HasDerivAt (fun t ↦ v_fam_r r t u) (v'_fam_r r t₀ u) t₀ :=
+  (hasDerivAt_logistic (L_fam_r r t₀ u)).comp t₀ (hasDerivAt_L_fam_r_t r ht₀ hu)
+
+private lemma continuousOn_v'_fam_r (r : ℝ) {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) :
+    ContinuousOn (v'_fam_r r t) (Ioo (0 : ℝ) 1) :=
+  ((continuousOn_v_fam_r r ht).mul (continuousOn_const.sub (continuousOn_v_fam_r r ht))).mul
+    (continuousOn_L'_fam ht)
+
+private lemma hasDerivAt_Z_fam_r_t {r t₀ : ℝ} (hr : 0 < r) (ht₀ : t₀ ∈ Ioo (0 : ℝ) 1) {u : ℝ}
+    (hu : u ∈ Ioo (0 : ℝ) 1) :
+    HasDerivAt (fun t ↦ Z_fam_r r t u) (Z'_fam_r r t₀ u) t₀ := by
+  let B := (t₀ + 1) / 2
+  have hB : B ∈ Ioo (0 : ℝ) 1 :=
+    ⟨by dsimp [B]; linarith [ht₀.1], by dsimp [B]; linarith [ht₀.2]⟩
+  let U := Ioo (t₀ / 2) B
+  have hU_nhds : U ∈ 𝓝 t₀ :=
+    isOpen_Ioo.mem_nhds ⟨by linarith [ht₀.1], by dsimp [B]; linarith [ht₀.2]⟩
+  refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (μ := volume.restrict (Ioo 0 u))
+    (F := fun t s ↦ v_fam_r r t s / (1 - s))
+    (F' := fun t s ↦ v'_fam_r r t s / (1 - s))
+    (bound := fun _ ↦ max r r⁻¹ * v'_bound B)
+    hU_nhds ?_ ?_ ?_ ?_ ?_ ?_).2
+  · filter_upwards [hU_nhds] with t ht
+    have ht_Ico : t ∈ Ico (0 : ℝ) 1 := ⟨by linarith [ht₀.1, ht.1], ht.2.trans hB.2⟩
+    exact (((continuousOn_v_fam_r r ht_Ico).mono (Ioo_subset_Ioo_right hu.2.le)).div
+      (continuousOn_const.sub continuousOn_id)
+      fun s hs ↦ (by linarith [hs.2, hu.2] : 0 < 1 - s).ne').aestronglyMeasurable
+      measurableSet_Ioo
+  · refine (integrableOn_const (C := 1 / (1 - u))
+      (hs := by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top)).mono'
+      ((((continuousOn_v_fam_r r ⟨ht₀.1.le, ht₀.2⟩).mono (Ioo_subset_Ioo_right hu.2.le)).div
+        (continuousOn_const.sub continuousOn_id)
+        fun s hs ↦ (by linarith [hs.2, hu.2] : 0 < 1 - s).ne').aestronglyMeasurable
+        measurableSet_Ioo) ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    have h1s : 0 < 1 - s := by linarith [hs.2, hu.2]
+    dsimp only [v_fam_r]
+    rw [Real.norm_eq_abs, abs_of_pos (div_pos (logistic_pos _) h1s)]
+    exact (div_le_div_of_nonneg_right (logistic_lt_one _).le h1s.le).trans
+      (one_div_le_one_div_of_le (sub_pos.mpr hu.2) (by linarith [hs.2]))
+  · exact (((continuousOn_v'_fam_r r ⟨ht₀.1.le, ht₀.2⟩).mono (Ioo_subset_Ioo_right hu.2.le)).div
+      (continuousOn_const.sub continuousOn_id)
+      fun s hs ↦ (by linarith [hs.2, hu.2] : 0 < 1 - s).ne').aestronglyMeasurable
+      measurableSet_Ioo
+  · filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    intro t ht
+    rw [Real.norm_eq_abs]
+    exact (v'_fam_r_uniform_bounds hr hB (by linarith [ht₀.1, ht.1]) ht.2.le
+      ⟨hs.1, hs.2.trans hu.2⟩).2
+  · exact integrableOn_const (hs := by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top)
+  · filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    intro t ht
+    exact (hasDerivAt_v_fam_r_t r ⟨by linarith [ht₀.1, ht.1], ht.2.trans hB.2⟩
+      ⟨hs.1, hs.2.trans hu.2⟩).div_const (1 - s)
+
+private lemma continuousOn_Z'_fam_r {r t : ℝ} (hr : 0 < r) (ht : t ∈ Ico (0 : ℝ) 1) :
+    ContinuousOn (Z'_fam_r r t) (Ioo (0 : ℝ) 1) := by
+  let B := (max t (1 / 2) + 1) / 2
+  have hB : B ∈ Ioo (0 : ℝ) 1 :=
+    ⟨by dsimp [B]; linarith [le_max_right t (1 / 2)],
+     by dsimp [B]; linarith [max_lt ht.2 (by norm_num : (1 / 2 : ℝ) < 1)]⟩
+  have htB : t ≤ B := by dsimp [B]; linarith [le_max_left t (1 / 2), ht.2]
+  let f_clamped : ℝ → ℝ := (Ioo (0 : ℝ) 1).piecewise
+    (fun s ↦ v'_fam_r r t s / (1 - s)) (fun _ ↦ 0)
+  have hf_meas : Measurable f_clamped :=
+    ((continuousOn_v'_fam_r r ht).div (continuousOn_const.sub continuousOn_id)
+      fun s hs ↦ (sub_pos.mpr hs.2).ne').measurable_piecewise
+      continuousOn_const measurableSet_Ioo
+  have hf_int : IntervalIntegrable f_clamped volume 0 1 := by
+    rw [intervalIntegrable_iff_integrableOn_Ioo_of_le zero_le_one]
+    refine (integrableOn_const (C := max r r⁻¹ * v'_bound B)
+      (hs := by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top)).mono'
+      hf_meas.aestronglyMeasurable ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    dsimp [f_clamped]
+    rw [piecewise_eq_of_mem _ _ _ hs]
+    exact (v'_fam_r_uniform_bounds hr hB ht.1 htB hs).2
+  have hprim := intervalIntegral.continuousOn_primitive_interval' hf_int left_mem_uIcc
+  rw [uIcc_of_le zero_le_one] at hprim
+  have hcongr : EqOn (fun y ↦ ∫ s in (0 : ℝ)..y, f_clamped s) (Z'_fam_r r t) (Ioo (0 : ℝ) 1) := by
+    intro y hy
+    dsimp only
+    rw [intervalIntegral.integral_of_le hy.1.le, integral_Ioc_eq_integral_Ioo, Z'_fam_r]
+    refine setIntegral_congr_fun measurableSet_Ioo fun s hs ↦ ?_
+    exact piecewise_eq_of_mem _ _ _ ⟨hs.1, hs.2.trans hy.2⟩
+  exact (hprim.mono Ioo_subset_Icc_self).congr hcongr.symm
+
+private lemma continuousOn_ψ'_fam_r {r t : ℝ} (hr : 0 < r) (ht : t ∈ Ico (0 : ℝ) 1) :
+    ContinuousOn (ψ'_fam_r r t) (Ioo (0 : ℝ) 1) :=
+  ((((continuousOn_const.sub (continuousOn_const.mul (continuousOn_v_fam_r r ht))).mul
+    (continuousOn_v'_fam_r r ht)).sub
+    (((continuousOn_const.sub (continuousOn_v_fam_r r ht)).mul (continuousOn_v_fam_r r ht)).mul
+      (continuousOn_Z'_fam_r hr ht))).mul
+    (Real.continuous_exp.comp_continuousOn (continuousOn_Z_fam_r r ht).neg))
+
+private lemma hasDerivAt_ψ_fam_r_t {r t₀ : ℝ} (hr : 0 < r) (ht₀ : t₀ ∈ Ioo (0 : ℝ) 1) {u : ℝ}
+    (hu : u ∈ Ioo (0 : ℝ) 1) :
+    HasDerivAt (fun t ↦ ψ_fam_r r t u) (ψ'_fam_r r t₀ u) t₀ := by
+  have hdv := hasDerivAt_v_fam_r_t r ht₀ hu
+  have hdZ := hasDerivAt_Z_fam_r_t hr ht₀ hu
+  have hd_prod : HasDerivAt (fun t ↦ (1 - v_fam_r r t u) * v_fam_r r t u)
+      ((0 - v'_fam_r r t₀ u) * v_fam_r r t₀ u + (1 - v_fam_r r t₀ u) * v'_fam_r r t₀ u) t₀ :=
+    ((hasDerivAt_const t₀ (1 : ℝ)).fun_sub hdv).fun_mul hdv
+  have hd_exp : HasDerivAt (fun t ↦ Real.exp (-Z_fam_r r t u))
+      (Real.exp (-Z_fam_r r t₀ u) * -(Z'_fam_r r t₀ u)) t₀ := by
+    simpa [Function.comp_def] using (Real.hasDerivAt_exp (-Z_fam_r r t₀ u)).comp t₀ hdZ.fun_neg
+  refine (hd_prod.fun_mul hd_exp).congr_deriv ?_
+  dsimp [ψ'_fam_r]
+  ring
+
+private lemma hasDerivAt_q_fam_r {r t₀ : ℝ} (hr : 0 < r) (ht₀ : t₀ ∈ Ioo (0 : ℝ) 1) :
+    HasDerivAt (q_fam_r r) (q'_fam_r r t₀) t₀ := by
+  let B := (t₀ + 1) / 2
+  have hB : B ∈ Ioo (0 : ℝ) 1 :=
+    ⟨by dsimp [B]; linarith [ht₀.1], by dsimp [B]; linarith [ht₀.2]⟩
+  let U := Ioo (t₀ / 2) B
+  have hU_nhds : U ∈ 𝓝 t₀ :=
+    isOpen_Ioo.mem_nhds ⟨by linarith [ht₀.1], by dsimp [B]; linarith [ht₀.2]⟩
+  set C := max r r⁻¹ * v'_bound B
+  have hd_int := (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (μ := volume.restrict (Ioo (0 : ℝ) 1))
+    (F := ψ_fam_r r) (F' := ψ'_fam_r r) (bound := fun _ ↦ 2 * C)
+    hU_nhds ?_ ?_ ?_ ?_ ?_ ?_).2
+  · have hd_sub : HasDerivAt (fun t ↦ 1 - ∫ u in Ioo (0 : ℝ) 1, ψ_fam_r r t u)
+        (q'_fam_r r t₀) t₀ := by
+      simpa [q'_fam_r] using (hasDerivAt_const t₀ (1 : ℝ)).fun_sub hd_int
+    refine hd_sub.congr_of_eventuallyEq ?_
+    filter_upwards [isOpen_Ioo.mem_nhds ht₀] with t ht
+    rw [← one_sub_q_fam_r_eq hr ⟨ht.1.le, ht.2⟩]
+    ring
+  · filter_upwards [hU_nhds] with t ht
+    have ht_Ico : t ∈ Ico (0 : ℝ) 1 := ⟨by linarith [ht₀.1, ht.1], ht.2.trans hB.2⟩
+    exact (continuousOn_ψ_fam_r r ht_Ico).aestronglyMeasurable measurableSet_Ioo
+  · exact integrableOn_ψ_fam_r r ⟨ht₀.1.le, ht₀.2⟩
+  · exact (continuousOn_ψ'_fam_r hr ⟨ht₀.1.le, ht₀.2⟩).aestronglyMeasurable measurableSet_Ioo
+  · filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
+    intro t ht
+    have ht0 : 0 ≤ t := by linarith [ht₀.1, ht.1]
+    have htB : t ≤ B := ht.2.le
+    obtain ⟨hv'_ub, _⟩ := v'_fam_r_uniform_bounds hr hB ht0 htB hu
+    have hZ'_ub : |Z'_fam_r r t u| ≤ C := by
+      have hnorm := norm_setIntegral_le_of_norm_le_const
+        (s := Ioo 0 u) (C := C)
+        (by rw [Real.volume_Ioo]; exact ENNReal.ofReal_lt_top)
+        fun s hs ↦ by
+          rw [Real.norm_eq_abs]
+          exact (v'_fam_r_uniform_bounds hr hB ht0 htB ⟨hs.1, hs.2.trans hu.2⟩).2
+      rw [Measure.real, Real.volume_Ioo, sub_zero, ENNReal.toReal_ofReal hu.1.le,
+        Real.norm_eq_abs] at hnorm
+      have hC_nn : 0 ≤ C := (abs_nonneg _).trans hv'_ub
+      exact hnorm.trans (mul_le_of_le_one_right hC_nn hu.2.le)
+    have hv_mem : v_fam_r r t u ∈ Ioo (0 : ℝ) 1 := logistic_mem_Ioo _
+    have h12v : |1 - 2 * v_fam_r r t u| ≤ 1 :=
+      abs_le.mpr ⟨by linarith [hv_mem.2], by linarith [hv_mem.1]⟩
+    have hvv : |(1 - v_fam_r r t u) * v_fam_r r t u| ≤ 1 := by
+      rw [abs_of_pos (mul_pos (sub_pos.mpr hv_mem.2) hv_mem.1)]
+      exact (one_sub_mul_logistic_le_quarter _).trans (by norm_num)
+    have hexp_le : Real.exp (-Z_fam_r r t u) ≤ 1 :=
+      Real.exp_le_one_iff.mpr (neg_nonpos.mpr (Z_fam_r_nonneg r t hu))
+    rw [Real.norm_eq_abs, ψ'_fam_r, abs_mul, abs_of_pos (Real.exp_pos _)]
+    have hsub_ub : |(1 - 2 * v_fam_r r t u) * v'_fam_r r t u -
+        (1 - v_fam_r r t u) * v_fam_r r t u * Z'_fam_r r t u| ≤ 2 * C := by
+      have h1 : |(1 - 2 * v_fam_r r t u) * v'_fam_r r t u| ≤ C := by
+        rw [abs_mul]
+        calc |1 - 2 * v_fam_r r t u| * |v'_fam_r r t u|
+          _ ≤ 1 * C := mul_le_mul h12v hv'_ub (abs_nonneg _) zero_le_one
+          _ = C := one_mul _
+      have h2 : |(1 - v_fam_r r t u) * v_fam_r r t u * Z'_fam_r r t u| ≤ C := by
+        rw [abs_mul]
+        calc |(1 - v_fam_r r t u) * v_fam_r r t u| * |Z'_fam_r r t u|
+          _ ≤ 1 * C := mul_le_mul hvv hZ'_ub (abs_nonneg _) zero_le_one
+          _ = C := one_mul _
+      linarith [abs_sub ((1 - 2 * v_fam_r r t u) * v'_fam_r r t u)
+        ((1 - v_fam_r r t u) * v_fam_r r t u * Z'_fam_r r t u)]
+    have hC_nn : 0 ≤ 2 * C := by linarith [abs_nonneg (v'_fam_r r t u)]
+    calc |(1 - 2 * v_fam_r r t u) * v'_fam_r r t u -
+            (1 - v_fam_r r t u) * v_fam_r r t u * Z'_fam_r r t u| *
+          Real.exp (-Z_fam_r r t u)
+      _ ≤ (2 * C) * 1 :=
+        mul_le_mul hsub_ub hexp_le (Real.exp_pos _).le hC_nn
+      _ = 2 * C := mul_one _
+  · exact integrableOn_const (hs := by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top)
+  · filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
+    intro t ht
+    exact hasDerivAt_ψ_fam_r_t hr ⟨by linarith [ht₀.1, ht.1], ht.2.trans hB.2⟩ hu
+
+private lemma continuousOn_q_fam_r_Icc {r t_b : ℝ} (hr : 0 < r) (ht_b : t_b ∈ Ioo (0 : ℝ) 1) :
+    ContinuousOn (q_fam_r r) (Icc 0 t_b) := by
+  intro t ht
+  rcases eq_or_lt_of_le ht.1 with rfl | ht_pos
+  · have hid : Tendsto (fun s : ℝ ↦ s) (𝓝[Icc 0 t_b] 0) (𝓝[Ico 0 (1 / 2)] 0) := by
+      refine tendsto_nhdsWithin_iff.mpr ⟨nhdsWithin_le_nhds, ?_⟩
+      filter_upwards [self_mem_nhdsWithin,
+        nhdsWithin_le_nhds (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2))] with s hs1 hs2
+      exact ⟨hs1.1, hs2⟩
+    exact (tendsto_q_fam_r_zero_right hr).comp hid
+  · exact (hasDerivAt_q_fam_r hr ⟨ht_pos, ht.2.trans_lt ht_b.2⟩).continuousAt.continuousWithinAt
+
+/-- **Theorem 3(ii) for all wild-type ratios** (`\ref{onesided}(ii)`, Local improvements and
+reversals — part (ii), unequal wild-type ratio $p_1 / p_2 \to r > 0$; `main.tex`, Section 2.3 &
+Appendix D). -/
+theorem thmLocalOnesidedPartTwo_twoRate :
+    ∀ r : ℝ, 0 < r →
+      ∃ (μ_prior : Measure ℝ) (F₂ F₁_start : RegularValueDist)
+        (κ₂ κ_start : ProbabilityTheory.Kernel ℝ ℝ)
+        (F₁_imp : ℝ → RegularValueDist) (κ_imp : ℝ → ProbabilityTheory.Kernel ℝ ℝ)
+        (hBar : ℝ),
+        IsProbabilityMeasure μ_prior ∧
+          μ_prior (Ici (0 : ℝ))ᶜ = 0 ∧
+          Integrable (fun x : ℝ ↦ x) μ_prior ∧
+          0 < hBar ∧
+          F₁_start.μ ≠ F₂.μ ∧
+          InducesPosteriorValueDist μ_prior κ₂ F₂ ∧
+          InducesPosteriorValueDist μ_prior κ_start F₁_start ∧
+          HasComparableUpperTails F₁_start F₂ ∧
+          (∃ C > 0, ∀ h ∈ Ioo (0 : ℝ) hBar, ∀ x ∈ F₁_start.interiorInterval,
+            |(F₁_imp h).f x - F₁_start.f x| ≤ C * h * F₁_start.f x) ∧
+          (∀ ε > 0, ∃ δ₀ > 0, ∀ h ∈ Ioo (0 : ℝ) δ₀, ∀ x : ℝ,
+            |(F₁_imp h).cdfFn x - F₁_start.cdfFn x| < ε) ∧
+          ∀ h ∈ Ioo (0 : ℝ) hBar,
+            (F₁_imp h).θMin = F₁_start.θMin ∧
+              InducesPosteriorValueDist μ_prior (κ_imp h) (F₁_imp h) ∧
+              IsBlackwellMoreInformative μ_prior (κ_imp h) κ_start ∧
+              IsMeanPreservingSpread F₁_start.μ (F₁_imp h).μ ∧
+              (F₁_imp h).μ ≠ F₁_start.μ ∧
+              IsNontrivialComparison F₁_start.μ (F₁_imp h).μ ∧
+              HasComparableUpperTails (F₁_imp h) F₂ ∧
+              ∀ G : EscalationTech,
+                ∃ q_imp q_start : ℝ,
+                  HasTwoRatePeaceLimit G (F₁_imp h) F₂ r q_imp ∧
+                    HasTwoRatePeaceLimit G F₁_start F₂ r q_start ∧
+                    q_imp < q_start := by
+  classical
+  intro r hr
+  obtain ⟨t_b, ht_b_mem, hq_lt⟩ := exists_t_b_q_fam_r_gt hr
+  obtain ⟨t_star, ht_star_sub, hderiv_eq⟩ :=
+    exists_hasDerivAt_eq_slope (q_fam_r r) (q'_fam_r r) ht_b_mem.1
+      (continuousOn_q_fam_r_Icc hr ht_b_mem)
+      fun t ht ↦ hasDerivAt_q_fam_r hr ⟨ht.1, ht.2.trans ht_b_mem.2⟩
+  have ht_star : t_star ∈ Ioo (0 : ℝ) 1 :=
+    ⟨ht_star_sub.1, ht_star_sub.2.trans ht_b_mem.2⟩
+  have ht_star_Ico : t_star ∈ Ico (0 : ℝ) 1 := ⟨ht_star.1.le, ht_star.2⟩
+  have h1t_star : 0 < 1 - t_star := sub_pos.mpr ht_star.2
+  have hq'_pos : 0 < q'_fam_r r t_star := by
+    rw [hderiv_eq, sub_zero]
+    exact div_pos (sub_pos.mpr hq_lt) ht_b_mem.1
+  let dq := Function.update
+    (fun t ↦ (q_fam_r r t - q_fam_r r t_star) / (t - t_star)) t_star (q'_fam_r r t_star)
+  have hdq_cont : ContinuousAt dq t_star := (hasDerivAt_q_fam_r hr ht_star).continuousAt_div
+  have hdq_val : dq t_star = q'_fam_r r t_star := by simp [dq]
+  have hev_dq : ∀ᶠ t in 𝓝 t_star, 0 < dq t :=
+    hdq_cont.tendsto (Ioi_mem_nhds (hdq_val.symm ▸ hq'_pos))
+  obtain ⟨δ₁, hδ₁_pos, hδ₁⟩ := Metric.mem_nhds_iff.mp hev_dq
+  let hBar := min (t_star / 2) δ₁
+  have hBar_pos : 0 < hBar := lt_min (half_pos ht_star.1) hδ₁_pos
+  have hBar_le1 : hBar ≤ t_star / 2 := min_le_left _ _
+  have hBar_le2 : hBar ≤ δ₁ := min_le_right _ _
+  refine ⟨uniformZeroOne.μ, uniformZeroOne, F_fam t_star, Kernel.id, κ_fam t_star,
+    fun h ↦ F_fam (t_star - h), fun h ↦ κ_fam (t_star - h), hBar,
+    uniformZeroOne.isProb, uniformZeroOne.measure_compl_Ici_zero, uniformZeroOne.integrable_id,
+    hBar_pos, F_fam_μ_ne_uniformZeroOne ht_star, inducesPosteriorValueDist_id,
+    inducesPosteriorValueDist_κ_fam ht_star_Ico, hasComparableUpperTails_F_fam ht_star_Ico,
+    ?_, ?_, ?_⟩
+  · refine ⟨(7 / 2) / (1 - t_star), by positivity, fun h hh x _ ↦ ?_⟩
+    have ht'_Ico : t_star - h ∈ Ico (0 : ℝ) 1 :=
+      ⟨by linarith [ht_star.1, hh.2, hBar_le1], by linarith [ht_star.2, hh.1]⟩
+    rw [F_fam_f_eq ht'_Ico x, F_fam_f_eq ht_star_Ico x]
+    have hf_diff : f_fam (t_star - h) x - f_fam t_star x = h * (1 - h_poly x) := by
+      dsimp [f_fam]; ring
+    have hf_lb : 1 - t_star ≤ f_fam t_star x := f_fam_ge_one_sub ht_star.1.le x
+    rw [hf_diff, abs_mul, abs_of_pos hh.1]
+    calc h * |1 - h_poly x|
+      _ ≤ h * (7 / 2) := mul_le_mul_of_nonneg_left (abs_one_sub_h_poly_le x) hh.1.le
+      _ = ((7 / 2) / (1 - t_star)) * h * (1 - t_star) := by
+        field_simp [h1t_star.ne']
+      _ ≤ ((7 / 2) / (1 - t_star)) * h * f_fam t_star x := by
+        have hch_nn : 0 ≤ ((7 / 2) / (1 - t_star)) * h := mul_nonneg (by positivity) hh.1.le
+        exact mul_le_mul_of_nonneg_left hf_lb hch_nn
+  · intro ε hε
+    let δ₀ := min hBar (ε / 2)
+    refine ⟨δ₀, lt_min hBar_pos (half_pos hε), fun h hh x ↦ ?_⟩
+    have hh_lt_bar : h < hBar := hh.2.trans_le (min_le_left _ _)
+    have hh_lt_eps : h < ε / 2 := hh.2.trans_le (min_le_right _ _)
+    have ht'_Ico : t_star - h ∈ Ico (0 : ℝ) 1 :=
+      ⟨by linarith [ht_star.1, hh_lt_bar, hBar_le1], by linarith [ht_star.2, hh.1]⟩
+    rcases le_or_gt x 0 with hx0 | hx0
+    · rw [(F_fam (t_star - h)).cdfFn_of_le_θMin (by rwa [F_fam_θMin]),
+        (F_fam t_star).cdfFn_of_le_θMin (by rwa [F_fam_θMin]), sub_self, abs_zero]
+      exact hε
+    · rcases le_or_gt 1 x with hx1 | hx1
+      · have hm1 : (F_fam (t_star - h)).θMax ≤ ENNReal.ofReal x := by
+          rw [F_fam_θMax, ← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hx1
+        have hm2 : (F_fam t_star).θMax ≤ ENNReal.ofReal x := by
+          rw [F_fam_θMax, ← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hx1
+        rw [(F_fam (t_star - h)).cdfFn_of_θMax_le hm1,
+          (F_fam t_star).cdfFn_of_θMax_le hm2, sub_self, abs_zero]
+        exact hε
+      · have hx_Icc : x ∈ Icc (0 : ℝ) 1 := ⟨hx0.le, hx1.le⟩
+        rw [F_fam_cdfFn_eq ht'_Ico hx_Icc, F_fam_cdfFn_eq ht_star_Ico hx_Icc]
+        have hcdf_diff : (1 - (t_star - h)) * x + (t_star - h) * H_poly x -
+            ((1 - t_star) * x + t_star * H_poly x) = h * (x - H_poly x) := by ring
+        have hH := H_poly_mem_Icc x
+        have hxH_le : |x - H_poly x| ≤ 1 :=
+          abs_le.mpr ⟨by linarith [hx_Icc.1, hH.2], by linarith [hx_Icc.2, hH.1]⟩
+        rw [hcdf_diff, abs_mul, abs_of_pos hh.1]
+        calc h * |x - H_poly x|
+          _ ≤ h * 1 := mul_le_mul_of_nonneg_left hxH_le hh.1.le
+          _ < ε := by linarith
+  · intro h hh
+    set t' := t_star - h
+    have ht'_pos : 0 < t' := by dsimp [t']; linarith [ht_star.1, hh.2, hBar_le1]
+    have ht'_lt : t' < t_star := by dsimp [t']; linarith [hh.1]
+    have ht'_Ico : t' ∈ Ico (0 : ℝ) 1 := ⟨ht'_pos.le, ht'_lt.trans ht_star.2⟩
+    refine ⟨by rw [F_fam_θMin, F_fam_θMin],
+      inducesPosteriorValueDist_κ_fam ht'_Ico,
+      isBlackwellMoreInformative_κ_fam ht'_pos.le ht'_lt ht_star.2,
+      isMeanPreservingSpread_F_fam ht'_pos.le ht'_lt.le ht_star.2,
+      F_fam_μ_ne_of_lt ht'_pos.le ht'_lt ht_star.2,
+      isNontrivialComparison_F_fam ht'_pos.le ht'_lt ht_star.2,
+      hasComparableUpperTails_F_fam ht'_Ico, fun G ↦ ?_⟩
+    refine ⟨q_fam_r r t', q_fam_r r t_star,
+      (hasTwoRatePeaceLimit_F_fam ht'_Ico hr G).2,
+      (hasTwoRatePeaceLimit_F_fam ht_star_Ico hr G).2, ?_⟩
     have hball : t' ∈ Metric.ball t_star δ₁ := by
       rw [Metric.mem_ball, Real.dist_eq]
       have hsub : t' - t_star = -h := by dsimp [t']; ring

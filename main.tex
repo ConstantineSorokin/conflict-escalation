@@ -43,7 +43,7 @@ Rationality, The Hebrew University of Jerusalem and Lancaster University.
 }
 
 \title{Informational Effects in Conflict Escalation}
-\date{December 5, 2026}
+\date{December 29, 2026}
 
 \begin{document}
 
@@ -64,14 +64,15 @@ start with the same distribution of expected benefits and their private
 information improves in the same commonly understood way, peace becomes more
 likely and both parties are better off on average.  This holds for improvements
 of any size and regardless of how escalation translates into disaster risk.
-From a symmetric starting point, a small improvement in just one party's
-information also promotes peace.  One-sided or unequal improvements of any
-size do so under a shape condition on the initial distribution.  When the
+From a symmetric starting point, a sufficiently small one-sided improvement
+along any fixed regular direction also promotes peace.  If the common starting
+distribution satisfies a shape condition, the result extends to unequal
+improvements of any size.  When the
 parties are already differently informed, however, even a small improvement
 can make peace less likely.  Unequal improvements in information can also
 increase the probability of peace while reducing the parties' combined
-welfare.  Higher stakes make peace less likely and can leave both parties
-worse off.
+welfare.  A symmetric increase in stakes makes peace less likely and can
+leave both parties worse off.
 
 \smallskip
 \noindent \textbf{Keywords.}  Escalation, War of attrition, Information
@@ -92,10 +93,10 @@ down, but continued confrontation carries a growing risk of a disaster that
 neither party controls and that both would rather avoid: a political
 confrontation turns violent, a limited engagement becomes a wider war,
 conventional operations give way to nuclear use, or a local dispute disrupts
-economies far away.  This is the structure Schelling identified.  A party
-chooses how long to remain where disaster can happen, and disaster itself
-arrives by chance.  Brinkmanship is a ``threat that leaves something to
-chance'' \citep{Schelling,N1}, and recent work on inadvertent and multidomain
+economies far away.  Brinkmanship exploits what \citet[ch.~8]{Schelling}
+calls a ``threat that leaves something to chance.''  In our model, each
+party chooses how long to remain exposed to danger, while chance determines
+when disaster strikes.  Recent work on inadvertent and multidomain
 escalation describes the stages through which a confrontation can pass
 \citep{Posen,Acton,SchramChance,Wan}.
 
@@ -135,50 +136,57 @@ Utility rises for a second reason.  In equilibrium the party with the higher
 posterior value prevails whenever the confrontation ends peacefully, and
 better information makes this sorting more valuable.
 
-The message extends beyond symmetric learning, within limits that the paper
-identifies.  When the parties start from a common distribution of posterior
-values and then learn unequally, or only one of them learns, the probability
-of peace still rises, provided the common starting distribution satisfies a
-shape condition (Theorem~\ref{thm:global-peace}).  The condition restricts only
-the starting point; it holds for every log-concave density and for many
-heavy-tailed distributions.  Near symmetry, even this condition can be
-dropped: a small improvement in one party's information raises the probability
-of peace from any regular symmetric starting point
+The information improvement need not be the same on both sides.  Suppose the
+parties start from a common distribution of posterior values that satisfies
+a mild shape condition.\footnote{The condition is weaker than log-concavity
+of the density.}  Peace becomes more likely however large or unequal the
+improvements, even if only one party becomes better informed
+(Theorem~\ref{thm:global-peace}).  The condition restricts only the starting
+point and holds for every log-concave density and for many heavy-tailed
+distributions.  For small one-sided improvements from a symmetric
+starting point, we can drop this condition.  Along any fixed regular direction
+of improvement, the probability of peace rises for sufficiently small changes
 (Theorem~\ref{onesided}(i)).  The starting point matters, however.  From some
 asymmetric starting points, a small further improvement in one party's
 information lowers the probability of peace (Theorem~\ref{onesided}(ii)).
 In our reversal example, one party is much less informed than the other and
 concedes early against most opponents; improving its information can restore
-a competition that the information gap had suppressed.  Unequal learning can
-also separate peace
-from welfare: it can
-make peace certain while lowering aggregate welfare, because the party with the
-higher value no longer prevails (Proposition~\ref{prop:asym-welfare}).
+a competition that the information gap had suppressed.  Unequal information
+improvements can also make peace certain while lowering aggregate welfare,
+because the party with the higher value no longer necessarily prevails
+(Proposition~\ref{prop:asym-welfare}).
 
-Increases in information accuracy should be distinguished from increases in
-the stakes, which work in the opposite direction.  A first-order stochastic
-increase in posterior values lowers the probability of peace, because parties
-with more to gain are more persistent, and it can make both parties worse off
-(Proposition~\ref{FOD}).  Raising what the parties stand to gain intensifies
-escalation; raising how well they understand it, holding the mean fixed,
-promotes resolution.
+With symmetric changes, raising the stakes has the opposite effect on peace
+from improving information.  A first-order stochastic increase in the common
+distribution of posterior values lowers the probability of peace, because
+parties with more to gain are more persistent.  It can also make both parties
+worse off (Proposition~\ref{FOD}).
 
-Three features of the analysis connect it to existing work.  We select
-equilibria with the standard wild-type refinement \citep{NalebuffRiley}, which
-gives each party a small probability of never conceding; with identical
-distributions, the refinement itself selects the symmetric equilibrium, and
-with different distributions it determines how the two parties' concession
-schedules are matched.  We measure escalation by the disaster hazard
-accumulated along the way.  On this scale, the selected concession schedule is
-the bid function of the standard private-value war of attrition with linear
-costs, and the probability of peace is independent of how escalation
-translates into risk, which parallels the neutrality result of \citet{N1}.
-Finally, the proofs compare distributions of the risk borne before the first
-concession.  For the probability of peace, a single comparison of integrated
-quantile functions handles both symmetric and unequal learning; for unequal
-learning, we show that the first concession occurs as in a symmetric game whose
-values average the parties' matched values.  The welfare ranking requires a
-separate argument about the allocation of the benefit.
+Our model belongs to the class of wars of attrition and typically admits
+multiple equilibria.  Following
+\citet{NalebuffRiley}, we give each party the same small probability of
+never conceding and let it vanish.  The perturbation determines which
+types concede at the same level.  With identical distributions and bounded
+values, the symmetric matching minimizes the probability of peace locally and,
+under our shape condition, globally (Proposition~\ref{prop:symmetric-minimum}).
+Under symmetry, measuring escalation by the cumulative hazard of disaster
+yields the familiar equilibrium bid function of the private-value war of
+attrition with linear costs \citep{w-o-a-all-pay}.  In the classical game,
+each bidder's expected payment equals the mean time to the first concession.
+The probability of peace is harder to analyze because it is the expectation
+of a nonlinear function of that time.
+
+The key to extending our analysis to unequal information improvements is
+that the probability of peace depends on when the first concession occurs,
+irrespective of who concedes.  If one party always concedes immediately,
+peace is certain.  In every other limiting equilibrium, we can reproduce
+the distribution of exposure at the first concession in a symmetric game
+by taking the harmonic mean of matched values.  This allows us to
+establish the peace rankings in Theorems~\ref{thm:info}(i)
+and~\ref{thm:global-peace} using a single comparison of integrated
+quantile functions.  The reduction preserves the probability of peace but
+need not preserve who prevails.  The welfare ranking therefore requires
+a separate argument.
 
 Although international conflict is the leading application, the same structure
 arises when a leadership contest damages the organization being contested, a
@@ -189,7 +197,7 @@ to the role of information about asymmetries in animal conflict \citep{Smith}.
 
 \subsection*{Related literature}
 
-The paper builds on theories of brinkmanship and staged escalation.
+We build on theories of brinkmanship and staged escalation.
 \citet{Schelling} introduced threats that leave something to chance, and
 \citet{N1} showed that equilibrium damage in a continuous brinkmanship game is
 neutral to the technology mapping escalation into risk; our neutrality result
@@ -211,12 +219,16 @@ develop the connection between the war of attrition and the all-pay family,
 and \citet{BulowKlemperer} use revenue equivalence to analyze the generalized
 war of attrition.  There the natural measure of waste is expected dissipation,
 which is linear in the time at which the contest ends; the probability of
-avoiding disaster is nonlinear in that time.  \citet{Myatt} studies
-asymmetric distributions of privately known values and the resulting immediate
-exit, an effect that reappears in our selection results.  Without a selection
-device, the war of attrition with incomplete information has many equilibria
-\citep{NalebuffRiley,Clara}, and \citet{Gieczewski} and \citet{Georgiadis}
-introduce stochastically evolving public states.
+avoiding disaster is nonlinear in that time.  In \citet{Georgiadis} and
+\citet{Gieczewski}, both parties observe random changes in the payoffs
+from continuing the contest.
+
+With incomplete information, the war of attrition can have many equilibria
+\citep{NalebuffRiley,Clara}.  Suppose party~1's highest possible value is
+lower than party~2's.  \citet{Myatt} shows that the refinement we use then
+selects an equilibrium in which party~1 always concedes at once.  In our
+model this makes peace certain.
+
 Equilibrium characterization becomes substantially more delicate with
 asymmetric, correlated, or interdependent values
 \citep{Siegel2014,RentschlerTurocy,LuParreiras,ChiMurtoValimaki}.  We retain
@@ -242,8 +254,9 @@ step.  A second group of papers studies the
 acquisition of information: \citet{MorathIgnorance} considers observable
 acquisition of one's own binary cost before finite-horizon attrition,
 \citet{IA_woa} study acquisition and verifiability of information about the
-state at a stochastic deadline, \citet{MorathMuenster2013} study learning one's
-own value in a first-price all-pay contest, and \citet{Chen2025} and
+state at a stochastic deadline, \citet{MorathMuenster2013} study incentives
+to acquire information about one's own value in a first-price all-pay
+contest, and \citet{Chen2025} and
 \citet{FengSong2025} study acquisition of information about an opponent's
 value.  Disclosure and other specific information regimes are examined by
 \citet{Warneryd}, \citet{Seel}, \citet{KotowskiLi},
@@ -274,8 +287,10 @@ for a sender who wishes to sustain conflict.
 A neighboring literature studies private information, mediation, and outside
 resolution in conflict and bargaining.  \citet{Fearon1995} emphasizes private
 information and incentives to misrepresent as a rationalist source of war.
-\citet{Horner}, \citet{Zheng}, and \citet{Hennigs} study mediation or
-information provision aimed at preventing conflict.  \citet[Section~3]{Basak}
+\citet{FeyRamsay2011} and \citet{Zheng} ask when voluntary settlements can
+avert conflict with certainty.  \citet{Horner}, \citet{MeirowitzEtAl2019},
+and \citet{Hennigs} study mediation or information provision aimed at
+preventing conflict.  \citet[Section~3]{Basak}
 shows that, in reputational bargaining, a Blackwell improvement in public
 information about a party's commitment can lower expected welfare, even though
 full information maximizes it; our welfare ranking concerns symmetric
@@ -287,11 +302,11 @@ whether to concede or to continue.
 
 Section~\ref{sec:model} presents the model and states the three main theorems.
 Section~\ref{sec:mechanisms} describes the selected equilibrium and explains
-why the theorems hold.  Section~\ref{sec:implications} examines welfare under
-unequal learning, the contrast with higher stakes, and the size of the
-effect.  Section~\ref{sec:discussion} discusses
-interpretation and limitations.  Proofs are in the Appendix, and supporting
-calculations are in the Online Appendix.
+why the theorems hold.  Section~\ref{sec:implications} examines the welfare
+effects of unequal information improvements, compares better information
+with higher stakes, and quantifies the effect on peace.  Section~\ref{sec:discussion} considers the role of domestic
+expertise in international disputes.  The Appendix presents the main arguments.
+The Online Appendix supplies technical proofs and extensions.
 \section{Model and main results}\label{sec:model}
 
 \subsection{Environment and information}\label{sec:environment}
@@ -326,11 +341,11 @@ The parties are risk neutral.  Because the benefits are independent across
 parties and $E[\widetilde\theta_i\mid s_i]=\theta_i$, a party's expected payoff
 depends on its signal only through its posterior value: conditional on its
 signal, it obtains $0$ under disaster, $1$ if it concedes, and, in expectation,
-$1+\theta_i$ if it prevails, as in \citet{N1}.  The confrontation is therefore a
+$1+\theta_i$ if it prevails.  The confrontation is therefore a
 private-value game in posterior values, and a change in information is a change
 in $F_1$ and $F_2$.  All private uncertainty concerns the benefit from
 prevailing; the disaster and concession payoffs are fixed
-(Section~\ref{sec:discussion} discusses information about the cost of
+(Online Appendix~\ref{O-app:oe} discusses information about the cost of
 disaster).  We maintain the following conditions; part~(a) applies to every
 distribution of posterior values that we consider, before or after a change in
 information.
@@ -379,9 +394,8 @@ $Q_i(u)$ is the value at rank $u$.  A change in information should be
 distinguished from a change in the stakes.  We say that $F^1$
 \emph{first-order stochastically dominates} $F^0$ if $F^1(x)\leq F^0(x)$ for
 all $x$, equivalently, if its quantile function is weakly higher at every
-rank.  Such a shift raises the
-level of the parties' values, and Section~\ref{sec:stakes} shows that it lowers
-the probability of peace.
+rank.  Section~\ref{sec:stakes} shows that a nontrivial shift of this kind in
+the common distribution lowers the probability of peace.
 
 \subsection{Outcomes and selection}\label{sec:outcomes}
 
@@ -407,37 +421,35 @@ and a \emph{wild} type that never concedes with probability $1-c$.  An
 equilibrium of this perturbed game is a pair of Borel measurable strategies,
 mapping ordinary types to concession levels, such that every type of each
 party except the lowest, $\underline\theta_i$, chooses a best response to the
-other party's strategy.\footnote{The lowest type may have no best response:
-if $\underline\theta_i>0$ and the opponent concedes immediately with positive
-probability, conceding at level $0$ only ties with those concessions, while
-any small positive level wins them (Appendix~\ref{app:equilibrium}).}  The
-lowest type has probability zero, so its action affects neither the
-probability of peace nor any party's utility.  We set it to zero, which is the
-limit of the actions of the types just above it, and statements about
-equilibrium strategies refer to this normalization.  For every $c$, the
-perturbed game has an equilibrium, unique up to the actions of the lowest
-types (Proposition~\ref{prop:equilibrium}); we write $q_c[F_1,F_2]$ for its
+other party's strategy.\footnote{The lowest type may have no best response.
+Suppose $\underline\theta_i>0$ and the opponent concedes immediately with
+positive probability.  In that event, choosing level $0$ yields a tie, while
+any positive level wins (Online Appendix~\ref{O-app:oa}).  The lowest type has probability zero, so its
+action affects neither the probability of peace nor any party's utility.
+We set its concession level to zero, the limiting choice of types just above
+it.  All statements about equilibrium strategies use this normalization.}
+For every $c$, the perturbed game has an equilibrium, unique up to the
+actions of the lowest types (Proposition~\ref{prop:equilibrium}); we write $q_c[F_1,F_2]$ for its
 probability of peace, counting the cases in which one or both parties are
 wild.  When the perturbed equilibria converge on the interior of each support
 as the probability of wild types vanishes, we call the limit the
 \emph{selected equilibrium}; in it, every type in the interior of each support
 chooses a best response in the game without wild types
-(Appendix~\ref{app:equilibrium}).  We write
-\[
-q[F_1,F_2]=\lim_{c\uparrow1}q_c[F_1,F_2]
-\]
-for its probability of peace.
+(Online Appendix~\ref{O-app:oa}).  Write
+$q[F_1,F_2]=\lim_{c\uparrow1}q_c[F_1,F_2]$ for its probability of peace.
 
-In a symmetric environment, $F_1=F_2=F$, the selected equilibrium exists and
-is symmetric (Proposition~\ref{prop:equilibrium}); we write $q[F]=q[F,F]$ for
-its probability of peace and $\overline U[F]$ for either party's utility.  With
-different distributions, the perturbed equilibria converge only under a
-condition on the upper tails (Section~\ref{sec:equilibrium}), so our results
-for unequal learning are stated in terms of $\liminf_{c\uparrow1}q_c[F_1,F_2]$
-and refer to $q[F_1,F_2]$ only when the selected equilibrium exists.  The
-escalation technology $G$ is held fixed and suppressed from the notation; in
-the symmetric case, it affects neither the probability of peace nor the
-parties' utilities (Observation~\ref{indie}).
+For $F_1=F_2=F$, the selected equilibrium exists and is symmetric
+(Proposition~\ref{prop:equilibrium}).  We write $q[F]=q[F,F]$ for its
+probability of peace and $\overline U[F]$ for either party's utility.
+Neither depends on the fixed technology $G$, which we suppress
+(Observation~\ref{indie}).  With different distributions, convergence
+depends on the upper tails (Section~\ref{sec:equilibrium}).
+
+To check robustness, we allow the wild-type probabilities $p_i=1-c_i$ to differ.
+Write $q_{c_1,c_2}[F_1,F_2]$ for the probability of peace and
+$q^{(r)}[F_1,F_2]$ for its limit, when it exists, as both $p_i$ vanish with
+$p_1/p_2\to r\in(0,\infty)$.  We hold information fixed in taking this
+limit and retain equal probabilities for the benchmark $q[F]$.
 
 \subsection{The three main theorems}\label{sec:results}
 
@@ -462,21 +474,14 @@ In particular, when the prior distribution of benefits satisfies
 Assumption~\ref{ass:regularity}(a), full private knowledge of each party's own
 benefit gives the highest probability of peace and the highest utilities among
 symmetric information structures that induce regular posterior
-distributions.  Types that learn that
-prevailing is worth little concede sooner, and the confrontation ends at the
-first concession; types that learn that prevailing is worth a great deal
-persist longer, and when the confrontation ends peacefully they prevail, which
-makes the outcome more valuable.  Section~\ref{sec:mech-peace} explains why the
-earlier concessions dominate once the parties' equilibrium responses are taken
-into account.
+distributions.  Section~\ref{sec:mech-peace} explains why earlier concessions
+by some types outweigh the greater persistence of others once the parties
+adjust their concession schedules.
 
-We next ask whether both parties need to learn in the same way.  Suppose the
-parties start from a common distribution $F_0$ of posterior values, and that
-their information then improves, possibly by different amounts, so that party
-$i$'s posterior values have a distribution $F_i$ that is a mean-preserving
-spread of $F_0$.  One-sided learning is the special case $F_2=F_0$.  To obtain
-a comparison of arbitrary size, we impose a condition on the starting
-distribution alone.
+Must information improve in the same way on both sides?  Starting from a
+common distribution $F_0$, let each $F_i$ be a mean-preserving spread of
+$F_0$, allowing $F_2=F_0$.  To cover improvements of any size, we impose a
+condition on $F_0$ alone.
 
 \begin{assumption}[Baseline shape condition]\label{ass:shape}
 On $(\underline\theta_0,\bar\theta_0)$, the function
@@ -490,35 +495,71 @@ The function in Assumption~\ref{ass:shape} is the generalized failure rate of
 $F_0$, and the assumption says that $F_0$ has an increasing generalized failure
 rate \citep{Lariviere2006}.  It holds for every log-concave density and for many
 heavy-tailed distributions, including the lognormal and the Pareto with a
-finite mean (Online Appendix~\ref{O-app:baseline}).
+finite mean.  Online Appendix~\ref{O-app:baseline} gives a weaker sufficient
+condition.  Whether the global comparison requires any shape restriction
+remains open.
 
+\begin{samepage}
 \begin{theorem}[Unequal improvements from a common baseline]\label{thm:global-peace}
 Let $F_0$, $F_1$, and $F_2$ satisfy Assumption~\ref{ass:regularity}(a), let
 $F_0$ satisfy Assumption~\ref{ass:shape}, and let $F_1$ and $F_2$ be
 mean-preserving spreads of $F_0$.  Then
 \begin{equation}\label{eq:global-peace}
-\liminf_{c\uparrow1}q_c[F_1,F_2]\geq q[F_0],
+\liminf_{(c_1,c_2)\to(1,1)}q_{c_1,c_2}[F_1,F_2]\geq q[F_0],
 \end{equation}
-with strict inequality if $F_1\neq F_0$ or $F_2\neq F_0$.  In particular,
-whenever the selected equilibrium exists, $q[F_1,F_2]\geq q[F_0]$, strictly if
-$F_1\neq F_0$ or $F_2\neq F_0$.
+with strict inequality if $F_1\neq F_0$ or $F_2\neq F_0$.
 \end{theorem}
+\end{samepage}
 
-Setting $F_2=F_0$ gives a global one-sided result: any mean-preserving spread
-of one party's posterior values, however large, raises the probability of
-peace above $q[F_0]$.  The improved distributions may differ in support, shape,
-and tails.  The comparison is with a \emph{common} symmetric starting point,
-and Theorem~\ref{onesided}(ii) below shows that this feature matters.
+Under the symmetric improvements of Theorem~\ref{thm:info}, the parties
+adjust their concession strategies, but types with equal values continue
+to concede at the same level.  With unequal improvements, we have to keep
+track of the \emph{matching function}.  For each type of party~1 that plans
+to concede at a positive level, this function identifies the type of
+party~2 that plans to concede at the same level.  Once unequal values are
+matched, the party with less at stake can win with positive probability.
+Moreover, the matching can change both in response to better information
+and as a result of equilibrium selection.
 
-Near symmetry, the shape condition can be dropped.  Let both parties start with
-an arbitrary distribution $F$ satisfying Assumption~\ref{ass:regularity}(a),
-with density $f$ and support endpoints $\underline\theta<\bar\theta$.  Party~2
-keeps $F$, while party~1's density changes to
+Theorem~\ref{thm:global-peace} accommodates both sources of variation.
+Starting from the symmetric equilibrium, we allow the improvements to
+differ arbitrarily across parties and the wild-type probabilities to
+vanish at any relative rates after the improvement.  The key is that peace depends only on when the first concession occurs.
+Taking the geometric mean of the fractions of types willing to continue
+on either side at each level, we can reproduce the distribution of the
+first concession in a symmetric game.  The equilibrium conditions imply
+that the common value of the types conceding at each positive level in
+this game is the harmonic mean of the two matched values.  Under
+Assumption~\ref{ass:shape}, the resulting distribution satisfies the same
+integrated-quantile ordering relative to the original distribution that
+drives the peace comparison in Theorem~\ref{thm:info}, whatever the matching.
+
+\begin{samepage}
+The argument has a further implication.  Suppose we hold information fixed
+and vary only the matching.  With identical distributions and bounded
+values, the game without wild types admits a family of equilibria $E_k$
+(Appendix~\ref{app:equilibrium}).  The proof of Theorem~\ref{thm:global-peace}
+shows that peace is least likely in the symmetric equilibrium $E_0$, where
+equal values are matched throughout.  For small departures from the
+symmetric equilibrium, we can dispense with Assumption~\ref{ass:shape}
+altogether.
+
+\begin{proposition}[Symmetry and the probability of peace]\label{prop:symmetric-minimum}
+If both parties have the same distribution $F$ satisfying
+Assumption~\ref{ass:regularity}(a) with $\bar\theta<\infty$, then
 \[
-f_\eta=f+\eta\delta
+q(E_k)>q(E_0)=q[F]
 \]
-on $(\underline\theta,\bar\theta)$.  The fixed direction $\delta$ describes how
-probability is redistributed, and $\eta$ measures the size of the change.
+for all sufficiently small $k\neq0$, and for every $k\neq0$ if $F$ also
+satisfies Assumption~\ref{ass:shape}.
+\end{proposition}
+\end{samepage}
+
+For small one-sided improvements from symmetry we can drop the shape
+condition.  Let both parties start with distribution $F$ and density $f$.
+Party~2 keeps $F$, while party~1's density changes to $f_\eta=f+\eta\delta$
+on $(\underline\theta,\bar\theta)$.  The direction $\delta$ is fixed, and
+$\eta$ measures the size of the change.
 
 \begin{assumption}[Local perturbations]\label{ass:onesided-regularity}
 The distribution $F$ satisfies Assumption~\ref{ass:regularity}(a).  The
@@ -530,46 +571,76 @@ and satisfies $|\delta(x)|\leq Kf(x)$ for all $x\in(\underline\theta,\bar\theta)
 and some constant $0\leq K<\infty$.
 \end{assumption}
 
-Under Assumption~\ref{ass:onesided-regularity}, $f_\eta$ is a probability
-density with a finite mean whenever $|\eta|K<1$, and we write $F_\eta$ for its
-distribution.  The relative bound $|\delta|\leq Kf$ keeps $f_\eta$ positive and
-comparable to $f$ for small $|\eta|$ of either sign, so that $F_\eta$ and $F$
-have the same support and comparable upper tails.  The shape of $F$, its behavior near the
-endpoints of the support, and the boundedness of the support are
-unrestricted.
+For $|\eta|K<1$, $f_\eta$ is a density with finite mean.  Its distribution
+$F_\eta$ has the same support as $F$ and comparable upper tails.  We allow
+unbounded support and impose no restrictions on the shape of $f$ or its
+behavior near the endpoints.
 
+\begin{samepage}
 \begin{theorem}[Local improvements and reversals]\label{onesided}
 \emph{(i) At symmetry, a small one-sided improvement promotes peace.}  Under
 Assumption~\ref{ass:onesided-regularity}, suppose that, for every sufficiently
 small $\eta>0$, $F_\eta$ is a mean-preserving spread of $F$ and
-$F_\eta\neq F$.  Then there is $\bar\eta>0$ such that, for every
-$\eta\in(0,\bar\eta)$, the selected equilibrium at $(F_\eta,F)$ exists and
+$F_\eta\neq F$.  Then
 \[
-q[F_\eta,F]>q[F].
+q^{(r)}[F_\eta,F]>q[F]
 \]
+for all sufficiently small $\eta>0$ and all $r$ sufficiently close to one.
+If $\bar\theta=\infty$, the conclusion holds for every $r>0$.
 
 \emph{(ii) Away from symmetry, a small one-sided improvement can lower peace.}
-There exist distributions $F_1\neq F_2$ satisfying
-Assumption~\ref{ass:regularity}(a), each induced by a signal about the
-corresponding party's benefit, and a family of signals for party~1, indexed by
-$h\in(0,\bar h)$, with the following properties: each signal is more
-informative than party~1's original signal in Blackwell's sense; the induced
-distributions $F_1^h$ have densities satisfying $|f_1^h-f_1|\leq Chf_1$ for a
-constant $C$; and the selected equilibria exist and satisfy
+For every $r>0$, there exist signals inducing distributions $F_1\neq F_2$
+satisfying Assumption~\ref{ass:regularity}(a) and a family of Blackwell improvements
+of party~1's signal inducing distributions $F_1^h$ such that
 \[
-q[F_1^h,F_2]<q[F_1,F_2]\qquad\text{for every }h\in(0,\bar h).
+|f_1^h-f_1|\leq Chf_1
+\qquad\text{and}\qquad
+q^{(r)}[F_1^h,F_2]<q^{(r)}[F_1,F_2]
 \]
-\end{theorem}
+for some constant $C$ and all sufficiently small $h>0$.
 
-Part~(i) shows that better self-assessment by one party alone promotes peace
-near symmetry, even when the starting distribution violates
-Assumption~\ref{ass:shape}.  Part~(ii) shows that the starting point matters.
-When one party is much less informed than the other, improving its information
-can restore a competition that the information gap had suppressed
-(Section~\ref{sec:mech-peace} explains how).  Theorems~\ref{thm:global-peace}
-and~\ref{onesided} concern peace.
-Section~\ref{sec:asym-welfare} shows that the welfare ranking of
-Theorem~\ref{thm:info}(ii) can fail under unequal learning.
+All limits in (i) and (ii) exist.
+\end{theorem}
+\end{samepage}
+
+Theorem~\ref{thm:info} establishes that a symmetric improvement in information
+raises the probability of peace.  Starting from symmetry, it is natural to
+expect an improvement in the information of just one party to yield half
+the gain from the same improvement on both sides.  This would indeed be
+the case to first order if the probability of peace were differentiable
+in the sizes of the two improvements, since symmetry would make the
+parties' marginal contributions equal.
+
+There is, however, a reason to expect more than half.  A one-sided
+improvement breaks the symmetry of the matching and may induce some types
+of one party to concede immediately.  With equal wild-type probabilities,
+the first-order gain from a one-sided improvement is exactly half the
+gain from a symmetric improvement when the lowest possible value is zero,
+and at least half when it is positive (Lemma~\ref{O-onesided-half} in the
+Online Appendix).
+
+\begin{samepage}
+For bounded values, Proposition~\ref{prop:symmetric-minimum} allows us to
+go further.  Since the symmetric equilibrium locally minimizes the probability
+of peace, the gain survives small changes in the ratio of the wild-type
+probabilities after the improvement.
+\par\end{samepage}
+
+The same argument suggests why the conclusion may be reversed when the
+parties are initially unequally informed.  Improving the information of
+the less informed party can bring the parties closer to symmetry and
+restore the competition that the information gap had suppressed
+(Section~\ref{sec:mech-peace}).  This can happen even when the ratio of
+the wild-type probabilities is held fixed, as in part~(ii).  The initial
+difference in information can be arbitrarily small.  In Remark~\ref{O-rem:onesided-reverse}
+of the Online Appendix, restoring symmetry eliminates the immediate
+concessions induced by the information gap.  The resulting loss in the
+probability of peace outweighs the gain from better information.
+
+Theorems~\ref{thm:global-peace}
+and~\ref{onesided} concern peace.  Section~\ref{sec:asym-welfare} shows that
+the welfare ranking of Theorem~\ref{thm:info}(ii) can fail when information
+improves unequally.
 \section{Equilibrium and economic mechanisms}\label{sec:mechanisms}
 
 \subsection{Selection and concession behavior}\label{sec:equilibrium}
@@ -581,16 +652,15 @@ benefit from prevailing.  The gain from waiting is proportional to the type's
 value, so higher types are willing to wait longer, and in equilibrium each
 party's concession level increases with its type.
 
-These incentives determine the two parties' concession schedules up to one free
-constant: which type of party~2 concedes at the same level as a given type of
-party~1.  In the game without wild types, nothing pins down this constant, so
-there is a continuum of equilibria, some of them asymmetric even when the
-parties are ex-ante identical \citep{NalebuffRiley}.  Wild types remove the
-indeterminacy.  An ordinary type that has outlasted every ordinary type of its
-opponent knows that it faces a wild type, and continuing further only adds
-risk.  Hence the ordinary types of both parties stop conceding at the same
-level, and this common endpoint fixes the matching between the two parties'
-types.
+These incentives determine the two concession schedules up to a constant
+that specifies which types of the two parties concede at the same level.
+Without wild types, this constant can remain undetermined.  With bounded
+values, for instance, there is a continuum of equilibria, some asymmetric
+even when the parties are ex-ante identical \citep{NalebuffRiley}.  Wild
+types remove the indeterminacy.  An ordinary type that has outlasted every
+ordinary type of its opponent knows that it faces a wild type, so waiting
+longer only adds risk.  The concession schedules of ordinary types thus
+have the same upper endpoint, which fixes the matching between types.
 
 \begin{proposition}[Equilibrium and selection]\label{prop:equilibrium}
 Let $F_1$, $F_2$, and $G$ satisfy Assumption~\ref{ass:regularity}.
@@ -632,8 +702,8 @@ and it satisfies the first-order condition
 \[
 \lambda_G(\tau(x))\,\tau'(x)=x\lambda_F(x)
 \]
-on $(\underline\theta,\bar\theta)$ (Lemma~\ref{FOC} in
-Appendix~\ref{app:equilibrium}).  We call $\beta_F(x)$ the \emph{planned
+on $(\underline\theta,\bar\theta)$ (Appendix~\ref{app:equilibrium};
+Lemma~\ref{O-FOC} in Online Appendix~\ref{O-app:oa}).  We call $\beta_F(x)$ the \emph{planned
 exposure} of type $x$: the disaster hazard that it is willing to accumulate
 before conceding.
 
@@ -666,9 +736,8 @@ hotlines or tighter control over launch authority, to the extent that they
 change only how escalation translates into risk, are offset by the parties'
 adjustment of how far they escalate.
 
-With different distributions, which types of the two parties concede at the
-same stage depends on both distributions, and near the top it depends on how
-the two upper tails compare.  If one party's values can exceed every value of
+Under our common wild-type probability, the matching near the top depends
+on how the two upper tails compare.  If one party's values can exceed every value of
 the other, the party with the lower upper endpoint concedes at once in the
 limit, and peace is certain; this is the upper-tail effect described by
 \citet[p.~270]{Myatt}.
@@ -680,22 +749,22 @@ $\liminf$ so that it applies whether or not this limit exists.
 
 \subsection{Why information changes peace and welfare}\label{sec:mech-peace}
 
-\emph{Symmetric learning.}  In the selected symmetric equilibrium the lower type
+\emph{Symmetric improvements.}  In the selected symmetric equilibrium the lower type
 concedes first, so the probability of peace is the probability that the lower
 type's planned concession comes before disaster.  Better information affects
-this probability through three channels.  Types that learn that prevailing is
-worth little concede earlier, which brings the first concession forward.
-Types that learn that it is worth a great deal persist longer, which delays the
-first concession when both parties are high types.  And each party's
+this probability through three channels.  Low posterior values lead to earlier
+concessions, bringing the first concession forward.  High posterior values
+induce greater persistence, delaying the first concession when both parties
+are high types.  And each party's
 concession schedule depends on the distribution of its opponent's values, so
 the whole schedule shifts with the information structure.  The proof of
 Theorem~\ref{thm:info}(i) accounts for all three by comparing the
 distributions of the risk borne before the first concession
 (Appendix~\ref{app:symmetric}).  Its key step is a weighting argument.  A
 change in the value at a low rank affects the timing of the first concession
-much more than the same change at a high rank: the first concession usually
-comes from the lower-ranked type, and high ranks are reached only after much of
-the risk has already been borne.  A mean-preserving spread moves value from low
+much more than the same change at a high rank.  A high rank matters only
+if both parties reach it, by which point they have already borne much of
+the risk.  A mean-preserving spread moves value from low
 ranks to high ranks and therefore reduces the risk borne before the first
 concession.
 
@@ -718,33 +787,40 @@ and survival therefore interact, and the welfare ranking needs an argument of
 its own; Appendix~\ref{app:symmetric} shows that both effects favor better
 information.
 
-\emph{Unequal learning.}  When the parties learn unequally, information
-changes the competitive balance between them as well as their assessments.
-The proof of Theorem~\ref{thm:global-peace} shows that the first concession in
-any limiting equilibrium occurs as in a symmetric game whose values average the
-matched values of the two parties, and that this auxiliary game ranks above
-the common starting point when the starting distribution satisfies
-Assumption~\ref{ass:shape} (Appendix~\ref{app:global}).  From an asymmetric
-starting point, the change in competitive balance can dominate.
-Figure~\ref{fig:onesided-peace} illustrates this along the learning path used
-to prove Theorem~\ref{onesided}(ii) (Appendix~\ref{app:local}).  Both parties'
+\emph{Unequal improvements.}  Suppose types $x$ and $y$ plan to concede
+at the same positive level.  Type $x$ risks losing the safe
+payoff of one for a chance to gain $x$.  To make it indifferent, its
+rival must concede at $1/x$ times the disaster rate.
+The rate of a first concession relative to disaster is thus $1/x+1/y$.
+For given $x+y$, this rate is lowest at $x=y$.
+
+The sum $x+y$ can itself change.  Since $1/x+1/y=2/h$ for the harmonic
+mean $h$, Appendix~\ref{app:global} uses these means to reproduce the
+distribution of exposure at the first concession in a symmetric game.
+Under Assumption~\ref{ass:shape}, for every $E_k$, the average value below
+each percentile in this game is no higher than at the baseline.  The
+weighting argument of Theorem~\ref{thm:info}(i) then applies.
+
+From an asymmetric starting point, better information can restore
+competition.  Figure~\ref{fig:onesided-peace} illustrates this for the family of
+signals in Theorem~\ref{onesided}(ii) with $r=1$ (Appendix~\ref{app:local}).  Both parties'
 benefits are independently uniform on $[0,1]$, and party~2 observes its benefit
 exactly.  Party~1 observes its benefit with probability $1-t$ and otherwise
 receives a coarse signal whose posterior values concentrate around $1/2$.
-Lowering $t$ is a Blackwell improvement of party~1's information; $t=0$ is
-symmetric full private revelation, and $t=1$ is the most garbled point of the
-path, at which party~1 still learns something about its benefit.  The common
+Lowering $t$ is a Blackwell improvement of party~1's information.  At $t=0$
+both parties know their own benefits exactly.  At $t=1$ party~1 receives
+only the coarse signal, which is still informative.  The common
 upper endpoint fixes the matching of types from the top down.  In this example,
 party~1's thin upper tail near $t=1$ shifts the selected matching strongly
 toward party~2's lowest ranks, so most of party~1's types concede after little
-exposure, and peace is nearly certain.  Improving party~1's information moves
-the matching toward the diagonal, restores a competition that the information
-gap had suppressed, and lowers the probability of peace.
+exposure, and peace is nearly certain.  As party~1's information improves, the
+matching moves toward the diagonal and competition resumes.  In the numerical
+example, the probability of peace first falls and then rises.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=.92\textwidth]{onesided-peace-path.png}
-\caption{Probability of peace along a path of one-sided learning.  Both
+\caption{Probability of peace as party~1's information improves.  Both
 parties' benefits are independently uniform on $[0,1]$, and party~2 observes
 its benefit exactly.  Party~1's posterior values have distribution $F_t$ in
 \eqref{onesided-family}: it observes its benefit with probability $1-t$ and
@@ -788,17 +864,14 @@ probability of peace among symmetric information structures with regular
 posterior distributions.
 \section{Economic implications and limits}\label{sec:implications}
 
-The main theorems show when better self-assessment promotes peace.  This
-section shows how unequal learning can separate peace from welfare, how
-information differs from the stakes, and how large the effect of information
-can be.
+When can peace and welfare move in opposite directions?  How does better
+information differ from higher stakes, and how large is its effect?
 
-\subsection{Peace and welfare under unequal learning}\label{sec:asym-welfare}
+\subsection{Peace and welfare under unequal improvements}\label{sec:asym-welfare}
 
-The welfare ranking in Theorem~\ref{thm:info}(ii) relies on symmetry.  When one
-party learns more than the other, learning can change who prevails as well as
-whether the confrontation ends peacefully, and peace and welfare can move in
-opposite directions.
+Theorem~\ref{thm:info}(ii) relies on symmetry.  Unequal information
+improvements can change who prevails as well as the probability of peace,
+so peace and welfare can move in opposite directions.
 
 \begin{proposition}[One-sided information can lower welfare]\label{prop:asym-welfare}
 There exist a distribution $F_0$ satisfying Assumptions~\ref{ass:regularity}(a)
@@ -812,8 +885,9 @@ utility.
 In the example behind the proposition, both parties' posterior values
 initially have the $\mathrm{Beta}(1/4,2)$ distribution on $[0,1]$.  This
 distribution is concentrated near zero, so the risk of disaster is small.
-Party~1 then learns an independent multiplicative component of its benefit,
-uniform on $[1-d,1+d]$ for some $0<d<1$, while party~2 learns nothing more.
+An extra signal fully informs party~1 by revealing an independent multiplicative
+component of its benefit, uniform on $[1-d,1+d]$ for some $0<d<1$.
+Party~2's information stays the same.
 Party~1's posterior values spread, and its highest values now exceed every
 value of party~2.  In the selected equilibrium party~2 concedes at once:
 disaster is avoided altogether, and party~1 prevails even when party~2 values
@@ -821,41 +895,43 @@ prevailing more.  Table~\ref{tab:welfare} compares the outcomes.
 
 \begin{table}[H]
 \centering
-\begin{tabular}{lcccc}
+\begin{tabular}{@{}lcccc@{}}
  & peace & party 1 & party 2 & aggregate welfare\\
 \hline
-before party~1 learns & 0.986 & 1.078 & 1.078 & 2.156\\
-after party~1 learns & 1 & $10/9\approx1.111$ & 1 & $19/9\approx2.111$\\
+Baseline & 0.986 & 1.078 & 1.078 & 2.156\\
+Party~1 fully informed & 1 & $10/9\approx1.111$ & 1 & $19/9\approx2.111$\\
 \hline
 \end{tabular}
 \caption{\label{tab:welfare}The example behind
 Proposition~\ref{prop:asym-welfare}: probability of peace, utilities, and
-aggregate welfare.  The values before learning are computed numerically;
-Appendix~\ref{app:examples} shows analytically that aggregate welfare before
-learning is at least $15/7\approx2.143$.}
+aggregate welfare.  The baseline values are computed numerically.
+Appendix~\ref{app:examples} shows analytically that aggregate welfare at the
+baseline is at least $15/7\approx2.143$.}
 \end{table}
 
 The lost sorting outweighs the avoided disaster.  Party~2, which no longer
-prevails, bears the loss, while party~1's utility rises in this example.  Whether unequal learning raises or
-lowers aggregate welfare reflects this tradeoff between avoiding disaster and
-sorting.  Immediate concession by one party eliminates disaster but awards the
+prevails, bears the loss, while party~1's utility rises in this example.
+Whether unequal information improvements raise or lower aggregate welfare
+depends on the tradeoff between avoiding disaster and sorting.
+Immediate concession by one party eliminates disaster but awards the
 benefit without regard to values, giving aggregate welfare $2+\mu$, where $\mu$
-is the winner's mean value.  When the baseline risk of disaster is larger, the
-comparison reverses.  For a benefit uniform on $[0,B]$, if one party is fully
+is the winner's mean value.  The welfare comparison can also go the other
+way.  For a benefit uniform on $[0,B]$, if one party is fully
 informed and the other's posterior distribution has an upper support endpoint
 strictly below $B$, peace is certain and aggregate welfare is $2+B/2$, which
 exceeds aggregate welfare under symmetric full information: $2.5$ against $2.31$
 at $B=1$, and $7$ against $4.20$ at $B=10$ (Online Appendix~\ref{O-app:oe}).
-The party that concedes is worse off.  Certain peace of this kind comes from
+By Theorem~\ref{thm:info}(ii), welfare is lower still if both parties start
+with the same regular distribution as the partially informed party.  The
+party that concedes is worse off.  Certain peace of this kind comes from
 the selection at the upper tails described in Section~\ref{sec:equilibrium};
 Theorem~\ref{thm:global-peace} also covers the regime in which both parties
 escalate with positive probability.
 
 \subsection{Information versus stakes}\label{sec:stakes}
 
-A first-order stochastic increase in posterior values raises the level of the
-parties' benefits.  It works against peace and can make both parties worse
-off.
+A first-order stochastic increase in the common distribution of posterior
+values works against peace and can make both parties worse off.
 
 \begin{proposition}[Higher stakes]\label{FOD}\label{fod-welfare}
 Let $F^0$ and $F^1$ satisfy Assumption~\ref{ass:regularity}(a).
@@ -891,8 +967,8 @@ utility under $F^1$ is computed numerically; Appendix~\ref{app:examples} bounds
 it analytically below the utility under $F^0$.}
 \end{table}
 
-Raising what the parties stand to gain intensifies escalation; raising how well
-they understand it, holding the mean fixed, promotes resolution.
+Under symmetry, higher stakes intensify escalation, while more accurate
+assessments at a fixed mean promote resolution.
 \citet[Proposition~4]{N1} shows that a first-order shift of his cost-benefit
 index toward lower costs raises each type's expected payoff, measured in units
 in which victory is worth one.  For a given type this normalization is a
@@ -904,15 +980,25 @@ Proposition~\ref{FOD}(ii) gives one that lowers it.
 
 \subsection{No information and the magnitude of the effect}\label{sec:bounds}
 
-How large is the effect of information?  A natural benchmark is no
-information.  Fix a prior with mean $\mu>0$ for both parties' benefits.  If
-neither party observes anything, both have the constant posterior value $\mu$,
-and the game has no symmetric pure-strategy equilibrium.  It has a symmetric
-mixed-strategy equilibrium in which each party concedes at a constant rate,
-measured in accumulated hazard, that keeps the other indifferent, and the
-probability of peace is then $2/(2+\mu)$.  This value is also the limit of the
-probability of peace for regular distributions that concentrate on $\mu$
-(Appendix~\ref{app:examples}).  Any regular private information beats none.
+How large is the effect of information?  Without a signal, each party's
+expected benefit from prevailing is the prior mean $\mu>0$.  Like the
+Bayesian game, the no-information game admits multiple equilibria.
+In one equilibrium, party~1 concedes at once and party~2 never concedes,
+so peace is certain.  There is no symmetric
+pure-strategy equilibrium.  In the symmetric mixed equilibrium, each party
+concedes at rate $1/\mu$ per unit of accumulated hazard, keeping the other
+indifferent.  The probability of peace is $2/(2+\mu)$
+(Appendix~\ref{app:examples}).
+
+We use the symmetric equilibrium as our benchmark for two reasons.
+First, as the common regular distribution of posterior values concentrates on
+$\mu$ in mean absolute deviation, the parties' planned exposures in the
+selected equilibria converge in distribution to those in the symmetric
+mixed equilibrium (Online Appendix~\ref{O-app:oe}).  Second, this
+equilibrium gives the lowest probability of peace among all no-information
+equilibria.  Each party can secure at least $1$ by conceding at once.
+If peace has probability $q$, the parties' expected payoffs sum to
+$(2+\mu)q$, so $q\geq 2/(2+\mu)$.
 
 \begin{corollary}[Any information beats none]\label{cor:noinfo}
 Let $F_1$, $F_2$, and $G$ satisfy Assumption~\ref{ass:regularity}, and let $F_1$
@@ -922,15 +1008,18 @@ and $F_2$ have the same mean $\mu$.  Then
 \]
 \end{corollary}
 
-The corollary needs no shape condition and allows the parties to learn
-unequally.  For a fixed prior, the feasible distributions of posterior values
-range from the point mass at the prior mean (no information) to the prior
-itself (full information).  Table~\ref{tab:peace} compares the two extremes for
-a benefit uniform on $[0,B]$.  By Theorem~\ref{thm:info}, the full-information
-values are the highest probabilities of peace attainable for this prior among
-symmetric information structures with regular posterior distributions.  In
-the table, the relative gain from information grows with the stakes: at
-$B=10$, full information nearly doubles the probability of peace.
+The corollary allows the parties to be differently informed and requires no
+shape condition.  Together with the limit above, it gives $2/(2+\mu)$ as
+the infimum of the probability of peace over pairs of regular posterior
+distributions with common mean $\mu$.
+
+For a fixed prior, the feasible distributions of posterior values range from
+a point mass at the mean to the prior itself.  Table~\ref{tab:peace} compares
+these extremes for a benefit uniform on $[0,B]$.  For this prior,
+full information maximizes the probability of peace among symmetric
+information structures with regular posterior distributions
+(Theorem~\ref{thm:info}).  The relative gain in the table grows with the
+stakes.  At $B=10$, the probability of peace nearly doubles.
 
 \begin{table}[H]
 \centering
@@ -947,58 +1036,60 @@ with full information when the benefit from prevailing is uniform on $[0,B]$.}
 \end{table}
 \section{Discussion}\label{sec:discussion}
 
-The model suggests a simple way to promote peace: help each party to assess
-more accurately what prevailing would be worth to it.  What matters is how well
-each party understands the value of what it would gain, for instance a
-contested territory, a disputed strait, a political office, or a legal
-precedent, once the costs of acquiring and holding it are counted.  Systematic
-estimates of the economic costs of conflict are increasingly available
-\citep{Federle}.  A natural counterpart in the model is an appraisal process
-whose existence is public but whose findings remain confidential: each side
-knows that the other has commissioned a careful assessment, without knowing
-what it found.  Theorem~\ref{thm:info} says that such symmetric improvements
-raise both the probability of peace and both parties' utilities, so neither
-party has an ex-ante reason to refuse them, and Section~\ref{sec:bounds} shows
-that the effect can be large.
+The quality of a government's experts may be public knowledge even
+when the advice they give is a closely guarded secret.  Better domestic
+expertise then reduces one kind of uncertainty and increases another.
 
-Two features of the environment carry this conclusion.  First, each party
-learns about its own benefit, which is independent of its opponent's.  The
-mechanism is the separation of types within each party, and it operates with
-every signal realization kept private.  It is therefore distinct from the
-rationalist argument that conflict arises because parties misjudge one another
-and have reasons to misrepresent, so that revealing information to the opponent
-can prevent it \citep{Fearon1995}.  Second, the
-improvement in precision is commonly understood, so that each party adapts its
-concession schedule to an opponent whose values are more dispersed
-(Section~\ref{sec:mech-peace}).  Strategic ambiguity in the tradition of
-\citet{Schelling}, about resolve, commitment, or the risk of escalation, is a
-different instrument, on which the model is silent.
+Consider two governments involved in an international dispute.  If
+neither has any private information, each knows exactly how much the
+other expects to gain from prevailing.  As the quality of advice
+improves on both sides, each government becomes better informed about
+its own gains and less certain of the other's assessment.  In deciding
+how long to hold out, each government has reason to ask whether the
+other will recognize when it has little to gain.
 
-The conclusions depend on what is learned, who learns it, and when.
-Information about a component that the parties share, such as how much a
-contested field actually holds, makes values interdependent, and even the
-equilibrium characterization then becomes substantially more delicate.
-Information about the cost of disaster can change the mean effective stake,
-so our mean-preserving-spread comparison does not apply directly (Online
-Appendix~\ref{O-app:oe}).  When the parties learn unequally,
-the peace ranking holds from a common starting point that satisfies the
-baseline shape condition, and for small improvements near symmetry without that
-condition; from an asymmetric starting point it can fail.  Welfare can fall
-even when peace rises, so the welfare case for better information is a case
-for symmetric improvements.  Finally, we
-compare information environments in place before the confrontation.  Parties
-that expect a better assessment to arrive during a crisis may wait for it,
-which is a different game, and the model treats the information structure as
-given.
+Our results show how this can promote peace.  A government that learns
+it has little to gain may concede sooner, whereas one that learns it
+has much to gain may hold out longer.  Since the first concession ends
+the confrontation, the former effect dominates when the two sides are
+initially evenly matched and their information improves in the same
+way.  Peace becomes more likely and both sides gain on average
+\mbox{(Theorem~\ref{thm:info})}.
 
-Within these limits, the gains extend beyond the two parties.  Escalation
-involving energy producers, infrastructure, or transport routes can impose
-costs on outsiders through prices and trade \citep{IEA2022,Federle}.  The model
-leaves outsiders aside.  If disaster also imposes a loss on them, a lower
-probability of disaster benefits them as well, and symmetric improvements in
-self-assessment then benefit the parties and outsiders alike.  The same logic
-applies to the other attrition settings described in the introduction, under
-the same private-value and symmetry conditions.
+\begin{samepage}
+For a broad class of symmetric starting points, the probability of
+peace rises however large and however unequal the improvements in
+information \mbox{(Theorem~\ref{thm:global-peace})}.  One government may
+learn exactly what it stands to gain and the other nothing new.
+Yet if one government is already less well informed, even a small
+improvement that helps it catch up can make war more likely
+\mbox{(Theorem~\ref{onesided}(ii))}.
+\par\end{samepage}
+
+Disruptions to trade and higher energy prices can give even distant
+countries a stake in preventing war \citep{IEA2022,Federle}.  Close ties
+with these countries can play much the same role as domestic expertise.
+Through confidential exchanges, a government may learn how its foreign
+partners would react if it prevailed.  Its adversary may know how
+reliable these contacts are without knowing what was said.  Such contacts
+can make a government's assessment of its own gains more accurate
+and harder for its adversary to predict.  A third country may thus
+help two rivals avoid war even if it has close ties to only one of them.
+
+\begin{singlespace}
+\subsection*{Acknowledgements}
+
+{\raggedright We thank Fuad~Aleskerov, Shlomo~Weber, Grigory~Kosenok, Sergey~Izmalkov,
+Sergiu~Hart, Alexei~Savvateev, Alexander~Filatov, Tom\'as~R.~Barraquer,
+Claude~d'Aspremont, and Alexei~Belyanin.\par}
+
+\subsection*{Declaration of generative AI use}
+
+During the preparation of this paper, we used Claude (Anthropic),
+ChatGPT (OpenAI), and Gemini (Google) to help draft and revise the
+manuscript and check the proofs.  We reviewed and edited the material
+as needed and take full responsibility for the content of the paper.
+\end{singlespace}
 
 \bibliographystyle{elsarticle-harv}
 \bibliography{references}
@@ -1007,515 +1098,173 @@ the same private-value and symmetry conditions.
 \appendix
 \section*{Appendix}
 
-The appendix follows the logical order of the arguments.
-Appendix~\ref{app:equilibrium} characterizes equilibrium and ends with the
-quantile representation of peace and utility that all later proofs use.
-Appendix~\ref{app:symmetric} proves the comparison lemma and
-Theorem~\ref{thm:info}, Appendix~\ref{app:global} proves
-Theorem~\ref{thm:global-peace} and Corollary~\ref{cor:noinfo},
-Appendix~\ref{app:local} proves Theorem~\ref{onesided}, and
+Appendix~\ref{app:equilibrium} derives the equilibrium conditions and
+quantile representations.  Appendix~\ref{app:symmetric} proves the comparison
+lemma and Theorem~\ref{thm:info}, Appendix~\ref{app:global} proves
+Theorem~\ref{thm:global-peace} and Corollary~\ref{cor:noinfo}, and
+Appendix~\ref{app:local} proves Theorem~\ref{onesided}.
+Online Appendix~\ref{O-app:ob} proves Proposition~\ref{prop:symmetric-minimum}.
 Appendix~\ref{app:examples} proves Propositions~\ref{prop:asym-welfare}
-and~\ref{FOD} and derives the no-information benchmark.  The Online Appendix
-contains the detailed regularity and estimation arguments that these proofs
-cite by name, the sufficient conditions for Assumption~\ref{ass:shape},
-further comparisons of exposure, bounds on the probability of peace, and the
-numerical computations.
+and~\ref{FOD} and the mixed-strategy benchmark.
 
-\emph{Formal verification.}  A companion Lean~4/Mathlib package
-(\texttt{Lean/}) contains a formal statement of every numbered result of the
-paper, except Lemmas~\ref{O-lem:regularity}, \ref{O-lem:local-domination},
-and~\ref{O-lem:path-differentiability} of the Online Appendix, which serve the
-printed proofs, and proves each statement using only Lean's standard axioms.
-Online Appendix~\ref{O-app:numerics} lists the correspondence and the points at
-which a formal statement differs in form from the printed one; in particular,
-the formal proof of Theorem~\ref{onesided}(ii) uses its own family of Blackwell
-garblings.  The no-information benchmark, the unnumbered statements, and all
-numerical values are established analytically or numerically and are outside
-the package.
+\emph{Formal verification.}  The companion Lean~4/Mathlib package proves
+Theorems~\ref{thm:info}--\ref{onesided} and Proposition~\ref{prop:symmetric-minimum},
+including the results for unequal wild-type probabilities, using only
+Lean's standard axioms.  Online Appendix~\ref{O-app:numerics} details the
+coverage.  The proofs and numerical scripts are in \texttt{research.zip}.
 
 \section{Equilibrium foundations}\label{app:equilibrium}
 
 \emph{The disaster-hazard clock.}  We measure escalation by the accumulated
-disaster hazard $H$ of \eqref{hazard-clock} (Section~\ref{sec:equilibrium}).
-Under Assumption~\ref{ass:regularity}(b), $H$ is a strictly increasing map from
-$[0,\bar T)$ onto $[0,\infty)$.  We describe a concession level $a$ by its
-\emph{planned exposure} $b=H(a)$, with $b=\infty$ for $a\geq\bar T$.  On this
-clock the disaster threshold $H(T)$ is a unit exponential random variable, so
-survival acts as an exponential discount factor: reaching exposure $b$ has
-probability $e^{-b}$, a party that concedes first at exposure $b$ obtains
-$e^{-b}$, its opponent obtains $(1+\theta)e^{-b}$, and perpetual disagreement
-gives zero.  This is the attrition structure analyzed by \citet{Clara}.  The
-escalation technology enters behavior only through the conversion of planned
-exposure into a physical level, $a=H^{-1}(b)$.  As in
-Section~\ref{sec:equilibrium}, $S_F=1-F$, and $\lambda_F=f/S_F$ and
-$\lambda_G=g/S_G$ are the hazard rates of $F$ and $G$.  Because each $F_i$ is continuous, the \emph{rank} $F_i(\theta_i)$ of party
-$i$'s type is uniformly distributed on $[0,1]$; with quantile function
-$Q_i=F_i^{-1}$, the type at rank $u$ is $Q_i(u)$.
+disaster hazard $H(t)=-\log S_G(t)$ of \eqref{hazard-clock}
+(Section~\ref{sec:equilibrium}), which under Assumption~\ref{ass:regularity}(b)
+maps $[0,\bar T)$ strictly increasingly onto $[0,\infty)$.  Describe a
+concession level $a$ by its \emph{planned exposure} $b=H(a)$, with $b=\infty$
+for $a\geq\bar T$.  On this clock $H(T)$ is standard exponential: reaching
+exposure $b$ has probability $e^{-b}$, conceding first at $b$ yields $e^{-b}$,
+outlasting an opponent who concedes at $z<b$ yields $(1+\theta)e^{-z}$, and
+perpetual disagreement yields zero \citep{Clara}.  The escalation technology
+enters behavior only through $a=H^{-1}(b)$.  Write $S_F=1-F$, $\lambda_F=f/S_F$,
+and $\lambda_G=g/S_G$; because each $F_i$ is continuous, the rank
+$u=F_i(\theta_i)$ is uniform on $[0,1]$, and $Q_i(u)=F_i^{-1}(u)$ is the type
+at rank $u$.
 
-\emph{Survival-weighted payoffs.}  In the perturbed game, let $F_{b_j}$ denote
-the distribution of an ordinary opponent's exposure.  If party $i$'s type
-$\theta$ concedes at exposure $b$, it receives $1+\theta$ when an ordinary
-opponent concedes first at some $z<b$ and disaster has not occurred by $z$, an
-event of probability $e^{-z}$; it receives $1+\theta/2$ on a tie at $b$; and it
-receives $1$ when it concedes first.  The last two require survival to $b$.
-Its payoff is therefore $B_j(b)+\theta W_j(b)$, where
-\begin{equation}\label{survival-weighted-payoff}
-\begin{aligned}
-W_j(b)&=c\int_{[0,b)}e^{-z}\,dF_{b_j}(z)+\frac c2\,e^{-b}\Pr(b_j=b),\\
-B_j(b)&=c\int e^{-\min\{b,z\}}\,dF_{b_j}(z)+(1-c)e^{-b}.
-\end{aligned}
-\end{equation}
-The coefficient $W_j(b)$ is the survival-weighted probability of prevailing.
-It is nondecreasing in $b$, and an opponent atom of mass $m$ at $b$ makes it
-jump by $\frac c2e^{-b}m$ at $b$ and by the same amount immediately after $b$.
-The type-independent term $B_j$ is continuous, Lipschitz with constant one, and
-strictly decreasing: for $b<b'$,
+\emph{Perturbed equilibria and the selected symmetric strategy.}  Fix
+$c\in(0,1)$, normalize the probability-zero lowest types to exposure zero as in
+Section~\ref{sec:outcomes}, and let $\Lambda_{i,c}(w)=\int_{1/2}^w[Q_i(s)(1-cs)]^{-1}\,ds$
+for $w\in(0,1]$, taking the left limit at~$1$.
+Lemmas~\ref{O-lem:regularity} and~\ref{O-wild-type-uniqueness} in Online
+Appendix~\ref{O-app:oa} show from
+interim optimality alone that in any pure-strategy equilibrium of the perturbed
+game, each party's planned exposure $b_i$ as a function of rank is zero on an
+initial interval $[0,u_0]$ or $[0,v_0]$ (with $u_0v_0=0$) and maps the
+remaining ranks continuously and strictly increasingly onto a common finite
+interval $(0,\bar b_c)$: an ordinary type that has outlasted all ordinary
+opponents faces only wild types, so continuing above the opponent's ordinary
+supremum only adds disaster risk.
+
+Let $v(u)$ and $u(v)$ denote the matched escalating ranks with
+$b_1(u)=b_2(v(u))$.  A type $\theta$ of party~1 that concedes at party~2's
+escalating exposure $b_2(w)$ ($w\in(v_0,1)$) obtains
 \[
-B_j(b)-B_j(b')\geq(1-c)\bigl(e^{-b}-e^{-b'}\bigr)>0,
+U_1(w;\theta)=e^{-b_2(w)}(1-cw)+(1+\theta)\,c\int_0^we^{-b_2(s)}\,ds,
 \]
-because conceding later adds at least the risk of disaster against a wild
-opponent.
-
-\emph{Boundary types.}  Section~\ref{sec:outcomes} requires optimality in the
-perturbed game for every type except the lowest.  The exception is needed: if
-$\underline\theta_1>0$ and party~2 concedes at exposure zero with positive
-probability, the type $\theta_1=\underline\theta_1$ ties with those
-concessions at $a_1=0$ and comes arbitrarily close to winning them as
-$a_1\downarrow0$, so it has no pure best response.  Because the lowest type
-has probability zero, its action affects neither the probability of peace nor
-either party's utility, and Section~\ref{sec:outcomes} normalizes it to zero.
-With this normalization the equilibrium strategies of
-Lemma~\ref{wild-type-uniqueness} are continuous at the lowest type.  In the
-symmetric game, conceding at zero is the lowest type's best response, so there
-the normalized profile is optimal for every type.  Uniqueness statements
-are up to the actions of the lowest types, and convergence statements as
-$c\uparrow1$ concern the interior $(\underline\theta_i,\bar\theta_i)$ of each
-support unless the lowest types are normalized.  For the limiting equilibria of
-Lemma~\ref{limit-matching}, we establish optimality for every type in the
-interior $(\underline\theta_i,\bar\theta_i)$ of the support.
-
-\emph{Equilibrium of the perturbed game.}  For $w\in(0,1)$, let
-\[
-\Lambda_{i,c}(w)=\int_{1/2}^w\frac{ds}{Q_i(s)(1-cs)}.
-\]
-
-\begin{lemma}[Characterization of the perturbed equilibrium]\label{wild-type-uniqueness}
-Let $F_1$, $F_2$, and $G$ satisfy Assumption~\ref{ass:regularity}, and fix
-$c\in(0,1)$.  The perturbed game has a pure-strategy equilibrium, and it is
-unique up to the behavior of the probability-zero lowest types
-$\underline\theta_1$ and $\underline\theta_2$.  In this equilibrium, with the
-lowest types normalized as in Section~\ref{sec:outcomes}, every ordinary type
-concedes before $\bar T$, and on the disaster-hazard clock:
-\begin{enumerate}
-\item[(a)] each party's planned exposure, as a function of rank, is zero up to
-a threshold rank, which may be zero, and continuous and strictly increasing
-above it; at most one party concedes immediately with positive
-probability;
-\item[(b)] the two parties' ranges of planned exposure have a common, positive,
-and finite upper endpoint;
-\item[(c)] a rank $u$ of party~1 and a rank $v$ of party~2 concede at the same
-positive exposure if and only if
-\begin{equation}\label{wild-type-matching}
-\Lambda_{2,c}(v)=\Lambda_{1,c}(u)+C_c,
-\end{equation}
-where $C_c=\Lambda_{2,c}(1)-\Lambda_{1,c}(1)$.
-\end{enumerate}
-If $F_1=F_2$, then $C_c=0$ and the equilibrium is symmetric.
-\end{lemma}
-
-On the escalating ranges, planned exposure grows at the rates
-\[
-b_1'(u)=\frac{cQ_2(v(u))}{1-cu},\qquad b_2'(v)=\frac{cQ_1(u(v))}{1-cv},
-\]
-where $v(u)$ and $u(v)$ denote matched ranks.  Each party's schedule is set by
-its opponent's incentives: party~2's ranks must concede at the rate that keeps
-the matched type of party~1 indifferent about waiting a little longer, and
-conversely.  Eliminating the exposure scale from these two equations gives the
-matching condition \eqref{wild-type-matching}, and the common upper endpoint
-fixes the constant $C_c$.  An ordinary type that has outlasted every ordinary
-type of its opponent faces only wild types, and continuing further adds risk
-without any chance of prevailing; this is why the two ranges share their upper
-endpoint.
-
-
-\begin{proof}{of Lemma}{\ref{wild-type-uniqueness}}
-The proof has three steps.  Step~1 collects regularity properties of every
-equilibrium; Lemma~\ref{O-lem:regularity} in the Online Appendix derives them
-from interim optimality, without assuming monotone strategies or the absence
-of atoms.  Step~2 derives the first-order conditions and the matching
-condition~(c).  Step~3, in Online Appendix~\ref{O-app:oa}, shows that the
-common top exposure is finite and that the conditions determine the
-equilibrium, and it verifies that the strategies so determined form an
-equilibrium.
-
-\medskip\noindent
-\textbf{1. Regularity.}  Take any Borel pure-strategy equilibrium
-$(\sigma_1,\sigma_2)$ of the perturbed game, set the actions of the lowest
-types to zero as in Section~\ref{sec:outcomes}, which changes neither party's
-exposure distribution nor any type's payoff from a given action, and write
-$b_i=H(\sigma_i)$.  By
-Lemma~\ref{O-lem:regularity}, (i) every ordinary type in
-$(\underline\theta_i,\bar\theta_i]\cap\mathbb R$ concedes at a finite exposure;
-(ii) neither party concedes with positive probability at a positive exposure,
-and at most one party concedes at exposure zero with positive probability;
-(iii) each party's concession levels form an interval starting at zero, and the
-two intervals have a common supremum $\bar b_c>0$; and (iv) above its interval
-of immediate concession, each party's exposure is continuous and strictly
-increasing in its type.  As a function of rank, party~1's exposure $b_1$ is
-therefore zero on $[0,u_0]$ and is a continuous, strictly increasing bijection
-from $(u_0,1)$ onto $(0,\bar b_c)$; likewise, $b_2$ is zero on $[0,v_0]$ and
-maps $(v_0,1)$ onto $(0,\bar b_c)$; and $u_0v_0=0$.  In particular, each
-escalating rank $u$ of party~1 has a unique partner $v(u)$ of party~2 with
-$b_1(u)=b_2(v(u))$, and $v$ is continuous and strictly increasing, with inverse
-$u(v)$.  These properties give parts~(a) and~(b), except that $\bar b_c$ is
-finite, which Step~3 shows.
-
-\medskip\noindent
-\textbf{2. First-order conditions and rank matching.}  Fix party~2's
-escalating rank $w\in(v_0,1)$.  Party~2's ranks below $w$ concede earlier, those
-below $v_0$ at exposure zero, so a type $\theta$ of party~1 that concedes at
-$b_2(w)$ obtains
-\[
-U_1(w;\theta)=e^{-b_2(w)}(1-cw)+(1+\theta)\,c\int_0^we^{-b_2(s)}\,ds.
-\]
-The first term is the payoff from conceding first, against an ordinary
-opponent of rank above $w$ or a wild opponent; the second is the payoff from
-outlasting the ranks below $w$.  Write $U_1(w;\theta)=V(w)+\theta\,\mathcal W(w)$,
-where $\mathcal W(w)=c\int_0^we^{-b_2(s)}ds$ is continuously differentiable.
-Interim optimality of the matched types makes $b_2$ differentiable (Online
-Appendix~\ref{O-app:oa}).  Differentiating and simplifying gives the
-first-order conditions
+reflecting survival to $b_2(w)$ against ordinary ranks above $w$ and wild
+opponents, plus victory against ordinary ranks below $w$.  Equating the
+marginal disaster loss from waiting with the marginal gain from an opponent
+concession at the matched type $\theta=Q_1(u(w))$ yields the first-order
+conditions
 \[
 b_2'(v)=\frac{cQ_1(u(v))}{1-cv},
-\qquad\text{and, by the same argument,}\qquad
+\qquad
 b_1'(u)=\frac{cQ_2(v(u))}{1-cu}.
 \]
-They equate the marginal risk of disaster with the marginal benefit of an
-opponent concession: the exposure at which party~2's ranks concede must rise
-at the rate that keeps the matched type of party~1 indifferent about waiting.
+Differentiating $b_1(u)=b_2(v(u))$ eliminates the exposure scale and leaves
+$\Lambda_{2,c}'(v(u))v'(u)=\Lambda_{1,c}'(u)$.  Evaluating at the common top
+endpoint $u,v\uparrow1$ pins down the integration constant: escalating ranks
+match if and only if $\Lambda_{2,c}(v)=\Lambda_{1,c}(u)+C_c$, where
+$C_c=\Lambda_{2,c}(1)-\Lambda_{1,c}(1)$, and unmatched bottom ranks of at most
+one party concede at zero (Lemma~\ref{O-wild-type-uniqueness} in Online
+Appendix~\ref{O-app:oa}, which verifies differentiability, $\bar b_c<\infty$,
+existence, and uniqueness).
 
-Since $b_2$ has a positive derivative, its inverse is differentiable, and so is
-$v=b_2^{-1}\circ b_1$.  Differentiating $b_1(u)=b_2(v(u))$ eliminates the
-exposure scale and leaves the separable rank-matching equation
-\[
-\frac{v'(u)}{Q_2(v(u))[1-cv(u)]}=\frac{1}{Q_1(u)(1-cu)}.
-\]
-The two sides are the derivatives of $\Lambda_{2,c}(v(u))$ and
-$\Lambda_{1,c}(u)$, so $\Lambda_{2,c}(v(u))-\Lambda_{1,c}(u)$ is constant on
-$(u_0,1)$.  Letting $u,v\uparrow1$ together at the common upper endpoint
-identifies the constant as $C_c=\Lambda_{2,c}(1)-\Lambda_{1,c}(1)$, where both
-terms are finite because $1-cs\geq1-c>0$ and $Q_i(s)\geq Q_i(1/2)>0$ on
-$[1/2,1)$.  This proves \eqref{wild-type-matching}.  Since each
-$\Lambda_{i,c}$ is strictly increasing, the matching condition determines
-$v(u)$ uniquely wherever its right-hand side lies in $\Lambda_{2,c}((0,1))$,
-and the ranks of one party without a partner form the interval that concedes
-at zero.
-\end{proof}
+When $F_1=F_2=F$, symmetry gives $C_c=0$, $u_0=v_0=0$, and $v(u)=u$.  Changing
+variables $u=F(z)$ gives $\beta_{F,c}(x)=\int_{\underline\theta}^x zcf(z)/[1-cF(z)]\,dz$,
+which increases monotonically as $c\uparrow1$ to define $\tau=H^{-1}\circ\beta_F$:
+\begin{gather}
+\beta_F(x)=\int_{\underline\theta}^xz\lambda_F(z)\,dz,\label{beta-definition}\\
+S_G(\tau(x))=\exp[-\beta_F(x)],\label{equilibrium-survival}
+\end{gather}
+with $\tau(\underline\theta)=0$, $\tau(x)\uparrow\bar T$ as
+$x\uparrow\bar\theta$, and $\lambda_G(\tau(x))\tau'(x)=x\lambda_F(x)$ on
+$(\underline\theta,\bar\theta)$.
+In the unperturbed game, imitating type $x$ gives type $\theta$ payoff
+$U(x,\theta;\tau)=S_G(\tau(x))S_F(x)+(1+\theta)\int_{\underline\theta}^x S_G(\tau(y))\,dF(y)$,
+whose derivative $U_x(x,\theta;\tau)=S_G(\tau(x))f(x)(\theta-x)$ changes sign
+from positive to negative at $x=\theta$, making $\tau(\theta)$ a global best
+response across $[0,\infty]$ (Lemma~\ref{O-FOC} in Online
+Appendix~\ref{O-app:oa}).  Together with Lemma~\ref{O-wild-type-uniqueness},
+this establishes Proposition~\ref{prop:equilibrium}.
 
-\emph{The selected symmetric equilibrium.}  When $F_1=F_2=F$, matched ranks
-coincide, and letting the probability of wild types vanish yields an explicit
-strategy.
-
-\begin{lemma}[Selected symmetric equilibrium]\label{FOC}
-Let $F$ and $G$ satisfy Assumption~\ref{ass:regularity}.  The wild-type
-refinement selects a unique concession strategy
-$\tau:[\underline\theta,\bar\theta)\to[0,\bar T)$, used by both parties.  It is
-given by $\tau(x)=H^{-1}(\beta_F(x))$, where planned exposure is
-\begin{equation}\label{beta-definition}
-\beta_F(x)=\int_{\underline\theta}^xz\lambda_F(z)\,dz,
-\end{equation}
-so that
-\begin{equation}\label{equilibrium-survival}
-S_G(\tau(x))=\exp[-\beta_F(x)].
-\end{equation}
-The strategy satisfies $\tau(\underline\theta)=0$, is strictly increasing with
-$\tau(x)\uparrow\bar T$ as $x\uparrow\bar\theta$, satisfies the first-order
-condition
-\begin{equation}\label{FOC-i}
-\lambda_G(\tau(x))\tau'(x)=x\lambda_F(x)
-\end{equation}
-on $(\underline\theta,\bar\theta)$, and is a global interim best response for
-every type in $[\underline\theta,\bar\theta)$.
-\end{lemma}
-
-Section~\ref{sec:equilibrium} explains the first-order condition
-\eqref{FOC-i}.
-
-\begin{proof}{of Lemma}{\ref{FOC}}
-We specialize Lemma~\ref{wild-type-uniqueness} to $F_1=F_2=F$ to read off
-the unique perturbed strategy in type coordinates, and then let
-$c\uparrow1$.
-
-For each $c\in(0,1)$, Lemma~\ref{wild-type-uniqueness} yields a symmetric,
-strictly increasing ordinary-type physical strategy $\tau_c$ with finite upper
-exposure, unique up to the action of the lowest type; with the normalization
-of Section~\ref{sec:outcomes}, $\tau_c(\underline\theta)=0$.  If an ordinary type
-$\theta$ chooses the level assigned to $x\in[\underline\theta,\bar\theta)$, its
-expected payoff is
-\begin{equation}\label{perturbed-EU}
-U_c(x,\theta;\tau_c)
-=S_G(\tau_c(x))[1-cF(x)]
-+(1+\theta)c\int_{\underline\theta}^x S_G(\tau_c(y))\,dF(y),
-\end{equation}
-where $1-cF(x)$ combines wild opponents and ordinary opponents above $x$.
-Changing variables $u=F(z)$ in the first-order conditions (with $v(u)=u$ and
-$u_0=0$) gives $\lambda_G(\tau_c(x))\tau_c'(x)=xcf(x)/[1-cF(x)]$, so
-\begin{equation}\label{perturbed-survival}
-S_G(\tau_c(x))=e^{-\beta_{F,c}(x)},
-\qquad
-\beta_{F,c}(x):=\int_{\underline\theta}^x\frac{zcf(z)}{1-cF(z)}\,dz
-\leq\frac{c\mu}{1-c}<\infty.
-\end{equation}
-
-Now let $c\uparrow1$.  Since $\partial_c[c/(1-cF(z))]=(1-cF(z))^{-2}>0$,
-monotone convergence gives $\beta_{F,c}(x)\uparrow\beta_F(x)$ for every
-$x\in[\underline\theta,\bar\theta)$.  By \eqref{perturbed-survival},
-$\tau_c=H^{-1}\circ\beta_{F,c}$ converges pointwise on
-$[\underline\theta,\bar\theta)$ to $\tau=H^{-1}\circ\beta_F$, which proves
-\eqref{beta-definition}--\eqref{FOC-i}.  Because the perturbed equilibrium is
-unique up to the action of the lowest type for every $c$, every selection of
-perturbed equilibria converges to $\tau$ on $(\underline\theta,\bar\theta)$,
-and on $[\underline\theta,\bar\theta)$ when the lowest type is normalized; so
-$\tau$ is the unique strategy selected by the refinement.  Moreover,
-for any fixed $x_0\in(\underline\theta,\bar\theta)$ with $x_0>0$,
-\[
-\beta_F(x)\geq\int_{x_0}^x\frac{zf(z)}{S_F(z)}\,dz
-\geq x_0\log\frac{S_F(x_0)}{S_F(x)}\longrightarrow\infty
-\qquad(x\uparrow\bar\theta),
-\]
-so $\tau$ maps $[\underline\theta,\bar\theta)$ onto $[0,\bar T)$ with
-$\tau(x)\uparrow\bar T$.  Finally, the unperturbed payoff of type $\theta$ when
-it chooses the level assigned to type $x$ is
-\begin{equation}\label{EU}
-U(x,\theta;\tau)
-=S_G(\tau(x))S_F(x)
-+(1+\theta)\int_{\underline\theta}^x S_G(\tau(y))\,dF(y).
-\end{equation}
-The first term is the payoff from conceding before both the opponent and
-disaster; the second is the payoff from outlasting an opponent of type $y<x$,
-with survival evaluated at that opponent's concession level.  Differentiating
-with respect to $x\in(\underline\theta,\bar\theta)$ and substituting
-\eqref{FOC-i} gives
-\begin{equation}\label{report-derivative}
-U_x(x,\theta;\tau)
-=-g(\tau(x))\tau'(x)S_F(x)+\theta S_G(\tau(x))f(x)
-=S_G(\tau(x))f(x)(\theta-x).
-\end{equation}
-Since $\tau([\underline\theta,\bar\theta))=[0,\bar T)$ and choosing
-$a\geq\bar T$ yields the same payoff against opponents in
-$[\underline\theta,\bar\theta)$ as the limit $x\uparrow\bar\theta$ (where
-survival $S_G(\tau(x))\to0$ against any opponent who does not concede), the
-sign in \eqref{report-derivative} makes $\tau(\theta)$ a global interim best
-response across $[0,\infty]$.
-\end{proof}
-
-\begin{proof}{of Proposition}{\ref{prop:equilibrium}}
-Part~(a) restates Lemma~\ref{wild-type-uniqueness}(a) and~(b) in type
-coordinates: on each support, the rank $F_i(\theta)$ is a continuous and
-strictly increasing function of the type, and the physical level $H^{-1}(b)$
-is a continuous and strictly increasing function of planned exposure.  Part~(b)
-is Lemma~\ref{FOC}; continuity of $\tau=H^{-1}\circ\beta_F$ follows from
-continuity of $\beta_F$.
-\end{proof}
-
-\emph{Limiting equilibria with different distributions.}  In the game without
-wild types ($c=1$), equating marginal concession incentives across the two
-parties replaces $(1-cs)^{-1}$ in \eqref{wild-type-matching} by $(1-s)^{-1}$.
-For a quantile function $Q$ on $(0,1)$, define the matching index $\Lambda_Q$
-and the rank weight $\psi_Q$ by
+\emph{Asymmetric limits and the disaster formula.}  In the unperturbed game
+($c=1$), define the matching index and rank weight on $(0,1)$ by
 \begin{equation}\label{matching-index}
 \Lambda_Q(w)=\int_{1/2}^w\frac{ds}{Q(s)(1-s)},
 \qquad
-\psi_Q(w)=Q(w)(1-w),
+\psi_Q(w)=Q(w)(1-w).
 \end{equation}
-so that $\Lambda_Q'=1/\psi_Q$.  Write
-$\Lambda_Q(1^-)=\lim_{w\uparrow1}\Lambda_Q(w)\in(0,\infty]$ and
-$\Lambda_Q(0^+)=\lim_{w\downarrow0}\Lambda_Q(w)\in[-\infty,0)$.  Call a finite
-constant $k\in\mathbb R$ \emph{admissible} for $(Q_1,Q_2)$ if either
-$\Lambda_{Q_1}(1^-)=\Lambda_{Q_2}(1^-)=\infty$, which holds whenever
-$\bar\theta_1,\bar\theta_2<\infty$ because $Q_i(s)\leq\bar\theta_i$, or both
-terminal limits are finite and $k=\Lambda_{Q_2}(1^-)-\Lambda_{Q_1}(1^-)$.  When
-both upper-tail integrals diverge, the unperturbed game leaves
-$k\in\mathbb R$ undetermined, generating a one-parameter family of equilibria
-$E_k$; the wild-type refinement selects among them through the limit of
-$C_c=\Lambda_{2,c}(1)-\Lambda_{1,c}(1)$ as $c\uparrow1$.
-
-For any admissible $k$, we parameterize $E_k$ by a common escalation index
-$\xi\in(-\infty,\bar\xi)$, where $\bar\xi:=\Lambda_{Q_1}(1^-)$, along which
-matched types concede simultaneously.  Set $u_1(\xi)=\Lambda_{Q_1}^{-1}(\xi)$
+Call $k\in\mathbb R$ \emph{admissible} for $(Q_1,Q_2)$ if either
+$\Lambda_{Q_1}(1^-)=\Lambda_{Q_2}(1^-)=\infty$ (which holds whenever
+$\bar\theta_1,\bar\theta_2<\infty$) or both limits are finite and
+$k=\Lambda_{Q_2}(1^-)-\Lambda_{Q_1}(1^-)$.  Each admissible $k$ defines an
+unperturbed equilibrium $E_k$ parameterized by a common index
+$\xi\in(-\infty,\bar\xi)$, where $\bar\xi:=\Lambda_{Q_1}(1^-)$.  Set
+$u_1(\xi)=\Lambda_{Q_1}^{-1}(\xi)$
 where $\xi>\Lambda_{Q_1}(0^+)$ and $0$ otherwise, set
 $u_2(\xi)=\Lambda_{Q_2}^{-1}(\xi+k)$ where $\xi+k>\Lambda_{Q_2}(0^+)$ and $0$
-otherwise, extend $Q_i(0):=0$, and define common planned exposure along the
-index by
-\[
-b(\xi)=\int_{-\infty}^\xi Q_1(u_1(s))Q_2(u_2(s))\,ds.
-\]
-Equivalently, in rank coordinates, ranks with
-$\Lambda_{Q_1}(u)+k>\Lambda_{Q_2}(0^+)$ are matched by
-$\Lambda_{Q_2}(v(u))=\Lambda_{Q_1}(u)+k$, unmatched bottom ranks of at most one
-party concede at exposure zero, and on the escalating ranges the
-planned-exposure functions satisfy
-\begin{equation}\label{limit-strategies}
-b_1'(u)=\frac{Q_2(v(u))}{1-u},
-\qquad
-b_2'(v)=\frac{Q_1(u(v))}{1-v},
-\end{equation}
-with $b_i=0$ at the lowest escalating rank.  Since $u_i'=Q_i(u_i)(1-u_i)$
-almost everywhere, $b_1(u_1(\xi))=b_2(u_2(\xi))=b(\xi)$, and
-$b(\xi)\to\infty$ as $\xi\uparrow\bar\xi$.  Setting $c=1$ in Step~3 of the
-proof of Lemma~\ref{wild-type-uniqueness} shows that $E_k$ is an
-equilibrium of the unperturbed game on
-$(\underline\theta_1,\bar\theta_1)\times(\underline\theta_2,\bar\theta_2)$;
-write $q(E_k)$ for its probability of peace.  At a symmetric pair $F_1=F_2=F$,
-$E_0$ is the selected symmetric equilibrium of Lemma~\ref{FOC}, and
-$q(E_0)=q[F]$.
+otherwise, extend $Q_i(0):=0$, and let common exposure be
+$b(\xi)=\int_{-\infty}^\xi Q_1(u_1(s))Q_2(u_2(s))\,ds$, so $u_i'=Q_i(u_i)(1-u_i)$
+almost everywhere and $b_1'(u)=Q_2(v(u))/(1-u)$ on the escalating range
+$(u_0,1)$.
 
-\begin{lemma}[Selected rank matching and wild-type limits]\label{limit-matching}
-Let $F_1$, $F_2$, and $G$ satisfy Assumption~\ref{ass:regularity}, with
-quantile functions $Q_i=F_i^{-1}$, survival functions $S_i=1-F_i$, and
-perturbed matching constant $C_c=\Lambda_{2,c}(1)-\Lambda_{1,c}(1)$.
-\begin{enumerate}
-\item[(a)] Suppose $c_n\uparrow1$ with $C_{c_n}\to k\in\mathbb R$.  Then $k$ is
-admissible, $E_k$ is an equilibrium of the unperturbed game on
-$(\underline\theta_1,\bar\theta_1)\times(\underline\theta_2,\bar\theta_2)$, the
-$c_n$-perturbed matched ranks converge on the active interval $(u_{0,k},1)$ to
-those of $E_k$, planned exposures converge at every rank in $(0,1)$, physical
-strategies converge on $(\underline\theta_i,\bar\theta_i)$, and
-$q_{c_n}[F_1,F_2]\to q(E_k)$.  In particular, $C_c\to\kappa\in\mathbb R$
-whenever
+Lemma~\ref{O-limit-matching} in Online Appendix~\ref{O-app:oa} characterizes
+all wild-type limit points as $c_n\uparrow1$.  If $C_{c_n}\to+\infty$,
+party~2 concedes immediately in the limit.  If $C_{c_n}\to-\infty$, party~1
+does so.  In either case $q_{c_n}[F_1,F_2]\to1$.  Unequal upper support
+endpoints imply such divergence, with the party having the lower upper
+endpoint conceding immediately.  If
+$C_{c_n}\to k\in\mathbb R$, then $k$ is admissible and $q_{c_n}[F_1,F_2]\to q(E_k)$.
+In particular, $C_c\to\kappa\in\mathbb R$ and the selected equilibrium is
+$E_\kappa$ whenever
 \begin{equation}\label{kappa-condition}
 \kappa=\int_{1/2}^1
 \frac{Q_1(s)-Q_2(s)}{Q_1(s)Q_2(s)(1-s)}\,ds
 \end{equation}
-converges absolutely.  When $\bar\theta_1=\bar\theta_2=:\bar\theta$,
-\eqref{kappa-condition} converges absolutely if and only if the two upper
-tails are \emph{comparable}:
+converges absolutely; when $\bar\theta_1=\bar\theta_2=:\bar\theta$, this holds
+if and only if the upper tails are \emph{comparable},
 \begin{equation}\label{eq:tail}
 \int_{x_0}^{\bar\theta}\left|\log\frac{1-F_1(x)}{1-F_2(x)}\right|\frac{dx}{x^2}<\infty
 \end{equation}
-for some $x_0\in(0,\bar\theta)$ above the medians of both distributions; this
-is immediate when $Q_1=Q_2$ near rank one, or when $\bar\theta<\infty$ and both
-densities have positive finite limits at $\bar\theta$.  Under \eqref{kappa-condition},
-the selected equilibrium is $E_\kappa$: escalating ranks solve
+for some $x_0$ above both medians (for example when $Q_1=Q_2$ near rank one, or
+when $\bar\theta<\infty$ and both densities have positive finite limits at
+$\bar\theta$), in which case escalating ranks solve
 \begin{equation}\label{limit-matching-eq}
-\Lambda_{Q_2}(v(u))=\Lambda_{Q_1}(u)+\kappa,
+\Lambda_{Q_2}(v(u))=\Lambda_{Q_1}(u)+\kappa.
 \end{equation}
-unmatched bottom ranks concede at level zero, planned exposures satisfy
-\eqref{limit-strategies}, and if $Q_1=Q_2$ then $\kappa=0$ and $v(u)=u$.
-\item[(b)] Suppose $c_n\uparrow1$ with $C_{c_n}\to+\infty$.  Then party~2's
-planned exposure at every rank $v\in(0,1)$ tends to zero; party~1's planned
-exposure at every rank $u\in(0,1)$ tends to $\bar\theta_2\log[1/(1-u)]$, or to
-$+\infty$ if $\bar\theta_2=\infty$, in which case party~1's physical strategy
-tends to $\bar T$ on $(\underline\theta_1,\bar\theta_1)$; $q_{c_n}[F_1,F_2]\to1$;
-and this limiting profile is an equilibrium of the unperturbed game on
-$(\underline\theta_1,\bar\theta_1)\times(\underline\theta_2,\bar\theta_2)$.
-Symmetric conclusions hold when $C_{c_n}\to-\infty$.  Moreover,
-$C_c\to+\infty$ if $\bar\theta_2<\bar\theta_1$, and $C_c\to-\infty$ if
-$\bar\theta_1<\bar\theta_2$.
-\end{enumerate}
-\end{lemma}
-Online Appendix~\ref{O-app:oa} proves Lemma~\ref{limit-matching}.  For
-convergent constants, the monotonicity of $\Lambda_{i,c}$ turns convergence of
-the matching constant into convergence of matched ranks, and dominated
-convergence then gives convergence of planned exposures, physical strategies,
-and the probability of peace; Lemma~\ref{O-lem:tail-criterion} supplies the
-comparable-tail criterion.  Divergent constants are treated separately: the
-party whose ranks are matched with ever lower ranks of its opponent concedes
-at once in the limit.
-
-\begin{lemma}[Disaster probability under rank matching]\label{disaster-formula}
-In any equilibrium $E_k$, and in particular in the selected equilibrium
-$E_\kappa$ of Lemma~\ref{limit-matching}(a), let $u_0$ be party~1's lowest
-escalating rank and $v_0=v(u_0^+)$, so that $u_0v_0=0$, and define
-\[
-\mathcal Z(u)=\int_{u_0}^u\frac{Q_2(v(s))}{1-s}\,ds.
-\]
-Then the probability of peace $q=q(E_k)$ does not depend on $G$ and satisfies
+In any equilibrium $E_k$, with $\mathcal Z(u)=\int_{u_0}^u Q_2(v(s))/(1-s)\,ds$
+denoting common exposure at matched ranks $(u,v(u))$, both parties remain
+active at $\mathcal Z(u)$ with probability $(1-u)(1-v(u))$ while $H(T)$ has
+density $e^{-b}$.  Changing variables $b=\mathcal Z(u)$ cancels $(1-u)$ against
+$\mathcal Z'(u)=Q_2(v(u))/(1-u)$ and gives the $G$-free disaster probability
+(Lemma~\ref{O-disaster-formula} in Online Appendix~\ref{O-app:oa}):
 \begin{equation}\label{disaster-eq}
-1-q=\int_{u_0}^1\psi_{Q_2}(v(u))e^{-\mathcal Z(u)}\,du
+1-q(E_k)=\int_{u_0}^1\psi_{Q_2}(v(u))e^{-\mathcal Z(u)}\,du
 =\int_{u_0}^1(1-v(u))Q_2(v(u))e^{-\mathcal Z(u)}\,du.
 \end{equation}
-In particular, at a symmetric pair $Q_1=Q_2=Q$ with $k=0$,
-\begin{equation}\label{symmetric-disaster-formula}
-1-q[F]=\int_0^1(1-u)Q(u)e^{-\mathcal Z_Q(u)}\,du.
-\end{equation}
-\end{lemma}
 
-\begin{proof}{of Lemma}{\ref{disaster-formula}}
-On the disaster-hazard clock \eqref{hazard-clock}, $b=H(T)$ is standard
-exponential with density $e^{-b}$, and disaster occurs if and only if $b$
-arrives while both parties are still escalating.  By \eqref{limit-strategies},
-$\mathcal Z(u)=b_1(u)$ is the exposure at which rank $u$ of party~1 and rank
-$v(u)$ of party~2 concede; both parties remain active at that point with
-probability $(1-u)(1-v(u))$, and types below $u_0$ or $v_0$ concede at zero
-without facing disaster.  Because $v(u)\to1$ and $Q_2(v(u))\geq Q_2(1/2)>0$
-near one, $\mathcal Z$ is a strictly increasing bijection from $[u_0,1)$ onto
-$[0,\infty)$.  Changing variables from $b$ to $u$ cancels $(1-u)$ against
-$\mathcal Z'(u)=Q_2(v(u))/(1-u)$:
-\[
-1-q=\int_{u_0}^1(1-u)(1-v(u))e^{-\mathcal Z(u)}\mathcal Z'(u)\,du
-=\int_{u_0}^1(1-v(u))Q_2(v(u))e^{-\mathcal Z(u)}\,du.
-\]
-The escalation technology does not appear.  At a symmetric pair with $k=0$,
-$v(u)=u$ and $\mathcal Z=\mathcal Z_Q$.
-\end{proof}
-
-\emph{The quantile representation.}  In the selected symmetric equilibrium of
-Lemma~\ref{FOC} the lower type concedes first, so the probability of peace is
-the expected survival probability at the lower type's planned exposure.  Let
-$\theta_{(1)}=\min\{\theta_1,\theta_2\}$, whose density is $2S_F(x)f(x)$.  Then
-\[
-q[F]=E\bigl[e^{-\beta_F(\theta_{(1)})}\bigr]
-=2\int_{\underline\theta}^{\bar\theta}e^{-\beta_F(x)}S_F(x)f(x)\,dx.
-\]
-Ranks make this average simple, because they are uniformly distributed whatever
-the distribution of values.  With $Q=F^{-1}$, the substitution $z=Q(v)$ in
-\eqref{beta-definition} gives planned exposure at rank $u$,
-\[
-\mathcal Z_Q(u)=\beta_F(Q(u))=\int_0^u\frac{Q(v)}{1-v}\,dv,
-\]
-since $\lambda_F(Q(v))Q'(v)=1/(1-v)$.  The lower of two independent uniform
-ranks has density $2(1-u)$.  Hence
+\emph{The quantile representation.}  In the selected symmetric equilibrium
+($E_0$), the lower type $\theta_{(1)}=\min\{\theta_1,\theta_2\}$ concedes first
+and its rank $V=F(\theta_{(1)})$ has density $2(1-u)$ on $[0,1]$.  With
+$Q=F^{-1}$ and planned exposure at rank $u$ given by
+$\mathcal Z_Q(u)=\beta_F(Q(u))=\int_0^u Q(v)/(1-v)\,dv$, the probability of
+peace is $q[F]=E[e^{-Z_F}]$ for $Z_F=\mathcal Z_Q(V)$, namely
 \begin{equation}\label{peace1}
 q[F]=2\int_0^1(1-u)\exp\left[-\int_0^u\frac{Q(v)}{1-v}\,dv\right]du.
 \end{equation}
-Equivalently, planned exposure at the first concession is
-$Z_F=\beta_F(\theta_{(1)})=\mathcal Z_Q(V)$, where $V=F(\theta_{(1)})$ has
-density $2(1-u)$ on $[0,1]$, and $q[F]=E[e^{-Z_F}]$.  The variable $Z_F$ is the
-hazard the confrontation would accumulate before the first planned concession
-if disaster did not intervene.  The right-hand side of \eqref{peace1} is well
-defined for every distribution on $[0,\infty)$ with a finite mean, including
-distributions with atoms.
-
-For utility, write
-\[
-\sigma_Q(u)=e^{-\mathcal Z_Q(u)},
-\qquad
-N_Q(u)=\int_u^1Q(v)\,dv,
-\]
-for the survival probability at rank $u$ and the value above rank $u$.  A type
-at rank $u$ that concedes at its own level obtains, by \eqref{EU},
-$\sigma_Q(u)(1-u)+(1+Q(u))\int_0^u\sigma_Q(v)\,dv$.  Averaging over $u$ and
-using Fubini's theorem gives
-\begin{align*}
-\overline U[F]
-&=\int_0^1\left[\sigma_Q(u)(1-u)+(1+Q(u))\int_0^u\sigma_Q(v)\,dv\right]du\\
-&=\int_0^1\sigma_Q(v)\left[(1-v)+\int_v^1(1+Q(u))\,du\right]dv,
-\end{align*}
-and therefore
+Writing $\sigma_Q(u)=e^{-\mathcal Z_Q(u)}$ for survival at rank $u$ and
+$N_Q(u)=\int_u^1Q(v)\,dv$ for the value above rank $u$, a type at rank $u$
+obtains $\sigma_Q(u)(1-u)+(1+Q(u))\int_0^u\sigma_Q(v)\,dv$.  Integrating over
+$u\in[0,1]$ and applying Fubini's theorem yields
 \begin{equation}\label{utility-quantile}
-\overline U[F]=\int_0^1\sigma_Q(u)\bigl[2(1-u)+N_Q(u)\bigr]du.
+\overline U[F]=\int_0^1\sigma_Q(u)\bigl[2(1-u)+N_Q(u)\bigr]du,
 \end{equation}
-Integrating $2(1-u)\sigma_Q(u)$ gives the safe payoff $q[F]$, received whenever
-disaster is avoided, while integrating $\sigma_Q(u)N_Q(u)$ gives half the
-winner's expected benefit, accumulated over the conceding rank $u$.
+decomposing utility into the safe payoff $q[F]$ and half the winner's expected
+benefit.
 
 \begin{proof}{of Observation}{\ref{indie}}
-Neither \eqref{peace1} nor \eqref{utility-quantile} involves $G$.  The
-escalation technology enters the selected strategy only through the
-conversion $\tau=H^{-1}\circ\beta_F$, and \eqref{equilibrium-survival} shows
-that survival at every type's concession level is $e^{-\beta_F}$ whatever $G$
-is.
+Neither \eqref{peace1} nor \eqref{utility-quantile} involves $G$: $G$ enters
+$\tau=H^{-1}\circ\beta_F$ only through the physical scale, leaving survival
+$e^{-\beta_F}$ unchanged at every type's concession level.
 \end{proof}
 \section{The comparison lemma and the symmetric results}\label{app:symmetric}
 
@@ -1575,8 +1324,11 @@ less marginal weight.  Convexity also gives
 \geq k(u)\bigl[\mathcal Z_{\hat F}(u)-\mathcal Z_F(u)\bigr]
 \qquad\text{for every }u\in[0,1).
 \]
-Integrate against the density $2(1-u)$ and exchange the order of integration
-by Fubini's theorem.  With the weight
+Integrate against the density $2(1-u)$.  Both expectations in
+\eqref{eq:general-monotonicity} are finite since $|\Phi'|\leq k(0)$ and
+$E[Z_F]=\int_0^1(1-v)Q(v)\,dv<\infty$ (likewise for~$\hat F$).
+The~double integral of the absolute value on the right is bounded by
+$k(0)(E[Z_F]+E[Z_{\hat F}])$, so Fubini's theorem applies.  With the weight
 \[
 A(v)=\frac{1}{1-v}\int_v^1(1-u)k(u)\,du,
 \]
@@ -1668,27 +1420,25 @@ along the whole path; Assumption~\ref{ass:regularity}(a) is used only to
 identify the endpoints with equilibria.
 
 Write $\sigma_\xi=\sigma_{Q^\xi}$, $N_\xi=N_{Q^\xi}$, and
-$\mathcal A(\xi)=2\int_0^1\sigma_\xi(u)N_\xi(u)\,du$.  Because the endpoint
-distributions have the same mean ($\Gamma(1)=0$), the value above rank $u$
-satisfies
+$\mathcal A(\xi)=2\int_0^1\sigma_\xi(u)N_\xi(u)\,du$.  Since the means are equal,
 \[
 \partial_\xi N_\xi(u)=\int_u^1\Delta Q(v)\,dv=\Gamma(1)-\Gamma(u)=-\Gamma(u)\geq0,
 \]
-which is the direct sorting gain at every conceding rank $u$.  This is where
-equal means are used.
-Define
+which gives the direct sorting gain at every conceding rank $u$.  Define
 \[
 \Psi_\xi(v)=\int_v^1\sigma_\xi(u)N_\xi(u)\,du,
 \qquad
 R_\xi(v)=\frac{\Psi_\xi(v)}{1-v}.
 \]
-Since $N_\xi(u)\leq\int_u^1(Q^0+Q^1)\,dw$ and
-$|\partial_\xi\sigma_\xi(u)|\leq\sigma_\xi(u)\int_0^u|\Delta Q(v)|(1-v)^{-1}\,dv$,
-Tonelli's theorem bounds $\int_0^1|\partial_\xi[\sigma_\xi(u)N_\xi(u)]|\,du$ by
-$2\mu^2+\mu<\infty$.  Differentiating under the integral and applying Fubini's
-theorem to
-$\partial_\xi\sigma_\xi(u)=-\sigma_\xi(u)\int_0^u\Delta Q(v)(1-v)^{-1}\,dv$
-give
+Since $\partial_\xi\sigma_\xi(u)=-\sigma_\xi(u)\int_0^u\Delta Q(v)(1-v)^{-1}\,dv$,
+$\sigma_\xi\leq1$, $N_\xi\leq\mu$, and $|\Gamma|\leq\mu$, we have
+\[
+\bigl|\partial_\xi[\sigma_\xi(u)N_\xi(u)]\bigr|
+\leq\mu\left(1+\int_0^u\frac{|\Delta Q(v)|}{1-v}\,dv\right).
+\]
+This bound is independent of $\xi$.  By Tonelli's theorem its integral over
+$u$ is $\mu(1+\int_0^1|\Delta Q(v)|\,dv)\leq 2\mu^2+\mu<\infty$.
+We may therefore differentiate under the integral, and Fubini's theorem gives
 \begin{align*}
 \frac12\mathcal A'(\xi)
 &=-\int_0^1\frac{\Delta Q(v)}{1-v}\Psi_\xi(v)\,dv
@@ -1718,15 +1468,14 @@ favorable, because survival probabilities and the value at stake both fall
 with rank.  Ex-ante symmetry gives $\overline U[F]=W[F]/2$, which completes the
 proof.
 \end{proof}
-\section{Unequal learning from a common baseline}\label{app:global}
+\section[Unequal improvements from a common baseline]{Unequal improvements\\from a common baseline}\label{app:global}
 
-We use the notation of Appendix~\ref{app:symmetric} and write $M_i=M_{F_i}$ for
-$i=0,1,2$.  The proof of Theorem~\ref{thm:global-peace} reduces each limiting
-equilibrium to a symmetric game with the same distribution of exposure at the
-first concession, and then compares that game with the baseline.
+Write $M_i=M_{F_i}$ for $i=0,1,2$ as in Appendix~\ref{app:symmetric}.
+For each equilibrium $E_k$ of Appendix~\ref{app:equilibrium}, we construct
+a symmetric game with the same distribution of exposure at the first
+concession and compare it with the baseline.
 
-In any limiting equilibrium, matched types of the two parties concede at the
-same planned exposure.  Follow the matched pairs along a common index $\xi$:
+Matched types concede at the same exposure.  Along the common index $\xi$,
 party $i$'s rank is $u_i(\xi)$ and its value is $x_i(\xi)=Q_i(u_i(\xi))$, and
 the index is normalized so that each rank moves at the rate $u_i'=x_i(1-u_i)$.
 The first-order conditions imply that exposure accumulates along the index at
@@ -1745,17 +1494,9 @@ of peace; the identity of the winner can differ between the two games, which
 matters for welfare (Section~\ref{sec:asym-welfare}).
 
 \begin{proof}{of Theorem}{\ref{thm:global-peace}}
-The proof has four steps.  For any admissible constant $k\in\mathbb R$, we
-first construct an auxiliary distribution $\widetilde F$ whose symmetric game
-reproduces the exact law of the first-concession exposure $Z_{12}$ in $E_k$.
-We then bound $M_{\widetilde F}$ by $\sqrt{M_1M_2}$ using the Cauchy--Schwarz
-inequality, bound $\sqrt{M_1M_2}$ by $\sqrt{M_0M_0}$ using the two spreads, and
-use Assumption~\ref{ass:shape} to bound the latter by $M_0$ at the
-geometric-mean rank.  These successive upper bounds give
-$M_{\widetilde F}\leq M_0$, and Lemma~\ref{lem:integrated-quantile} then yields
-$q(E_k)\geq q[F_0]$ for every admissible $k$.  Finally, we pass to the limit
-$c\uparrow1$, treating finite limits of the matching constant through these
-steps and infinite limits, which produce immediate concession, separately.
+We construct the auxiliary symmetric game in Step~1, bound its integrated
+quantile function below $M_0$ in Steps~2 and~3, and pass to the limit
+$(c_1,c_2)\to(1,1)$ in Step~4.
 
 \medskip\noindent
 \textbf{1. An auxiliary symmetric game with the same exposure.}  Fix an
@@ -1861,20 +1602,13 @@ Online Appendix~\ref{O-app:baseline} shows that a weaker property suffices and
 lists distributions that satisfy the assumption.
 
 \medskip\noindent
-\textbf{4. The limit $c\uparrow1$.}  Since $\mu>0$, $q[F_0]<1$.  Let
-$c_n\uparrow1$ be any sequence along which $q_{c_n}[F_1,F_2]$ converges.  By
-compactness of $[-\infty,\infty]$, a subsequence satisfies $C_{c_n}\to k$ for
-some $k\in[-\infty,\infty]$.  If $k$ is finite, Lemma~\ref{limit-matching}(a)
-shows that $k$ is admissible and that $q_{c_n}[F_1,F_2]\to q(E_k)$, which is at
-least $q[F_0]$ by Step~3, strictly if $F_1\neq F_0$ or $F_2\neq F_0$.  If
-$k=\pm\infty$, Lemma~\ref{limit-matching}(b) shows that one party concedes
-immediately in the limit and that $q_{c_n}[F_1,F_2]\to1>q[F_0]$; the
-construction of Steps~1--3 is not needed in this case.  Hence every limit point
-of $q_c[F_1,F_2]$ as $c\uparrow1$ is at least $q[F_0]$, strictly if
-$F_1\neq F_0$ or $F_2\neq F_0$.  Because $q_c[F_1,F_2]\in[0,1]$, its $\liminf$
-is a limit point, which establishes \eqref{eq:global-peace} with the stated
-strictness.  When the selected equilibrium exists, $q[F_1,F_2]$ is the limit of
-$q_c[F_1,F_2]$, and the same bound applies.
+\textbf{4. Vanishing wild-type probabilities.}  Take a sequence
+$(c_1,c_2)\to(1,1)$ attaining the lower limit in \eqref{eq:global-peace}.
+Along a subsequence the matching constant in \eqref{O-two-rate-matching}
+converges in $[-\infty,\infty]$.  By Online Appendix~\ref{O-app:oa}, a finite
+limit $k$ is admissible and peace converges to $q(E_k)$, to which Step~3
+applies.  An infinite limit gives certain peace, and $q[F_0]<1$ since
+$\mu>0$.  This proves \eqref{eq:global-peace}.
 \end{proof}
 
 \begin{proof}{of Corollary}{\ref{cor:noinfo}}
@@ -1891,362 +1625,129 @@ $\hat F$ the point mass at $\mu$, and $\Phi(z)=e^{-z}$ gives
 $q(E_k)>2\int_0^1(1-u)^{1+\mu}\,du=2/(2+\mu)$.  As in Step~4 of the proof of
 Theorem~\ref{thm:global-peace}, every limit point of $q_c[F_1,F_2]$ as
 $c\uparrow1$ is either $q(E_k)$ for some admissible $k$ or $1$, and both
-strictly exceed $2/(2+\mu)$.  Appendix~\ref{app:examples} shows that
-$2/(2+\mu)$ is the probability of peace when neither party has private
-information.
+strictly exceed $2/(2+\mu)$.  Appendix~\ref{app:examples} derives this value
+for the symmetric no-information equilibrium.
 \end{proof}
 \section{Local improvement and regular reversal}\label{app:local}
 
-This appendix proves both parts of Theorem~\ref{onesided}.  Let
-$q(\eta):=q[F_\eta,F]$ and $q'_+(0):=\lim_{\eta\downarrow0}[q(\eta)-q(0)]/\eta$.
+This appendix proves Theorem~\ref{onesided}.  Write $q(\eta):=q[F_\eta,F]$,
+$q'_+(0):=\lim_{\eta\downarrow0}[q(\eta)-q(0)]/\eta$, $S=1-F$, and
+$\Theta_F(x)=\int_x^{\bar\theta}e^{-\beta_F(t)}S(t)f(t)\,dt$.
 
 \begin{proof}{of part (i) of Theorem}{\ref{onesided}}
-Type coordinates avoid differentiating $F^{-1}$ and yield uniform tail
-bounds across arbitrary supports under $|\delta|\leq Kf$ alone.  In Step~1 we express Lemma~\ref{limit-matching}(a)'s
-type-matching relation as a uniformly small perturbation of the identity; in
-Step~2 we isolate the lower-endpoint immediate-concession cutoff (which creates
-an $O(|\eta|)$ kink when $\underline\theta>0$) and justify passing $\eta\to0$
-under the disaster integral; in Step~3 we simplify the first variation by
-integration by parts and sign it with the decreasing-weight property
-established in the proof of Lemma~\ref{lem:integrated-quantile}.
-
-Write $S=1-F$, $S_\eta=1-F_\eta$, and
-$\beta_F(x)=\int_{\underline\theta}^x tf(t)/S(t)\,dt$, and define
+Working in type coordinates avoids differentiating $F^{-1}$ and handles
+unbounded supports or densities that vanish at the boundary under $|\delta|\leq Kf$
+alone.  Define
 \[
 D(x)=\int_{\underline\theta}^x\delta(z)\,dz,
 \qquad
 M(x)=\int_{\underline\theta}^x D(y)\,dy
 \qquad(\underline\theta\leq x<\bar\theta).
 \]
-Because $|\delta(x)|\leq Kf(x)$ and $F$ has finite mean $\mu$, dominated
-convergence and the mean-preserving-spread hypothesis for small $\eta>0$ imply
-$\int_{\underline\theta}^{\bar\theta}\delta(x)\,dx
-=\int_{\underline\theta}^{\bar\theta}x\delta(x)\,dx=0$.  Hence
-$F_\eta=F+\eta D$, $D(\underline\theta)=\lim_{x\uparrow\bar\theta}D(x)=0$,
-$M(\underline\theta)=0$; since
-$M(x)=xD(x)-\int_{\underline\theta}^x y\delta(y)\,dy$ and
-$|xD(x)|\leq KxS(x)\leq K\int_x^{\bar\theta}yf(y)\,dy\to0$ as
-$x\uparrow\bar\theta$, we also have $\lim_{x\uparrow\bar\theta}M(x)=0$, while
-$M\geq0$ and $M\not\equiv0$.  Fix $0<\eta_0<1/(2K)$ and consider
-$0<|\eta|\leq\eta_0$ (with $K>0$ by nontriviality).
+By $|\delta|\leq Kf$, finite mean $\mu$, and the mean-preserving-spread
+hypothesis for small $\eta>0$, we have $F_\eta=F+\eta D$,
+$D(\underline\theta)=\lim_{x\uparrow\bar\theta}D(x)=0$,
+$M(\underline\theta)=\lim_{x\uparrow\bar\theta}M(x)=0$, $M\geq0$, and
+$M\not\equiv0$.
 
-\medskip\noindent
-\textbf{1. Feasibility and selected type matching.}
-From $|\delta|\leq Kf$ we obtain
-\begin{equation}\label{os-domination}
-|D(x)|\leq K\min\{F(x),S(x)\},\qquad
-f_\eta\asymp f,\qquad S_\eta:=S-\eta D\asymp S
-\end{equation}
-uniformly on $(\underline\theta,\bar\theta)$ and $|\eta|\leq\eta_0$.  Thus
-$\log(S/S_\eta)$ is bounded, \eqref{eq:tail} holds for $(F_\eta,F)$ whether
-$\bar\theta<\infty$ or $\bar\theta=\infty$, and Lemma~\ref{limit-matching}(a)
-applies: the selected equilibrium at $(F_\eta,F)$ exists for every
-$0<|\eta|\leq\eta_0$.
-
-In type coordinates, party~2's index has derivative $L_F'=f/(xS)$, while
-party~1's has derivative $f_\eta/(xS_\eta)=L_F'+R_\eta'/x$ for
-$R_\eta=\log(S/S_\eta)$.  Integrating $R_\eta'(t)/t$ by parts from $\bar\theta$
-builds in the top-endpoint constant $\kappa_\eta$: fix
-$x_{\mathrm{m}}\in(\underline\theta,\bar\theta)$ and set
-\begin{equation}\label{os-type-indices}
-\begin{aligned}
-L_F(x)&=\int_{x_{\mathrm{m}}}^x\frac{f(t)}{tS(t)}\,dt,
-\qquad
-R_\eta(x)=\log\frac{S(x)}{S_\eta(x)},\\
-J_\eta(x)&=\frac{R_\eta(x)}{x}-\int_x^{\bar\theta}\frac{R_\eta(t)}{t^2}\,dt.
-\end{aligned}
-\end{equation}
-Because $|\eta D/S|\leq\eta_0K<1/2$, $|R_\eta(x)|\leq2K|\eta|$ everywhere, so
-$|xJ_\eta(x)|\leq4K|\eta|$ on $(\underline\theta,\bar\theta)$ and
-$(L_F+J_\eta)'(x)=f_\eta(x)/[xS_\eta(x)]>0$.  To check the top-endpoint
-normalization of Lemma~\ref{limit-matching}(a), let $x=F_\eta^{-1}(u)$ and
-$z=F^{-1}(u)$ at equal ranks $u\uparrow1$, so $\log[S(z)/S(x)]=-R_\eta(x)$: if
-$\bar\theta<\infty$, $L_F(x)-L_F(z)=-R_\eta(x)/\bar\theta+o(1)$ and
-$J_\eta(x)=R_\eta(x)/\bar\theta+o(1)$; if $\bar\theta=\infty$, both are $o(1)$.
-Hence $(L_F+J_\eta)(x)-L_F(z)\to0$ as $u\uparrow1$.
-
-Let $L_F(\underline\theta^+)=\lim_{x\downarrow\underline\theta}L_F(x)\in[-\infty,0)$.
-On the active escalating interval
-$(x_{0,\eta},\bar\theta):=\{x\in(\underline\theta,\bar\theta):L_F(x)+J_\eta(x)>L_F(\underline\theta^+)\}$,
-party~2's matched type is
-\begin{equation}\label{os-type-matching}
-y_\eta(x)=L_F^{-1}\bigl(L_F(x)+J_\eta(x)\bigr),
-\end{equation}
-and with $a_\eta=f_\eta/S_\eta$, $a_0=f/S$, and $w_F(y)=yS(y)$,
-Lemma~\ref{disaster-formula} gives
-\begin{equation}\label{os-disaster}
-\begin{aligned}
-b_\eta(x)&=\int_{x_{0,\eta}}^x y_\eta(t)a_\eta(t)\,dt,\\
-I(\eta):=1-q(\eta)&=\int_{x_{0,\eta}}^{\bar\theta}
-w_F(y_\eta(x))f_\eta(x)e^{-b_\eta(x)}\,dx.
-\end{aligned}
-\end{equation}
-
-\medskip\noindent
-\textbf{2. Lower-cutoff behavior and dominated differentiation.}
-First examine the lower cutoff $x_{0,\eta}$.  If
-$L_F(\underline\theta^+)=-\infty$, then $(L_F+J_\eta)(\underline\theta^+)=-\infty$
-since $(L_F+J_\eta)'\asymp L_F'$, so $x_{0,\eta}=\underline\theta$ identically.
-Suppose instead that $L_F(\underline\theta^+)>-\infty$ (which holds whenever
-$\underline\theta>0$, or when $\underline\theta=0$ and
-$\int_0^{x_{\mathrm{m}}}f(t)/t\,dt<\infty$).  Then
-$|R_\eta(t)|\leq2K|\eta|F(t)/S(t)$ and Tonelli's theorem imply
-$\int_{\underline\theta}^{\bar\theta}|R_\eta(t)|/t^2\,dt\leq C|\eta|$ while
-$R_\eta(x)/x\to0$ as $x\downarrow\underline\theta$, so the bottom matching shift
-$\Delta_0(\eta):=J_\eta(\underline\theta^+)=-\int_{\underline\theta}^{\bar\theta}R_\eta(t)/t^2\,dt$
-is finite and satisfies
-\[
-\frac{\Delta_0(\eta)}{\eta}\longrightarrow
-S_0:=-\int_{\underline\theta}^{\bar\theta}\frac{D(t)}{t^2S(t)}\,dt
-\qquad(\eta\to0).
-\]
-When $\Delta_0(\eta)\geq0$, party~1 stays ahead at $\underline\theta$ and
-$x_{0,\eta}=\underline\theta$ (any immediate-concession atom belongs to
-party~2).  When $\Delta_0(\eta)<0$, party~1's types in
-$(\underline\theta,x_{0,\eta})$ concede at zero, where
-$L_F(x_{0,\eta})-L_F(\underline\theta^+)=-J_\eta(x_{0,\eta})=O(|\eta|)$ gives
-$x_{0,\eta}\downarrow\underline\theta$ as $\eta\to0$.  Specifically:
-\begin{itemize}
-\item If $\underline\theta=0$, then
-$L_F(x_{0,\eta})-L_F(0^+)\geq F(x_{0,\eta})/x_{0,\eta}$, so the atom mass
-$F(x_{0,\eta})\leq x_{0,\eta}|J_\eta(x_{0,\eta})|=o(|\eta|)$ and
-$\beta_F(x_{0,\eta})=o(|\eta|)$ are negligible to first order.
-\item If $\underline\theta>0$, then $tS(t)=\underline\theta+o(1)$ near
-$\underline\theta$, so $L_F(x)-L_F(\underline\theta^+)=[F(x)/\underline\theta](1+o(1))$
-and $J_\eta(x_{0,\eta})=\Delta_0(\eta)+o(|\eta|)$, giving a first-order atom
-$F(x_{0,\eta})=\underline\theta|\Delta_0(\eta)|+o(|\eta|)$ and cutoff exposure
-$\beta_F(x_{0,\eta})=\underline\theta^2|\Delta_0(\eta)|+o(|\eta|)$.
-\end{itemize}
-
-
-Split $I(\eta)-I(0)$ at $x_{0,\eta}$:
-\begin{align*}
-I(\eta)-I(0)
-=&-\int_{\underline\theta}^{x_{0,\eta}}w_F(x)f(x)e^{-\beta_F(x)}\,dx\\
-&+\int_{x_{0,\eta}}^{\bar\theta}
-\Bigl[w_F(y_\eta(x))f_\eta(x)e^{-b_\eta(x)}-w_F(x)f(x)e^{-\beta_F(x)}\Bigr]dx.
-\end{align*}
-The first integral is the disaster risk that party~1's newly immediate
-concessions remove.  In the second, the moving cutoff also shifts every later
-exposure by $-\beta_F(x_{0,\eta})$, because exposure now starts to accumulate
-from $x_{0,\eta}$.  Lemma~\ref{O-lem:local-domination} in the Online Appendix
-shows that the remaining change in the second integral is differentiable at
-$\eta=0$, with derivative $L_0$ computed in Step~3, and that the remainders are
-$o(|\eta|)$ uniformly over the support.  Hence:
-\begin{itemize}
-\item When $\underline\theta=0$, $I$ is two-sided differentiable at zero with
-$I'(0)=L_0$.
-\item When $\underline\theta>0$, for each fixed sign of $\eta$, the lower-cutoff
-integral contributes $-\underline\theta^2\max\{-\Delta_0(\eta),0\}+o(|\eta|)$
-and the $-\beta_F(x_{0,\eta})$ shift in $b_\eta-\beta_F$ contributes
-$+(1-q[F])\underline\theta^2\max\{-\Delta_0(\eta),0\}+o(|\eta|)$, giving
-\begin{equation}\label{os-kink-expansion}
-I(\eta)-I(0)
-=\eta L_0-\underline\theta^2 q[F]\max\{-\eta S_0,0\}+o(|\eta|).
-\end{equation}
-\end{itemize}
-
-\medskip\noindent
-\textbf{3. Evaluating and signing the first variation.}
-Abbreviate, on $(\underline\theta,\bar\theta)$,
-\[
-\begin{aligned}
-d(x)&=\frac{D(x)}{S(x)},&
-H_D(x)&=\int_x^{\bar\theta}\frac{d(t)}{t^2}\,dt,\\
-B_D(x)&=\int_{\underline\theta}^x tH_D(t)\,dt,&
-\Theta_F(x)&=\int_x^{\bar\theta}e^{-\beta_F(t)}S(t)f(t)\,dt,
-\end{aligned}
-\]
-so $\Theta_F(\underline\theta)=q[F]/2$.  At $\eta=0$,
-$\dot J_0(x)=d(x)/x-H_D(x)$, and integrating $\dot a_0=d'$ by parts gives
-$\dot b_0(x):=\int_{\underline\theta}^x[t\dot J_0(t)+td'(t)]\,dt=xd(x)-B_D(x)$
-(since $\underline\theta d(\underline\theta)=0$).  The interior first variation
-is therefore
-\[
-L_0=\int_{\underline\theta}^{\bar\theta}e^{-\beta_F(x)}\bigl[xS(x)\delta(x)
-+xS(x)(S(x)-xf(x))\dot J_0(x)-xS(x)f(x)\dot b_0(x)\bigr]dx.
-\]
-Integrating the $\delta=D'$ term by parts (boundary terms vanish because
-$D(\underline\theta)=0$ and $xD(x)\to0$ as $x\uparrow\bar\theta$) cancels every
-term containing $d(x)$ pointwise, leaving only the nonlocal matching shifts
-$H_D$ and $B_D$:
-\[
-L_0=\int_{\underline\theta}^{\bar\theta}e^{-\beta_F(x)}
-\left[-xS(x)(S(x)-xf(x))H_D(x)+xS(x)f(x)B_D(x)\right]dx.
-\]
-Since $(S^2e^{-\beta_F})'=-(2+x)Sfe^{-\beta_F}$ and
-$S(x)^2e^{-\beta_F(x)}\to0$ as $x\uparrow\bar\theta$, we have
-$\int_x^{\bar\theta}tS(t)f(t)e^{-\beta_F(t)}\,dt=S(x)^2e^{-\beta_F(x)}-2\Theta_F(x)$.
-Exchanging integration order in the $B_D$ term collapses the integrand to an
-exact derivative:
-\begin{align*}
-L_0&=\int_{\underline\theta}^{\bar\theta}xH_D(x)
-\left[xS(x)f(x)e^{-\beta_F(x)}-2\Theta_F(x)\right]dx\\
-&=-\int_{\underline\theta}^{\bar\theta}H_D(x)\bigl(x^2\Theta_F(x)\bigr)'\,dx.
-\end{align*}
-Since $H_D'(x)=-d(x)/x^2$ and $x^2|H_D(x)|\Theta_F(x)\leq Cx\Theta_F(x)\to0$ as
-$x\uparrow\bar\theta$ (while $x^2|H_D(x)|\to0$ as $x\downarrow0$ when
-$\underline\theta=0$), one more integration by parts gives
-\[
-L_0=-\mathbf 1_{\{\underline\theta>0\}}\frac{\underline\theta^2}{2}q[F]S_0
--\int_{\underline\theta}^{\bar\theta}\frac{D(x)\Theta_F(x)}{S(x)}\,dx.
-\]
-Substituting $L_0$ into \eqref{os-kink-expansion} and using
-$\eta S_0+2\max\{-\eta S_0,0\}=|\eta S_0|$ yields, for all $\underline\theta\geq0$,
+Because $|D|\leq K\min\{F,S\}$, the survival functions satisfy
+$S_\eta=S-\eta D\asymp S$ uniformly on $(\underline\theta,\bar\theta)$ for
+$|\eta|<1/(2K)$, so \eqref{eq:tail} holds and the selected equilibrium at
+$(F_\eta,F)$ exists.  Lemma~\ref{O-lem:local-domination} in Online
+Appendix~\ref{O-app:ob} derives the type-matching perturbation from
+\eqref{limit-matching-eq}, tracks the mass of immediate concessions and the
+exposure at the lower cutoff, and derives the first variation of
+\eqref{disaster-eq}, including the moving-boundary term.  Integrating by parts
+gives
 \begin{equation}\label{first-variation-final}
 q(\eta)-q(0)
 =\eta\int_{\underline\theta}^{\bar\theta}\frac{D(x)\Theta_F(x)}{S(x)}\,dx
 +\mathbf 1_{\{\underline\theta>0\}}\frac{\underline\theta^2}{2}q[F]|S_0|\,|\eta|
-+o(|\eta|).
++o(|\eta|),
 \end{equation}
-The expansion has the form
-\[
-q(\eta)-q(0)=\eta A+B|\eta|+o(|\eta|),
-\]
-where
-\[
-A=\int_{\underline\theta}^{\bar\theta}\frac{D(x)\Theta_F(x)}{S(x)}\,dx,
-\qquad
-B=\mathbf 1_{\{\underline\theta>0\}}\frac{\underline\theta^2}{2}q[F]|S_0|\geq0.
-\]
-The term $B|\eta|$ comes from the moving concession boundary at the bottom of
-the support, and it appears with the absolute value of $\eta$: when
-$\underline\theta>0$ and $\eta S_0\neq0$, whichever party falls behind at
-$\underline\theta$---party~1 when $\eta S_0<0$ (via
-$x_{0,\eta}>\underline\theta$) or party~2 when $\eta S_0>0$ (via
-$y_\eta(\underline\theta^+)>\underline\theta$ inside $L_0$)---acquires an
-$O(|\eta|)$ immediate-concession atom at exposure zero, and these immediate
-concessions add $B|\eta|$ to peace for either sign of $\eta$.  The term $\eta A$
-is the interior effect of separating party~1's types.  It remains to show that
-$A>0$.
+where $S_0=-\int_{\underline\theta}^{\bar\theta}D(t)/[t^2S(t)]\,dt$ is finite
+for $\underline\theta>0$.  When $\underline\theta=0$, the entire boundary
+term is defined to be zero without evaluating this integral.
 
-The weight $\Theta_F(x)/S(x)$ is the type-coordinate counterpart of the weight
-$A(F(x))$ in the proof of Lemma~\ref{lem:integrated-quantile} with
-$\Phi(z)=e^{-z}$, and it decreases for the same reason.  Because $e^{-\beta_F(t)}\leq e^{-\beta_F(x)}$ for
-$t\geq x$, we have $\Theta_F(x)\leq e^{-\beta_F(x)}\int_x^{\bar\theta}S(t)f(t)\,dt
-=\frac12S(x)^2e^{-\beta_F(x)}$, so
+Equation \eqref{first-variation-final} has the form
+$q(\eta)-q(0)=\eta A+B|\eta|+o(|\eta|)$ with $B\geq0$.  The non-smooth term
+$B|\eta|$ arises when $\underline\theta>0$ and $\eta S_0\neq0$: whichever party
+falls behind at the lower endpoint acquires an $O(|\eta|)$ atom of immediate
+concessions at exposure zero, which raises peace for either sign of $\eta$.
+The linear term $\eta A$ captures interior separation of party~1's types, and
+$\Theta_F(x)/S(x)$ is the type-coordinate counterpart of the decreasing rank
+weight $A(v)$ in Lemma~\ref{lem:integrated-quantile}.  Indeed, since
+$e^{-\beta_F(t)}\leq e^{-\beta_F(x)}$ for $t\geq x$, we have
+$\Theta_F(x)\leq\frac12S(x)^2e^{-\beta_F(x)}$ and therefore
 \[
 -\left(\frac{\Theta_F(x)}{S(x)}\right)'
 =\frac{f(x)}{S(x)^2}\bigl[S(x)^2e^{-\beta_F(x)}-\Theta_F(x)\bigr]
 \geq\frac12f(x)e^{-\beta_F(x)}>0.
 \]
-Since $D=M'$, $M(\underline\theta)=\lim_{x\uparrow\bar\theta}M(x)=0$, and
-$0\leq\Theta_F/S\leq1/2$, integrating by parts gives
-\begin{align*}
-q'_+(0)&\geq\int_{\underline\theta}^{\bar\theta}\frac{D(x)\Theta_F(x)}{S(x)}\,dx
-=\int_{\underline\theta}^{\bar\theta}M(x)
-\left[-\left(\frac{\Theta_F(x)}{S(x)}\right)'\right]dx\\
-&\geq\frac12\int_{\underline\theta}^{\bar\theta}M(x)f(x)e^{-\beta_F(x)}\,dx>0
-\end{align*}
-because $M\geq0$ and $M\not\equiv0$; the first inequality uses $B\geq0$.  This
-proves $q'_+(0)\geq A>0$ and part~(i)
-(with two-sided differentiability $q'(0)=q'_+(0)>0$ when $\underline\theta=0$).
+Since $D=M'$, $M(\underline\theta)=\lim_{x\uparrow\bar\theta}M(x)=0$,
+$0\leq\Theta_F/S\leq1/2$, and $B\geq0$, integrating by parts yields
+\[
+q'_+(0)\geq A=\int_{\underline\theta}^{\bar\theta}M(x)
+\left[-\left(\frac{\Theta_F(x)}{S(x)}\right)'\right]dx
+\geq\frac12\int_{\underline\theta}^{\bar\theta}M(x)f(x)e^{-\beta_F(x)}\,dx>0
+\]
+because $M\geq0$ and $M\not\equiv0$ (with $q'(0)=q'_+(0)>0$ when
+$\underline\theta=0$).
+
+For a limiting ratio $r$, the matching constant changes by
+$a=(\log r)/\bar\theta$ by \eqref{O-rate-shift}, hence is unchanged if
+$\bar\theta=\infty$.  For bounded support,
+\eqref{O-aligned-shift} in Online Appendix~\ref{O-app:ob} shows that as $\eta\downarrow0$ and $a\to0$,
+$q^{(r)}[F_\eta,F]=q(E_h)+\eta A+o(\eta)$ for some $h\to0$, where $E_h$
+is an equilibrium at $(F,F)$.  Proposition~\ref{prop:symmetric-minimum}
+gives $q(E_h)\geq q[F]$ for small $h$, so the claim follows from $A>0$.
 \end{proof}
 
-\emph{Reversal away from symmetry.}  Part~(ii) uses a regular path of one-sided
-improvements.  Both parties' benefits are uniform on $[0,1]$.  Party~2 learns
-its benefit exactly, so that $F_2(y)=y$, while party~1's posterior values
-follow
+\emph{Reversal away from symmetry.}  For part~(ii), let both parties' benefits
+be uniform on $[0,1]$, let party~2 know its benefit ($F_2(y)=y$), and let
+party~1's posterior values follow
 \begin{equation}\label{onesided-family}
 F_t(x)=(1-t)x+t\frac{x^{20}}{x^{20}+(1-x)^{20}},
 \qquad x\in[0,1],\quad 0\leq t\leq1,
 \end{equation}
-and we write $q_t:=q[F_t,F_2]$.  The distribution $F_t$ is induced by a signal
-that reveals party~1's benefit with probability $1-t$ and otherwise reveals
-only a coarse signal inducing $H_{20}(x)=x^{20}/[x^{20}+(1-x)^{20}]$, party~1
-knowing which occurred.  For $t'<t$, the signal with parameter $t$ is obtained
-from the signal with parameter $t'$ by replacing, with probability
-$(t-t')/(1-t')$, a revealed benefit with the coarse signal it would generate;
-lowering $t$ is therefore a Blackwell improvement, and $t=0$ is symmetric full
-information.  To prove part~(ii), we first show that $q_1>0.94>4e-10=q_0$ and
-then locate an interior point $t_*\in(0,1)$ at which arbitrarily small
-improvements lower peace.  Online Appendix~\ref{O-app:numerics} plots $q_t$
-along the whole path.
+with $q_t:=q[F_t,F_2]$.  For $t'<t$, replacing a revealed benefit with
+probability $(t-t')/(1-t')$ by the coarse signal inducing
+$H_{20}(x)=x^{20}/[x^{20}+(1-x)^{20}]$ garbles the $t'$-signal into the
+$t$-signal, so lowering $t$ is a Blackwell improvement and $t=0$ is symmetric
+full private revelation ($q_0=4e-10$).
 
 \begin{proof}{of part (ii) of Theorem}{\ref{onesided}}
-We first show that concentrating party~1's posterior values around $1/2$ makes
-its upper tail much thinner than party~2's uniform upper tail, which drives the
-matching constant $\kappa$ strongly negative, so that party~1 concedes almost
-immediately against most opponents and $q_1>0.94>q_0$.  We then establish
-differentiability of $t\mapsto q_t$ along \eqref{onesided-family} and apply the
-mean value theorem.
-
-\medskip\noindent
-\textbf{1. Global reversal at the strongly garbled endpoint.}  Keep party~2
-uniform on $[0,1]$ and, for an integer $n>1$, consider the distribution on
-$[0,1]$ with quantile and distribution functions
-\[
-Q_n(u)=\frac{u^{1/n}}{u^{1/n}+(1-u)^{1/n}},
-\qquad
-H_n(x)=\frac{x^n}{x^n+(1-x)^n}.
-\]
-The symmetry $Q_n(1-u)=1-Q_n(u)$ gives mean $1/2$, while $Q_n(u)>u$ below $1/2$
-and $Q_n(u)<u$ above $1/2$.  Thus $H_n$ is a mean-preserving contraction of the
-uniform distribution, so by the martingale characterization of posterior means
-party~1 can first observe a signal inducing $H_n$ and then learn its uniform
-benefit fully; the coarse signal is a garbling of full information.
-
-Write $\tilde q_n:=q[H_n,F_2]$, and let
-$\Lambda_{Q_n}(u)=\int_{1/2}^uds/[Q_n(s)(1-s)]$ as in \eqref{matching-index}.
-Since $Q_n(s)^{-1}=1+((1-s)/s)^{1/n}$, we have
-\[
-\left|\frac1s-\frac1{Q_n(s)}\right|\frac1{1-s}
-\leq\frac1s+\frac{(1-s)^{1/n-1}}{s^{1/n}},
-\]
-which is integrable on $[1/2,1]$ because $1/n-1>-1$.  Hence
-\eqref{kappa-condition} holds even though $H_n'$ vanishes at $0$ and $1$.  By
-Lemma~\ref{limit-matching}(a), with $Q_1=Q_n$ and $Q_2(v)=v$, the selected
-rank-matching function solves
-$\log[v_n(u)/(1-v_n(u))]=\Lambda_{Q_n}(u)+\kappa_n$, where substituting
-$r=((1-s)/s)^{1/n}$ gives
+Replace $20$ in \eqref{onesided-family} by any integer $n>1$.
+The coarse distribution $H_n(x)=x^n/[x^n+(1-x)^n]$ has quantile
+$Q_{H_n}(u)=u^{1/n}/[u^{1/n}+(1-u)^{1/n}]$, mean $1/2$, and is a
+mean-preserving contraction of the uniform distribution.  Write
+$\pi_{n,r}(t)=q^{(r)}[F_t,F_2]$.  By Lemma~\ref{O-lem:path-differentiability}
+and \eqref{O-rate-shift}, the matching at $t=1$ satisfies
+$\log[v_n(u)/(1-v_n(u))]=\Lambda_{Q_{H_n}}(u)+\kappa_n+\log r$.
+Substituting $z=((1-s)/s)^{1/n}$ gives
 \[
 \kappa_n
-=\int_{1/2}^1\left[\frac1s-\frac1{Q_n(s)}\right]\frac{ds}{1-s}
-=\log2-n\int_0^1\frac{dr}{1+r^n}
+=\int_{1/2}^1\left[\frac1s-\frac1{Q_{H_n}(s)}\right]\frac{ds}{1-s}
+=\log2-n\int_0^1\frac{dz}{1+z^n}
 \leq\log2-\frac n2.
 \]
-Hence
-\[
-v_n(u)=\frac{\exp[\Lambda_{Q_n}(u)+\kappa_n]}{1+\exp[\Lambda_{Q_n}(u)+\kappa_n]}.
-\]
-Because $\Lambda_{Q_n}(0^+)$ is finite for $n>1$, $v_n(0^+)>0$: party~2 has a
-small mass of immediate concessions below rank $v_n(0^+)$, which the formula
-below accounts for.  For $u\leq1/2$, $\Lambda_{Q_n}(u)\leq0$; for
-$u\in[1/2,4/5]$, $Q_n(u)\geq1/2$ implies $\Lambda_{Q_n}(u)\leq2\log(5/2)$.
-Therefore, for all $u\leq4/5$,
-\[
-v_n(u)\leq e^{\Lambda_{Q_n}(u)+\kappa_n}\leq\frac{25}{2}e^{-n/2}.
-\]
-With $\mathcal Z_n(u)=\int_0^uv_n(s)/(1-s)\,ds$, Lemma~\ref{disaster-formula}
-gives $1-\tilde q_n=\int_0^1e^{-\mathcal Z_n(u)}v_n(u)[1-v_n(u)]\,du$.  Using
-$e^{-\mathcal Z_n}\leq1$, the bound above on $[0,4/5]$, and $v_n(1-v_n)\leq1/4$
-on $[4/5,1]$ yields $1-\tilde q_n\leq10e^{-n/2}+1/20$.  Setting $n=20$, so that
-$H_{20}=F_1$ in \eqref{onesided-family}, gives
-\[
-q_1=\tilde q_{20}\geq\frac{19}{20}-10e^{-10}>0.94>4e-10=q_0,
-\]
-since at $t=0$ both parties are uniform and
-$q_0=2\int_0^1e^u(1-u)^2\,du=4e-10<0.88$.
+Since $Q_{H_n}\geq1/2$ above the median, $\Lambda_{Q_{H_n}}(u)$ is bounded
+above uniformly in $n$ for each $u<1$.  Thus $v_n(u)\to0$ for fixed $r$.
+The integrand in \eqref{disaster-eq} is at most $v_n(1-v_n)\leq1/4$,
+so $\pi_{n,r}(1)\to1$.  In contrast, $\pi_{n,r}(0)$ is independent of $n$
+and strictly below one by \eqref{disaster-eq} at $E_{\log r}$ for two uniform
+distributions.  For the figure ($n=20$, $r=1$), $u\leq4/5$ gives
+$\Lambda_{Q_{H_n}}(u)\leq2\log(5/2)$ and $v_n(u)\leq(25/2)e^{-10}$.
+Splitting \eqref{disaster-eq} at $4/5$ gives
+$q_1\geq19/20-10e^{-10}>0.94>4e-10=q_0$.
 
-\medskip\noindent
-\textbf{2. Differentiability along the path and local reversal.}
-Lemma~\ref{O-lem:path-differentiability} in the Online Appendix shows that
-$t\mapsto q_t$ is continuous on $[0,1]$ and differentiable on $(0,1)$.
-
-Choosing $t_b\in(0,1)$ with $q_{t_b}>q_0$, the mean value theorem yields
-$t_*\in(0,t_b)$ with $dq_t/dt|_{t=t_*}>0$, so $q_{t_*-h}<q_{t_*}$ for all
-sufficiently small $h>0$.  To match the statement of the theorem, set
-$F_1=F_{t_*}$ and $F_1^h=F_{t_*-h}$.  Lowering $t$ is a Blackwell improvement,
-and $F_1\neq F_2$ because $t_*>0$.  The densities satisfy
-$|f_1^h-f_1|=h|H_{20}'-1|\leq Chf_1$ with $C=(1+\sup H_{20}')/(1-t_*)$, because
-$f_1\geq1-t_*$.  Finally, for $t<1$ both parties' densities have positive
-finite limits at the common upper endpoint $1$, so the selected equilibria
-exist by Lemma~\ref{limit-matching}(a).  This proves part~(ii).
+Choose $n$ with $\pi_{n,r}(1)>\pi_{n,r}(0)$.  Lemma~\ref{O-lem:path-differentiability}
+and the mean value theorem give $t_*\in(0,1)$ with $\pi_{n,r}'(t_*)>0$.
+Thus $\pi_{n,r}(t_*-h)<\pi_{n,r}(t_*)$ for all small $h>0$.
+Taking $F_1=F_{t_*}\neq F_2$ and $F_1^h=F_{t_*-h}$ gives a Blackwell
+improvement with $|f_1^h-f_1|=h|H_n'-1|\leq Chf_1$ since $f_1\geq1-t_*>0$.
 \end{proof}
 \section{Welfare, stakes, and no information}\label{app:examples}
-
-This appendix proves Propositions~\ref{prop:asym-welfare} and~\ref{FOD} and
-verifies the no-information benchmark of Section~\ref{sec:bounds}.
 
 \begin{proof}{of Proposition}{\ref{prop:asym-welfare}}
 We choose a right-skewed baseline $F_0=\mathrm{Beta}(1/4,2)$, concentrated near
@@ -2258,15 +1759,16 @@ sorting.
 
 Let $F_0=\mathrm{Beta}(1/4,2)$ on $[0,1]$, with density
 $f_0(x)=\frac{5}{16}x^{-3/4}(1-x)$ and distribution function
-$F_0(x)=\frac54x^{1/4}-\frac14x^{5/4}$.  Proposition~\ref{O-prop:sufficient} in the Online
-Appendix shows that $F_0$ satisfies Assumptions~\ref{ass:regularity}(a)
-and~\ref{ass:shape}.
-Its mean is $\mu=1/9$, and $E[\min\{X_1,X_2\}]=\int_0^1[1-F_0(x)]^2\,dx=2/63$
-for independent $X_1,X_2\sim F_0$.  In the symmetric equilibrium at
-$(F_0,F_0)$, write $m=\min\{X_1,X_2\}$, $M=\max\{X_1,X_2\}$, and $Z=Z_{F_0}$.
-The expected-dissipation identity gives $2E[Z]=E[m]=2/63$, while aggregate
-welfare is $W_0=2\overline U[F_0]=E[(2+M)e^{-Z}]$ by \eqref{aggregate-welfare}.
-Since $M\leq1$ and $e^{-Z}\geq1-Z$, we have $(2+M)e^{-Z}\geq2+M-3Z$, and
+$F_0(x)=\frac54x^{1/4}-\frac14x^{5/4}$.  Proposition~\ref{O-prop:sufficient} in
+Online Appendix~\ref{O-app:baseline} shows that $F_0$ satisfies
+Assumptions~\ref{ass:regularity}(a) and~\ref{ass:shape}.  Its mean is
+$\mu=1/9$, and $E[\min\{X_1,X_2\}]=\int_0^1[1-F_0(x)]^2\,dx=2/63$ for
+independent $X_1,X_2\sim F_0$.  In the symmetric equilibrium at $(F_0,F_0)$,
+write $m=\min\{X_1,X_2\}$, $M=\max\{X_1,X_2\}$, and $Z=Z_{F_0}$.  The
+expected-dissipation identity (Online Appendix~\ref{O-app:exposure}) gives
+$2E[Z]=E[m]=2/63$, while aggregate welfare is
+$W_0=2\overline U[F_0]=E[(2+M)e^{-Z}]$ by \eqref{aggregate-welfare}.  Since
+$M\leq1$ and $e^{-Z}\geq1-Z$, we have $(2+M)e^{-Z}\geq2+M-3Z$, and
 $E[M]=2\mu-E[m]=12/63$, so
 \[
 W_0\geq2+\frac{12}{63}-\frac{3}{63}=\frac{15}{7},
@@ -2276,91 +1778,52 @@ W_0\geq2+\frac{12}{63}-\frac{3}{63}=\frac{15}{7},
 Now let each party's benefit be $\widetilde\theta_i=X_iY_i$, with $X_i\sim F_0$
 and $Y_i$ uniform on $[1-d,1+d]$ for some $0<d<1$, all independent.  Initially
 each party observes $X_i$, so its posterior value is
-$E[X_iY_i\mid X_i]=X_i\sim F_0$.  When party~1 also observes $Y_1$ while
-party~2 learns nothing more, party~1's posterior distribution $F_1$ is a
+$E[X_iY_i\mid X_i]=X_i\sim F_0$.  If party~1 also observes $Y_1$ and party~2
+still observes only $X_2$, party~1's posterior distribution $F_1$ is a
 nontrivial mean-preserving spread of $F_0$ with a continuous positive density
 on $(0,1+d)$ and upper endpoint $\bar\theta_1=1+d>1=\bar\theta_0$.  By
-Lemma~\ref{limit-matching}(b), the matching constant tends to $+\infty$, so
-along every sequence $c_n\uparrow1$ party~2's planned exposure tends to zero at
-every rank and $q_{c_n}[F_1,F_0]\to1$.  The selected equilibrium at $(F_1,F_0)$
-therefore exists for every escalation technology, has $q[F_1,F_0]=1>q[F_0]$,
-and has party~2 conceding at exposure zero with probability one.  Party~2's utility is
+Lemma~\ref{O-limit-matching}(b) in Online Appendix~\ref{O-app:oa}, party~2
+concedes immediately in the selected equilibrium, and
+$q[F_1,F_0]=1>q[F_0]$ for every escalation technology.  Party~2's utility is
 therefore $1<\overline U[F_0]$, party~1's utility is $1+\mu=10/9$, and aggregate
-welfare is $W_1=2+\mu=19/9<15/7\leq W_0$, a fall of at least $2/63$.
+welfare is $W_1=2+\mu=19/9<15/7\leq W_0$.
 \end{proof}
 
 \begin{proof}{of Proposition}{\ref{FOD}}
 \emph{(i)} If $F^1$ first-order stochastically dominates $F^0$, then the
 corresponding quantile functions satisfy $Q^1(u)\geq Q^0(u)$ for all
-$u\in[0,1]$.  The exponential in \eqref{peace1} is therefore weakly lower under
-$F^1$ at every rank $u$.  If $F^1\neq F^0$, the dominance is strict on a set of
-positive measure, and so is the inequality.
+$u\in(0,1)$.  The exponential in \eqref{peace1} is therefore weakly lower under
+$F^1$ at every rank $u$, and strictly lower on a set of positive measure if
+$F^1\neq F^0$.
 
-\emph{(ii)} We use the quantile representations \eqref{peace1} and
-\eqref{utility-quantile}, neither of which involves $G$.
-
-For $F^0(x)=x$, the
-quantile function is $Q^0(u)=u$, so
-\[
-\sigma_{Q^0}(u)=e^u(1-u),
-\qquad
-N_{Q^0}(u)=\frac{1-u^2}{2},
-\]
-and \eqref{peace1} and \eqref{utility-quantile} give
-\[
-q[F^0]=4e-10\approx0.873127,
-\qquad
-\overline U[F^0]=3e-7\approx1.154845.
-\]
-For $F^1(x)=x^2$, the quantile function is $Q^1(u)=\sqrt u$, and direct
-integration gives
-\[
-\sigma_{Q^1}(u)=e^{2\sqrt u}\frac{1-\sqrt u}{1+\sqrt u},
-\qquad
-N_{Q^1}(u)=\frac23\bigl(1-u^{3/2}\bigr).
-\]
-Substituting $s=\sqrt u$ ($du=2s\,ds$) in \eqref{peace1} and
-\eqref{utility-quantile} yields $q[F^1]=(9-e^2)/2\approx0.805472$ and
+\emph{(ii)} For $F^0(x)=x$ ($Q^0(u)=u$), we have $\sigma_{Q^0}(u)=e^u(1-u)$ and
+$N_{Q^0}(u)=(1-u^2)/2$, so \eqref{peace1} and \eqref{utility-quantile} give
+$q[F^0]=4e-10\approx0.873127$ and $\overline U[F^0]=3e-7\approx1.154845$.  For
+$F^1(x)=x^2$ ($Q^1(u)=\sqrt u$), $\sigma_{Q^1}(u)=e^{2\sqrt u}(1-\sqrt u)/(1+\sqrt u)$
+and $N_{Q^1}(u)=\frac23(1-u^{3/2})$; substituting $s=\sqrt u$ ($du=2s\,ds$)
+gives $q[F^1]=(9-e^2)/2\approx0.805472<q[F^0]$ and
 \[
 \overline U[F^1]=\frac43\int_0^1\frac{s(1-s)^2(2+s)^2}{1+s}e^{2s}\,ds
 \approx1.119844.
 \]
-To see without numerical integration that $\overline U[F^1]<\overline U[F^0]$,
-note that $(1+s)(1-\frac89s+\frac49s^2)=1+\frac19s(2s-1)^2\geq1$ on $[0,1]$.
-Bounding $(1+s)^{-1}$ by $1-\frac89s+\frac49s^2$ and integrating by parts gives
+To see analytically that $\overline U[F^1]<\overline U[F^0]$, note that
+$(1+s)(1-\frac89s+\frac49s^2)=1+\frac19s(2s-1)^2\geq1$ on $[0,1]$; bounding
+$(1+s)^{-1}$ by $1-\frac89s+\frac49s^2$ and integrating by parts gives
 $\overline U[F^1]\leq\frac{230}{27}-e^2\approx1.1295<3e-7=\overline U[F^0]$.
-Thus both the probability of peace and each party's utility fall under this
-first-order stochastic increase, for every escalation technology.
 \end{proof}
-\emph{The no-information benchmark.}  We verify the two claims made in
-Section~\ref{sec:bounds}.  First, suppose both parties have the constant value
-$\mu>0$ and the opponent concedes at constant rate $h$ on the disaster-hazard
-clock, so that its concession exposure is exponentially distributed with rate
-$h$.  A party that plans to concede at exposure $b$ obtains
+
+\emph{The no-information benchmark.}  Suppose both parties have constant value
+$\mu>0$ and the opponent concedes at constant hazard rate $h$, so its
+concession exposure is exponential with rate $h$.  A party conceding at
+exposure $b$ obtains
 \[
 U(b)=\int_0^b(1+\mu)he^{-hz}e^{-z}\,dz+e^{-(1+h)b}
 =\frac{(1+\mu)h}{1+h}\bigl(1-e^{-(1+h)b}\bigr)+e^{-(1+h)b}.
 \]
-With $h=1/\mu$, the coefficient $(1+\mu)h/(1+h)$ equals one, so $U(b)=1$ for
-every $b\in[0,\infty]$.  Each party is therefore indifferent among all
-concession levels, and conceding at rate $1/\mu$ is a best response to the
-same behavior.  In this symmetric mixed-strategy equilibrium, concessions
-arrive at total rate $2/\mu$ and disaster at rate $1$, so the probability that
-a concession comes first is $(2/\mu)/(2/\mu+1)=2/(2+\mu)$, the value of
-\eqref{peace1} at the constant quantile function $Q\equiv\mu$.
-
-Second, let $F_n$ satisfy Assumption~\ref{ass:regularity}(a), with quantile
-functions $Q_n$ such that $\int_0^1|Q_n(u)-\mu|\,du\to0$.  For every
-$u\in[0,1)$,
-\[
-\left|\mathcal Z_{Q_n}(u)-\mu\log\frac{1}{1-u}\right|
-=\left|\int_0^u\frac{Q_n(v)-\mu}{1-v}\,dv\right|
-\leq\frac{1}{1-u}\int_0^1|Q_n(v)-\mu|\,dv\longrightarrow0.
-\]
-In the selected equilibrium for $F_n$, rank $u$ of either party concedes at
-exposure $\mathcal Z_{Q_n}(u)$, while a party that concedes at rate $1/\mu$ has
-conceded with probability $u$ by exposure $\mu\log[1/(1-u)]$.  The distribution
-of each party's concession exposure therefore converges to the exponential
-distribution with rate $1/\mu$, and bounded convergence in \eqref{peace1} gives
-$q[F_n]\to2\int_0^1(1-u)^{1+\mu}\,du=2/(2+\mu)$.
+At $h=1/\mu$, $(1+\mu)h/(1+h)=1$, so $U(b)=1$ for all $b\in[0,\infty]$ and
+conceding at rate $1/\mu$ is a symmetric mixed-strategy equilibrium.
+Concessions arrive at total rate $2/\mu$ against disaster rate $1$, giving
+peace probability $(2/\mu)/(2/\mu+1)=2/(2+\mu)$, the value of \eqref{peace1} at
+$Q\equiv\mu$; Online Appendix~\ref{O-app:oe} verifies that
+$q[F_n]\to2/(2+\mu)$ as regular distributions concentrate on $\mu$.
 \end{document}

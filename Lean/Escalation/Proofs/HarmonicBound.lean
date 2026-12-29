@@ -747,7 +747,7 @@ theorem isRankMatchedPair_clamped_of_Ioo {F₁ F₂ : RegularValueDist} {u₀ v�
   rw [hvc_eq u hu]
   exact hmatch u hu
 
-private def unitSqMeasure : Measure (ℝ × ℝ) :=
+def unitSqMeasure : Measure (ℝ × ℝ) :=
   (volume.restrict (Ioo (0 : ℝ) 1)).prod (volume.restrict (Ioo (0 : ℝ) 1))
 
 private instance : IsProbabilityMeasure (volume.restrict (Ioo (0 : ℝ) 1)) :=
@@ -859,7 +859,7 @@ nonnegative, `(0, 1)`-integrable effective quantile function `ν` such that
    `[u₀, 1]` bijectively onto `[w₀, 1]`,
 3. `(min (b₁ p.1) (b₂ p.2))` under `Unif(0, 1) × Unif(0, 1)` has the exact same distribution as
    `quantileExposure ν (min q.1 q.2)`. -/
-private theorem exists_harmonicQuantile_of_rankMatched
+theorem exists_harmonicQuantile_of_rankMatched
     {F₁ F₂ : RegularValueDist} {u₀ v₀ : ℝ} {v_k b₁ b₂ : ℝ → ℝ}
     (hm : IsRankMatchedPair F₁ F₂ u₀ v₀ v_k b₁ b₂) :
     ∃ ν : ℝ → ℝ,

@@ -13,8 +13,8 @@ import Mathlib.MeasureTheory.Integral.Prod
 
 Proves (for general supports $0 \le \underline\theta < \bar\theta \le \infty$ with finite mean and
 $0 < \bar T \le \infty$):
-* **Lemma 2 / Proposition 1(b)** (`propSelectedSymmetricEquilibrium`, `main.tex`, Section 3.1 &
-  Appendix A);
+* **Lemma OA.3 / Proposition 2(b)** (`propSelectedSymmetricEquilibrium`, `online.tex`, Online
+  Appendix OA, and `main.tex`, Section 3.1 and Appendix A).
 * **Observation 1** (`obsTechnologyNeutrality`, `main.tex`, Section 3.1);
 * Quantile coordinate representations for equilibrium peace (`peaceProb_eq_quantilePeaceProb`),
   ex-ante equilibrium utility (`exAnteUtility_eq_quantileUtility`, `main.tex`, Appendix A,
@@ -1289,8 +1289,8 @@ private theorem unperturbedInterimPayoff_of_tMax_le (G : EscalationTech) (F : Re
   refine setIntegral_congr_fun F.isOpen_interiorInterval.measurableSet fun y _ ↦ ?_
   simp [expNegBetaMulF, mul_assoc]
 
-/-- **Lemma 2 (core form)** (`\ref{FOC}`, Selected symmetric equilibrium; `main.tex`, Appendix A).
--/
+/-- **Lemma OA.3 (core form)** (`\ref{FOC}`, Selected symmetric equilibrium, `online.tex`,
+Online Appendix OA). -/
 theorem propSelectedSymmetricEquilibrium (F : RegularValueDist) (G : EscalationTech) :
     let τ := selectedPhysicalStrategy G F
     let σ := selectedExtendedStrategy G F

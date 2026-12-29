@@ -1448,7 +1448,7 @@ private theorem instantExitExtendedStrategy₁_pos (G : EscalationTech) {x : ℝ
     exact G.strictMonoOn_invHazardClock self_mem_Ici hlog_pos.le hlog_pos
   exact ENNReal.ofReal_pos.mpr hinv_pos
 
-/-- **Proposition 2** (`\ref{prop:asym-welfare}`, One-sided information can lower welfare;
+/-- **Proposition 3** (`\ref{prop:asym-welfare}`, One-sided information can lower welfare;
 `main.tex`, Section 4.1, proved in Appendix E). -/
 theorem propAsymWelfareCanFall_of_tailClassification
     (hProp4 : propSufficientShapeConditionsSpec) (hProp3 : propUpperTailSelectionSpec)
@@ -1492,7 +1492,7 @@ theorem propAsymWelfareCanFall_of_tailClassification
   obtain ⟨h_sel, h_br1, h_br2, h_any_sel, h_peace_exit, _⟩ := hbranch
   have h_peace_lt : peaceProb G F₀ < 1 := by
     have hsel_lt := (((hThm2 F₀ F₁ F₀ G hConv₀ isMeanPreservingSpread_spreadDist
-      (ConvexOrder.refl F₀.μ)).2 s₁₀ s₂₀ hs₀).2.2.2 σ₁_exit σ₂_exit h_sel).2.2
+      (ConvexOrder.refl F₀.μ)).2.2 s₁₀ s₂₀ hs₀).2.2.2 σ₁_exit σ₂_exit h_sel).2.2
       (Or.inl hne)
     rwa [h_peace_exit] at hsel_lt
   have h_tendsto_peace : ∀ (s₁ s₂ : ℝ → ℝ → ℝ≥0∞),

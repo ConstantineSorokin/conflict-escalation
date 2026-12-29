@@ -11,7 +11,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 /-!
 # Asymmetric Wild-Type-Perturbed Equilibrium: Existence, Uniqueness, and Matching
 
-Proves Appendix A **Lemma 1 (`\ref{wild-type-uniqueness}`)** (`main.tex`) in full Borel
+Proves **Lemma OA.2 (`\ref{wild-type-uniqueness}`)** (`online.tex`) in full Borel
 pure-strategy generality for arbitrary `F₁, F₂ : RegularValueDist`
 ($0 \le \underline\theta_i < \bar\theta_i \le \infty$), `G : EscalationTech`
 ($0 < \bar T \le \infty$), and $c \in (0, 1)$, exporting explicit canonical perturbed strategies
@@ -26,7 +26,7 @@ open MeasureTheory Set Filter
 open scoped ENNReal Topology
 
 /-- Lower limit $\Lambda_{Q,c}(0^+) \in [-\infty, 0]$ in `EReal` of the $c$-perturbed matching
-index (`main.tex`, Appendix A, Lemma 1). -/
+index (`online.tex`, Lemma OA.2). -/
 def lowerPerturbedMatchingLimit (Q : ℝ → ℝ) (c : ℝ) : EReal :=
   -((∫⁻ s in Ioo (0 : ℝ) (1 / 2), ENNReal.ofReal (1 / (Q s * (1 - c * s)))) : EReal)
 
@@ -42,7 +42,7 @@ def perturbedLowestRank₂ (Q₁ Q₂ : ℝ → ℝ) (c : ℝ) : ℝ :=
   perturbedLowestRank₁ Q₂ Q₁ c
 
 /-- Explicit $c$-perturbed rank-matching bijection $v_c : [u_{0,c}, 1] \to [v_{0,c}, 1]$
-(`main.tex`, Appendix A, eq. `\eqref{wild-type-matching}`). -/
+(`online.tex`, Online Appendix OA, eq. `\eqref{wild-type-matching}`). -/
 def perturbedRankMatch (Q₁ Q₂ : ℝ → ℝ) (c u : ℝ) : ℝ :=
   if u ≤ perturbedLowestRank₁ Q₁ Q₂ c then perturbedLowestRank₂ Q₁ Q₂ c
   else if 1 ≤ u then 1
@@ -52,14 +52,13 @@ def perturbedRankMatch (Q₁ Q₂ : ℝ → ℝ) (c u : ℝ) : ℝ :=
 
 /-- Party 1's $c$-perturbed planned exposure in rank coordinates:
 $b_{1,c}(u) = \int_{u_{0,c}}^u \frac{c\,Q_2(v_c(s))}{1 - c s}\,ds$ for $u > u_{0,c}$, and $0$ for
-$u \le u_{0,c}$ (`main.tex`, Appendix A, Lemma 1). -/
+$u \le u_{0,c}$ (`online.tex`, Lemma OA.2). -/
 def asymPerturbedExposure₁ (Q₁ Q₂ : ℝ → ℝ) (c u : ℝ) : ℝ :=
   if u ≤ perturbedLowestRank₁ Q₁ Q₂ c then 0
   else ∫ s in perturbedLowestRank₁ Q₁ Q₂ c..u,
     c * Q₂ (perturbedRankMatch Q₁ Q₂ c s) / (1 - c * s)
 
-/-- Party 2's $c$-perturbed planned exposure in rank coordinates (`main.tex`, Appendix A,
-Lemma 1). -/
+/-- Party 2's $c$-perturbed planned exposure in rank coordinates (`online.tex`, Lemma OA.2). -/
 def asymPerturbedExposure₂ (Q₁ Q₂ : ℝ → ℝ) (c v : ℝ) : ℝ :=
   asymPerturbedExposure₁ Q₂ Q₁ c v
 
@@ -3799,8 +3798,8 @@ theorem asymPerturbedEquilibrium_canonical_props
     hmatch_iff, hfoc_b₁, hfoc_b₂,
     symmetric_clause_props F₁ F₂ G hc⟩
 
-/-- **Lemma 1** (`\ref{wild-type-uniqueness}`, Perturbed equilibrium and rank matching; `main.tex`,
-Appendix A). -/
+/-- **Lemma OA.2** (`\ref{wild-type-uniqueness}`, Characterization of the perturbed equilibrium,
+`online.tex`, Online Appendix OA). -/
 theorem lemmaWildTypeUniqueness (F₁ F₂ : RegularValueDist) (G : EscalationTech) (c : ℝ)
     (hc : c ∈ Ioo (0 : ℝ) 1) :
     let Q₁ := F₁.quantileFn

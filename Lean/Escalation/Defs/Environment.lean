@@ -105,11 +105,11 @@ def interiorInterval (F : RegularValueDist) : Set ℝ :=
 def cdfFn (F : RegularValueDist) (x : ℝ) : ℝ :=
   cdf F.μ x
 
-/-- Survival function $S_F(x) = 1 - F(x)$ (`main.tex`, Section 2.1). -/
+/-- Survival function $S_F(x) = 1 - F(x)$ (`main.tex`, Section 3.1). -/
 def survivalFn (F : RegularValueDist) (x : ℝ) : ℝ :=
   survival F.μ x
 
-/-- Hazard rate $\lambda_F(x) = f(x) / S_F(x)$ (`main.tex`, Section 2.1). -/
+/-- Hazard rate $\lambda_F(x) = f(x) / S_F(x)$ (`main.tex`, Section 3.1). -/
 def hazardRate (F : RegularValueDist) (x : ℝ) : ℝ :=
   F.f x / F.survivalFn x
 
@@ -163,7 +163,7 @@ def halfOpenSupport (G : EscalationTech) : Set ℝ :=
 def cdfFn (G : EscalationTech) (t : ℝ) : ℝ :=
   cdf G.μ t
 
-/-- Disaster-survival probability $S_G(t) = 1 - G(t)$ (`main.tex`, Section 2.1). -/
+/-- Disaster-survival probability $S_G(t) = 1 - G(t)$ (`main.tex`, Section 3.1). -/
 def survivalFn (G : EscalationTech) (t : ℝ) : ℝ :=
   survival G.μ t
 
@@ -172,11 +172,11 @@ conceding; note `survivalFn a.toReal = 0` automatically when `G.tMax ≤ a < ⊤
 def extSurvivalFn (G : EscalationTech) (a : ℝ≥0∞) : ℝ :=
   if a = ⊤ then 0 else G.survivalFn a.toReal
 
-/-- Disaster hazard rate $\lambda_G(t) = g(t) / S_G(t)$ (`main.tex`, Section 2.1). -/
+/-- Disaster hazard rate $\lambda_G(t) = g(t) / S_G(t)$ (`main.tex`, Section 3.1). -/
 def hazardRate (G : EscalationTech) (t : ℝ) : ℝ :=
   G.g t / G.survivalFn t
 
-/-- **Disaster-hazard clock** $H(t) = -\log S_G(t)$ (`main.tex`, Section 2.1,
+/-- **Disaster-hazard clock** $H(t) = -\log S_G(t)$ (`main.tex`, Section 3.1,
 eq. `\eqref{hazard-clock}`). -/
 def hazardClock (G : EscalationTech) (t : ℝ) : ℝ :=
   -Real.log (G.survivalFn t)

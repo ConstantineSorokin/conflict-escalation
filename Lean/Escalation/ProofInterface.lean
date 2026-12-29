@@ -10,37 +10,43 @@ import Escalation.Proofs.AsymPerturbedUniqueness
 import Escalation.Proofs.AsymWelfare
 import Escalation.Proofs.GlobalPeace
 import Escalation.Proofs.LocalOnesided
+import Escalation.Proofs.LocalOnesidedTwoRate
 import Escalation.Proofs.NonVacuity
 import Escalation.Proofs.OnesidedReversal
 import Escalation.Proofs.PaperBridges
 import Escalation.Proofs.Stakes
 import Escalation.Proofs.SufficientConditions
 import Escalation.Proofs.SymmetricEquilibrium
+import Escalation.Proofs.SymmetricMinimum
 import Escalation.Proofs.SymmetricPeace
 import Escalation.Proofs.SymmetricWelfare
+import Escalation.Proofs.TwoRateWildTypes
 
 /-!
-# Certified Proof Interface — December 5, 2026 Manuscript & Online Appendix
+# Certified Proof Interface — December 29, 2026 Manuscript & Online Appendix
 
-Connects every specification in `Escalation.PaperInterface` to its verified proof in exact
-manuscript and online-appendix order (`main.tex` Sections 2–4 & Appendices A–E; `online.tex`
-Online Appendices OA–OE):
+Connects every specification in `Escalation.PaperInterface` to its verified proof (31 exported
+specifications). The references below follow the numbering in `main.tex` and `online.tex`.
 * **Section 2.2 definitional bridges:** `certified_symmetricPeaceIsLimit`,
   `certified_nontrivialComparisonIffNe`.
-* **Section 2.3 main theorems:** `certified_thmInformationPeaceAndWelfare` (Theorem 1),
-  `certified_thmGlobalPeace` (Theorem 2), `certified_thmLocalOnesidedAndReversal` (Theorem 3).
-* **Section 3.1 equilibrium & selection:** `certified_propEquilibriumAndSelection` (Proposition 1),
+* **Section 2.3 main theorems & Proposition 1:** `certified_thmInformationPeaceAndWelfare`
+  (Theorem 1), `certified_thmGlobalPeace` (Theorem 2, unequal wild-type probabilities),
+  `certified_propSymmetricMinimum` (Proposition 1), `certified_thmLocalOnesidedAndReversal`
+  (Theorem 3, unequal wild-type probabilities).
+* **Section 3.1 equilibrium & selection:** `certified_propEquilibriumAndSelection` (Proposition 2),
   `certified_obsTechnologyNeutrality` (Observation 1).
-* **Section 4 implications & examples:** `certified_propAsymWelfareCanFall` (Proposition 2),
+* **Section 4 implications & examples:** `certified_propAsymWelfareCanFall` (Proposition 3),
   `certified_propHigherStakesLowerPeace` / `certified_propHigherStakesExample` /
-  `certified_propHigherStakes` / `certified_propHigherStakesCanLowerWelfare` (Proposition 3),
+  `certified_propHigherStakes` / `certified_propHigherStakesCanLowerWelfare` (Proposition 4),
   `certified_corAnyInfoBeatsNoneEqualMeans` (Corollary 1).
-* **Appendices A & B:** `certified_propPerturbedEquilibriumUniqueness` (Lemma 1),
-  `certified_propSelectedSymmetricEquilibrium` (Lemma 2), `certified_lemmaLimitMatching` (Lemma 3),
-  `certified_lemmaDisasterFormula` (Lemma 4), `certified_lemmaIntegratedQuantileComparison`
-  (Lemma 5).
-* **Online Appendices OA, OC, OD, & OE:** `certified_lemmaComparableTails` (Lemma OA.2),
-  `certified_propUpperTailSelection` (Proposition OA.3), `certified_remRareWildTypes` (Remark OA.4),
+* **Appendix B:** `certified_lemmaIntegratedQuantileComparison` (Lemma 1).
+* **Online Appendix OA:** `certified_propPerturbedEquilibriumUniqueness` (Lemma OA.2),
+  `certified_propSelectedSymmetricEquilibrium` (Lemma OA.3), `certified_lemmaComparableTails`
+  (Lemma OA.4), `certified_lemmaLimitMatching` (Lemma OA.5), `certified_lemmaDisasterFormula`
+  (Lemma OA.6), `certified_propUpperTailSelection` (Proposition OA.7),
+  `certified_remRareWildTypes` (Remark OA.8), and `certified_lemmaTwoRateWildTypeLimits`
+  (Unequal wild-type probabilities, eqs. `(OA.10)`–`(OA.11)`).
+* **Online Appendices OC, OD and OE:**
   `certified_propSufficientShapeConditions` (Proposition OC.1),
   `certified_propPlannedExposureOrdering` (Inequality `(OD.1)`),
   `certified_corAsymExposureOrdering` (Proposition OD.1),
@@ -67,17 +73,21 @@ theorem certified_nontrivialComparisonIffNe : nontrivialComparisonIffNeSpec :=
 theorem certified_thmInformationPeaceAndWelfare : thmInformationPeaceAndWelfareSpec :=
   thmInformationPeaceAndWelfare
 
-/-- Certified Theorem 2 (`\ref{thm:global-peace}`). -/
+/-- Certified Theorem 2 (`\ref{thm:global-peace}`, unequal wild-type probabilities). -/
 theorem certified_thmGlobalPeace : thmGlobalPeaceSpec :=
   thmGlobalPeace_v27
 
-/-- Certified Theorem 3 (`\ref{onesided}`). -/
+/-- Certified Proposition 1 (`\ref{prop:symmetric-minimum}`, symmetry minimizes peace). -/
+theorem certified_propSymmetricMinimum : propSymmetricMinimumSpec :=
+  propSymmetricMinimum
+
+/-- Certified Theorem 3 (`\ref{onesided}`, unequal wild-type probabilities). -/
 theorem certified_thmLocalOnesidedAndReversal : thmLocalOnesidedAndReversalSpec :=
   thmLocalOnesidedAndReversal_v27
 
 /-! ## Section 3.1: Equilibrium and Selection (`main.tex`, `\ref{sec:equilibrium}`) -/
 
-/-- Certified Proposition 1 (`\ref{prop:equilibrium}`). -/
+/-- Certified Proposition 2 (`\ref{prop:equilibrium}`). -/
 theorem certified_propEquilibriumAndSelection : propEquilibriumAndSelectionSpec :=
   propEquilibriumAndSelection
 
@@ -87,24 +97,24 @@ theorem certified_obsTechnologyNeutrality : obsTechnologyNeutralitySpec :=
 
 /-! ## Section 4: Further Implications and Examples (`main.tex`, `\ref{sec:implications}`) -/
 
-/-- Certified Proposition 2 (`\ref{prop:asym-welfare}`). -/
+/-- Certified Proposition 3 (`\ref{prop:asym-welfare}`). -/
 theorem certified_propAsymWelfareCanFall : propAsymWelfareCanFallSpec :=
   propAsymWelfareCanFall_of_tailClassification propSufficientShapeConditions
     (propUpperTailSelection_of_limitMatching lemmaLimitMatching) certified_thmGlobalPeace
 
-/-- Certified Proposition 3(i) (`\ref{FOD}`). -/
+/-- Certified Proposition 4(i) (`\ref{FOD}`). -/
 theorem certified_propHigherStakesLowerPeace : propHigherStakesLowerPeaceSpec :=
   propHigherStakesLowerPeace_v27
 
-/-- Certified Proposition 3(ii) (`\ref{FOD}`, alias `\ref{fod-welfare}`; named example). -/
+/-- Certified Proposition 4(ii) (`\ref{FOD}`, alias `\ref{fod-welfare}`; named example). -/
 theorem certified_propHigherStakesExample : propHigherStakesExampleSpec :=
   propHigherStakesExample
 
-/-- Certified Proposition 3 (`\ref{FOD}`, alias `\ref{fod-welfare}`; combined). -/
+/-- Certified Proposition 4 (`\ref{FOD}`, alias `\ref{fod-welfare}`; combined). -/
 theorem certified_propHigherStakes : propHigherStakesSpec :=
   propHigherStakes
 
-/-- Certified Proposition 3(ii) (`\ref{FOD}`, alias `\ref{fod-welfare}`; existential corollary). -/
+/-- Certified Proposition 4(ii) (`\ref{FOD}`, alias `\ref{fod-welfare}`; existential corollary). -/
 theorem certified_propHigherStakesCanLowerWelfare : propHigherStakesCanLowerWelfareSpec :=
   propHigherStakesCanLowerWelfare_v27
 
@@ -112,43 +122,47 @@ theorem certified_propHigherStakesCanLowerWelfare : propHigherStakesCanLowerWelf
 theorem certified_corAnyInfoBeatsNoneEqualMeans : corAnyInfoBeatsNoneEqualMeansSpec :=
   corAnyInfoBeatsNoneEqualMeans
 
-/-! ## Appendix A: Equilibrium Foundations (`main.tex`, `\ref{app:equilibrium}`) -/
+/-! ## Online Appendix OA: Equilibrium results used in Appendix A (`online.tex`, `\ref{app:oa}`) -/
 
-/-- Certified Lemma 1 (`\ref{wild-type-uniqueness}`). -/
+/-- Certified Lemma OA.2 (`\ref{wild-type-uniqueness}`). -/
 theorem certified_propPerturbedEquilibriumUniqueness : propPerturbedEquilibriumUniquenessSpec :=
   lemmaWildTypeUniqueness
 
-/-- Certified Lemma 2 (`\ref{FOC}`). -/
+/-- Certified Lemma OA.3 (`\ref{FOC}`). -/
 theorem certified_propSelectedSymmetricEquilibrium : propSelectedSymmetricEquilibriumSpec :=
   propSelectedSymmetricEquilibriumFull
 
-/-- Certified Lemma 3 (`\ref{limit-matching}`). -/
+/-- Certified Lemma OA.5 (`\ref{limit-matching}`). -/
 theorem certified_lemmaLimitMatching : lemmaLimitMatchingSpec :=
   lemmaLimitMatchingFull
 
-/-- Certified Lemma 4 (`\ref{disaster-formula}`). -/
+/-- Certified Lemma OA.6 (`\ref{disaster-formula}`). -/
 theorem certified_lemmaDisasterFormula : lemmaDisasterFormulaSpec :=
   lemmaDisasterFormula
 
 /-! ## Appendix B: Comparison Lemma and Symmetric Proofs (`main.tex`, `\ref{app:symmetric}`) -/
 
-/-- Certified Lemma 5 (`\ref{lem:integrated-quantile}`). -/
+/-- Certified Lemma 1 (`\ref{lem:integrated-quantile}`). -/
 theorem certified_lemmaIntegratedQuantileComparison : lemmaIntegratedQuantileComparisonSpec :=
   lemmaIntegratedQuantileComparison
 
-/-! ## Online Appendix OA: Equilibrium and Selection (`online.tex`, `\ref{app:oa}`) -/
+/-! ## Online Appendix OA: Upper tails and selection (`online.tex`, `\ref{app:oa}`) -/
 
-/-- Certified Lemma OA.2 (`\ref{lem:tail-criterion}`). -/
+/-- Certified Lemma OA.4 (`\ref{lem:tail-criterion}`). -/
 theorem certified_lemmaComparableTails : lemmaComparableTailsSpec :=
   lemmaComparableTails
 
-/-- Certified Proposition OA.3 (`\ref{prop:selection}`, alias `\ref{cor:tail-classification}`). -/
+/-- Certified Proposition OA.7 (`\ref{prop:selection}`, alias `\ref{cor:tail-classification}`). -/
 theorem certified_propUpperTailSelection : propUpperTailSelectionSpec :=
   propUpperTailSelection_of_limitMatching lemmaLimitMatching
 
-/-- Certified Remark OA.4 (`\ref{rem:finite-c}`). -/
+/-- Certified Remark OA.8 (`\ref{rem:finite-c}`). -/
 theorem certified_remRareWildTypes : remRareWildTypesSpec :=
   remRareWildTypes_of_globalPeace certified_thmGlobalPeace
+
+/-- Certified unequal wild-type probabilities (`online.tex`, OA, eqs. `(OA.10)`–`(OA.11)`). -/
+theorem certified_lemmaTwoRateWildTypeLimits : lemmaTwoRateWildTypeLimitsSpec :=
+  lemmaTwoRateWildTypeLimits
 
 /-! ## Online Appendix OC: Baseline Shape Condition (`online.tex`, `\ref{app:baseline}`) -/
 

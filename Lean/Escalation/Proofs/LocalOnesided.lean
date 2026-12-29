@@ -37,7 +37,7 @@ open scoped ENNReal Topology Interval
 
 /-! ## 1. Perturbed `RegularValueDist` Family, Moments of `δ`, and Measure Invariance -/
 
-private theorem integrableOn_mul_f_and_mean (F : RegularValueDist) :
+theorem integrableOn_mul_f_and_mean (F : RegularValueDist) :
     IntegrableOn (fun x ↦ x * F.f x) F.interiorInterval volume ∧
       ∫ x in F.interiorInterval, x * F.f x = F.mean := by
   have hm := F.isOpen_interiorInterval.measurableSet
@@ -61,7 +61,7 @@ private theorem integrableOn_mul_f_and_mean (F : RegularValueDist) :
       ← ENNReal.ofReal_mul hf_nn, mul_comm]
   rwa [lintegral_congr_ae hcongr]
 
-private theorem integrableOn_survivalFn_and_mul_le_tail (F : RegularValueDist) :
+theorem integrableOn_survivalFn_and_mul_le_tail (F : RegularValueDist) :
     IntegrableOn F.survivalFn F.interiorInterval volume ∧
       (∀ x ∈ F.halfOpenSupport,
         x * F.survivalFn x ≤ ∫ y in {y : ℝ | x < y ∧ ENNReal.ofReal y < F.θMax}, y * F.f y) ∧
@@ -367,7 +367,7 @@ private theorem tendsto_nhdsLT_one_of_seq' {α : Type*} [TopologicalSpace α] {f
   exact hseq (fun n ↦ u (n + N)) (fun n ↦ hN (n + N) (Nat.le_add_left N n))
     ((tendsto_nhdsWithin_iff.mp hu).1.comp (tendsto_add_atTop_nat N))
 
-private theorem comparableUpperTails_transfer_and_neutrality {F₁ F₁' F₂ : RegularValueDist}
+theorem comparableUpperTails_transfer_and_neutrality {F₁ F₁' F₂ : RegularValueDist}
     (hμ : F₁'.μ = F₁.μ) (htail : HasComparableUpperTails F₁ F₂) :
     F₁'.θMin = F₁.θMin ∧ F₁'.θMax = F₁.θMax ∧
       HasComparableUpperTails F₁' F₂ ∧
@@ -529,7 +529,7 @@ private theorem lintegral_perturbed_le_and_ge (F : RegularValueDist) (δ : ℝ �
     rw [← ENNReal.ofReal_mul (by norm_num)]
     exact ENNReal.ofReal_le_ofReal (by linarith [(abs_le.mp habs).2])
 
-private theorem localDirection_props (F : RegularValueDist) (δ : ℝ → ℝ)
+theorem localDirection_props (F : RegularValueDist) (δ : ℝ → ℝ)
     (hδ : IsLocalOnesidedDirection F δ)
     (hmps_pos : ∃ η₁ > 0, ∀ η ∈ Ioo (0 : ℝ) η₁,
       let μ_η := perturbedDensityMeasure F δ η
@@ -1237,7 +1237,7 @@ private theorem continuousOn_primitive_halfOpenSupport (G₀ : RegularValueDist)
   rw [mem_nhdsWithin]
   exact ⟨Iio x₁, isOpen_Iio, hlt, fun y hy ↦ ⟨hy.2.1, hy.1.le⟩⟩
 
-private theorem plannedExposure_props (G₀ : RegularValueDist) :
+theorem plannedExposure_props (G₀ : RegularValueDist) :
     plannedExposure G₀ G₀.θMin = 0 ∧
       MonotoneOn (plannedExposure G₀) G₀.halfOpenSupport ∧
       (∀ x ∈ G₀.halfOpenSupport, 0 ≤ plannedExposure G₀ x) ∧
@@ -1403,7 +1403,7 @@ private theorem upperTriangle_fubini (F : RegularValueDist) {g h : ℝ → ℝ}
       integral_Ioc_eq_integral_Ioo]
   exact hlhs.symm.trans (hswap.trans hrhs)
 
-private theorem peaceProb_and_tail_type_formulas (G₀ : RegularValueDist) :
+theorem peaceProb_and_tail_type_formulas (G₀ : RegularValueDist) :
     IntegrableOn (fun x ↦ G₀.survivalFn x * G₀.f x * Real.exp (-plannedExposure G₀ x))
       G₀.interiorInterval volume ∧
     IntegrableOn (fun x ↦ x * G₀.survivalFn x * G₀.f x * Real.exp (-plannedExposure G₀ x))
@@ -1626,7 +1626,7 @@ private theorem peaceProb_and_tail_type_formulas (G₀ : RegularValueDist) :
         _ ≤ G₀.survivalFn x := by linarith
   exact ⟨hint1, hint2, hpeace, hdis0, htail_dis, htail_S2⟩
 
-private theorem perturbed_f_surv_bounds (F : RegularValueDist) (δ : ℝ → ℝ)
+theorem perturbed_f_surv_bounds (F : RegularValueDist) (δ : ℝ → ℝ)
     {K ηBar : ℝ} {F_can : ℝ → RegularValueDist}
     (hK : 0 ≤ K) (hηBar_leK : ηBar ≤ 1 / (4 * (K + 1)))
     (hδ_bdd : ∀ x ∈ F.interiorInterval, |δ x| ≤ K * F.f x)
@@ -2358,7 +2358,7 @@ private theorem peaceProb_perturbed_deriv_raw (F : RegularValueDist) (δ : ℝ �
       zero_add, hfub_d₂]
   rwa [hint_g'0_eq] at hderiv_q₂
 
-private theorem symmetric_twoSided_deriv_pos (F : RegularValueDist) (δ : ℝ → ℝ)
+theorem symmetric_twoSided_deriv_pos (F : RegularValueDist) (δ : ℝ → ℝ)
     {K ηBar : ℝ} {F_can : ℝ → RegularValueDist}
     (hδ_cont : ContinuousOn δ F.interiorInterval)
     (hK : 0 ≤ K) (hηBar_pos : 0 < ηBar) (hηBar_leK : ηBar ≤ 1 / (4 * (K + 1)))
@@ -2791,7 +2791,7 @@ private theorem hasDerivAt_matchingIndex_cdfFn (G₀ : RegularValueDist) {x : �
   rw [hQx, hSx]
   ring
 
-private theorem type_matchingIndex_and_shift_identity (F : RegularValueDist) (δ : ℝ → ℝ)
+theorem type_matchingIndex_and_shift_identity (F : RegularValueDist) (δ : ℝ → ℝ)
     {K ηBar : ℝ} {F_can : ℝ → RegularValueDist}
     (hK : 0 ≤ K) (_hηBar_pos : 0 < ηBar) (hηBar_leK : ηBar ≤ 1 / (4 * (K + 1)))
     (hδ_bdd : ∀ x ∈ F.interiorInterval, |δ x| ≤ K * F.f x)
@@ -3608,7 +3608,7 @@ private theorem type_matchingIndex_and_shift_identity (F : RegularValueDist) (δ
   exact ⟨(hR_pt x hx).1, (hR_pt x hx).2, (hR_tail_int x hx).1, (hR_tail_int x hx).2,
     hJ_deriv x hx, hshift_id x hx⟩
 
-private theorem matchingIndex_type_inv_props (F : RegularValueDist) :
+theorem matchingIndex_type_inv_props (F : RegularValueDist) :
     let x_m := F.quantileFn (1 / 2)
     let L_F : ℝ → ℝ := fun x ↦ ∫ t in x_m..x, F.f t / (t * F.survivalFn t)
     let R_L : Set ℝ := L_F '' F.interiorInterval
@@ -5107,7 +5107,7 @@ private theorem continuousOn_rect_intervalIntegral {a b c d : ℝ} (hab : a ≤ 
     intro t ht
     dsimp [f]; rw [hcl₁_eq p.1 hp.1, hcl₂_eq t ⟨ht.1, ht.2.trans hp.2.2⟩]
 
-private theorem exp_neg_sub_abs_le {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) :
+theorem exp_neg_sub_abs_le {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) :
     |Real.exp (-u) - Real.exp (-v)| ≤ |u - v| := by
   have haux : ∀ {a b : ℝ}, 0 ≤ a → a ≤ b → |Real.exp (-a) - Real.exp (-b)| ≤ |a - b| := by
     intro a b ha hab
@@ -7239,7 +7239,7 @@ private theorem tendsto_quot_comp_of_hasDerivAt {g : ℝ → ℝ} {z₀ g' : ℝ
   · simp [h0]
   · rw [if_neg h0]; field_simp [h0]
 
-private theorem nonlocal_shift_kernels_props (F : RegularValueDist) (δ : ℝ → ℝ) {K : ℝ}
+theorem nonlocal_shift_kernels_props (F : RegularValueDist) (δ : ℝ → ℝ) {K : ℝ}
     (hK : 0 ≤ K) (hD_min : directionCdfShift F δ F.θMin = 0)
     (hD_cont : ContinuousOn (directionCdfShift F δ) F.supportInterval)
     (hD_bounds : ∀ x ∈ F.supportInterval,
@@ -9250,7 +9250,7 @@ private theorem twoStage_interpolation_limit (F : RegularValueDist) (δ : ℝ �
   dsimp only [J_1', J_2', w_F]
   ring
 
-private theorem interior_firstVariation_ibp (F : RegularValueDist) (δ : ℝ → ℝ) {K : ℝ}
+theorem interior_firstVariation_ibp (F : RegularValueDist) (δ : ℝ → ℝ) {K : ℝ}
     (hδ_cont : ContinuousOn δ F.interiorInterval) (hK : 0 ≤ K)
     (hδ_bdd : ∀ x ∈ F.interiorInterval, |δ x| ≤ K * F.f x)
     (hD_min : directionCdfShift F δ F.θMin = 0)
