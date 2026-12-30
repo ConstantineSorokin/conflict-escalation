@@ -90,8 +90,9 @@ opponent.
 Section~\ref{M-sec:outcomes} exempts the lowest type $\underline\theta_i$ from
 optimality in the perturbed game: if $\underline\theta_1>0$ and party~2
 concedes at exposure zero with positive probability, $\theta_1=\underline\theta_1$
-ties with those concessions at $a_1=0$ and comes arbitrarily close to winning
-them outright as $a_1\downarrow0$, so it has no pure best response.  Because
+ties with those concessions at $a_1=0$ and wins them outright at any
+$a_1>0$.  Its payoff approaches its supremum as $a_1\downarrow0$ but
+never attains it (see the proof of Lemma~\ref{wild-type-uniqueness}).  Because
 $\underline\theta_i$ has probability zero, normalizing its action to zero
 affects neither $F_{b_i}$, peace, nor utilities, and makes the equilibrium
 strategies continuous at $\underline\theta_i$ (in the symmetric game, zero is
@@ -1479,43 +1480,69 @@ concession exposure therefore converges in distribution to $\mathrm{Exp}(1/\mu)$
 and bounded convergence in \eqref{M-peace1} gives
 $q[F_n]\to2\int_0^1(1-u)^{1+\mu}\,du=2/(2+\mu)$.
 
-\emph{No information with unequal means.}  The argument for
-Corollary~\ref{M-cor:noinfo} also gives a lower bound when the means differ.
+\emph{No information with unequal means.}  When neither party is informed,
+there is a mixed equilibrium in which party~$i$ concedes at rate $1/\mu_j$
+per unit of exposure, keeping party~$j\neq i$ indifferent
+(as in Appendix~\ref{M-app:examples}).  The total concession rate is
+$1/\mu_1+1/\mu_2=2/h$, where $h$ is the harmonic mean of the two expected benefits.
+Since disaster arrives at rate one, peace has probability $2/(2+h)$.
+The comparison in Corollary~\ref{M-cor:noinfo} extends to this benchmark.
 
+\begin{samepage}
 \begin{proposition}[Unequal means]\label{cor:noinfo-general}
-Let $F_1$, $F_2$, and $G$ satisfy Assumption~\ref{M-ass:regularity}, and let
-$\mu_i$ be the mean of $F_i$.  Then
+Let $F_1$, $F_2$, and $G$ satisfy Assumption~\ref{M-ass:regularity}.  Write
+$\mu_i$ for the mean of $F_i$ and $h=2\mu_1\mu_2/(\mu_1+\mu_2)$.  Then
 \[
-\liminf_{(c_1,c_2)\to(1,1)}q_{c_1,c_2}[F_1,F_2]>\frac{2}{2+\sqrt{\mu_1\mu_2}}.
+\liminf_{(c_1,c_2)\to(1,1)}q_{c_1,c_2}[F_1,F_2]>\frac{2}{2+h}.
 \]
 \end{proposition}
+\end{samepage}
 
 \begin{proof}{of Proposition}{\ref{cor:noinfo-general}}
-Repeat the proof of Corollary~\ref{M-cor:noinfo} with $\mu$ replaced by
-$m=\sqrt{\mu_1\mu_2}$.  The Cauchy--Schwarz bound \eqref{M-eq:CS-bound} gives
-$M_{\widetilde F}(1)\leq m$, so that $M_{\widetilde F}(u)\leq mu$, and
-Lemma~\ref{M-lem:integrated-quantile} then gives $q(E_k)>2/(2+m)$ for every
-admissible $k$.  The same subsequence argument gives the strict bound
-as $(c_1,c_2)\to(1,1)$.
+As in the proof of Corollary~\ref{M-cor:noinfo}, it suffices to show that
+$q(E_k)>2/(2+h)$ for every admissible $k$.  Along the common index
+$\xi$ of Appendix~\ref{M-app:global}, put
+\[
+a_i=\frac{\int_{u_i}^1 Q_i(s)\,ds}{1-u_i},\qquad
+D=\frac{1}{1+1/a_1+1/a_2},\qquad
+W=(1-u_1)(1-u_2)e^{-b}.
+\]
+Here $a_i$ is the mean value of party~$i$'s remaining types, $D$ is the
+mixed-equilibrium disaster probability at these means and $W$ is the
+probability of reaching $\xi$.  Write $v_i=x_i/a_i$ for the ratio of the
+marginal value to the remaining mean.  As in Appendix~\ref{M-app:global},
+$x_i=0$ while $u_i=0$.  Since $u_i'=x_i(1-u_i)$
+and $b'=x_1x_2$, we have almost everywhere
+\[
+a_i'=x_i(a_i-x_i),\qquad
+D'=D^2\sum_{i=1}^2 v_i(1-v_i),\qquad
+W'=-W(x_1+x_2+x_1x_2).
+\]
+Substitution gives
+\[
+\begin{aligned}
+-\frac{(WD)'}{WD}-\frac{x_1x_2}{D}
+={}&D(v_1-v_2)^2\\
+&+(a_1-D)v_1(1-v_2)+(a_2-D)v_2(1-v_1).
+\end{aligned}
+\]
+Since $D<a_i$ and $0\leq x_i<a_i$, we have $-(WD)'\geq Wx_1x_2$,
+strictly where both ranks are positive.  The locally absolutely continuous
+product $WD$ tends to $h/(2+h)$ as $\xi\to-\infty$, since $W\to1$ and
+$a_i\to\mu_i$, and to zero as $\xi\uparrow\bar\xi$, since $W\to0$ and $D\leq1$.
+Integrating and using Lemma~\ref{disaster-formula} with $db=x_1x_2\,d\xi$ gives
+$1-q(E_k)=\int_{-\infty}^{\bar\xi}Wx_1x_2\,d\xi<h/(2+h)$.
 \end{proof}
 
-When neither party is informed, there is a mixed equilibrium in which
-party~$i$ concedes at rate $1/\mu_j$ per unit of exposure, keeping
-party~$j\neq i$ indifferent (as in Appendix~\ref{M-app:examples}).
-The total concession rate is $1/\mu_1+1/\mu_2=2/h$, where
-$h=2\mu_1\mu_2/(\mu_1+\mu_2)$ is the harmonic mean.  With disaster
-arriving at rate $1$, peace has probability $2/(2+h)$.  For unequal
-means, $h<\sqrt{\mu_1\mu_2}$, so this probability exceeds the lower
-bound in Proposition~\ref{cor:noinfo-general}.  The bound applies even
-when both parties are almost uninformed, but leaves open whether private
-information makes peace more likely than in this mixed equilibrium.
+\begin{samepage}
+\emph{Covert information.}  Let both parties' baseline posterior values
+be uniform on $[0,1]$.  Since the uniform distribution satisfies
+Assumption~\ref{M-ass:shape}, a publicly understood one-sided information
+improvement raises the probability of peace (Theorem~\ref{M-thm:global-peace}).
+The same improvement can lower it if kept secret.
+\par\end{samepage}
 
-
-\emph{Covert information.}  Theorem~\ref{M-thm:info} compares equilibria in
-which the improvement in precision is commonly understood.  The comparison can
-reverse when one party's improvement is hidden and its opponent does not
-adjust.  Let both parties' baseline posterior values be uniform on $[0,1]$, so
-that both use the baseline strategy $\tau_0=H^{-1}\circ\beta_{F^0}$ with
+Both parties initially use the strategy $\tau_0=H^{-1}\circ\beta_{F^0}$ with
 $F^0(x)=x$.  Suppose party~1 privately observes an additional signal that
 spreads its posterior value, while party~2 continues to believe that party~1's
 values are uniform and keeps using $\tau_0$.  The additional signal changes
@@ -1614,11 +1641,10 @@ approximately $4.20$ at $B=10$, against $2.5$ and $7$.
 \emph{Reproduction.}  The proofs and numerical scripts are in \texttt{research.zip}.
 The paths below are relative to \texttt{source/}.
 
-The script \texttt{scripts/reproduce\_figure1.py}
-uses quadrature in logarithmic coordinates to evaluate the matching constant,
-rank matching, and disaster integral of Lemma~\ref{disaster-formula} along
-\eqref{M-onesided-family}.  The following command prints the benchmarks below
-and generates Figures~\ref{M-fig:onesided-peace} and~\ref{fig:onesided-matching}.
+Along \eqref{M-onesided-family}, the script below computes the matching
+constant, matched ranks and disaster integral of Lemma~\ref{disaster-formula}
+by quadrature in logarithmic coordinates.  It prints the benchmarks and
+generates Figures~\ref{M-fig:onesided-peace} and~\ref{fig:onesided-matching}.
 \begin{verbatim}
 python3 scripts/reproduce_figure1.py \
     --save-peace figures/onesided-peace-path.png \
@@ -1638,7 +1664,7 @@ the full-information value in Table~\ref{M-tab:peace} for $B=10$, obtained by
 quadrature of \eqref{M-peace1} (for $B=2$ it equals $(3e^2-19)/4$); the baseline
 values in Table~\ref{M-tab:welfare}; the utility under $F^1$ in
 Table~\ref{M-tab:stakes}; the symmetric full-information welfare at $B=10$ in
-Section~\ref{M-sec:asym-welfare} and Section~\ref{app:oe}; the boundary term and the symmetric derivative in
+Section~\ref{M-sec:asym-welfare} and Section~\ref{app:oe}; the boundary term and half the symmetric derivative in
 Remark~\ref{rem:onesided-reverse}; and the values along the path in
 Figure~\ref{M-fig:onesided-peace} and below.  Every inequality used in a proof
 is established analytically; numerical agreement is reported as an

@@ -129,7 +129,8 @@ def welfare_uniform():
         _, U = uniform_outcomes(float(B))
         ex = (6 * E - 14, "6e-14") if B == 1 else (None, None)
         line(f"B = {B}: symmetric full-information welfare 2U", 2 * U, ex[0], ex[1], digits=2)
-        print(f"      certain peace with the lower endpoint below B: 2 + B/2 = {2 + B / 2}")
+        print("      certain peace with the partially informed party's upper endpoint below B:"
+              f" 2 + B/2 = {2 + B / 2}")
 
 
 def peace_bounds():

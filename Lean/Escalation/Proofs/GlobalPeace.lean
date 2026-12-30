@@ -19,7 +19,7 @@ parameterized by the core wild-type limit characterization (`lemmaLimitMatchingC
   admissible shift `E_k` (`IsAdmissibleShift`);
 * **Part 2:** **Proposition OD.1** (`corAsymExposureOrdering_core_of_limitMatching`,
   `\ref{cor:asym-exposure}`) and harmonic peace bounds for `shiftedPeaceProb`;
-* **Part 3:** Common-$c$ case of **Proposition OE.2** (`corAnyInfoBeatsNone_of_limitMatching`,
+* **Part 3:** Common-$c$ geometric-mean bound (`corAnyInfoBeatsNone_of_limitMatching`,
   `\ref{cor:noinfo-general}`), **Proposition OA.7** (`propUpperTailSelection_of_limitMatching`,
   `\ref{prop:selection}` / `\ref{cor:tail-classification}`), and **Theorem 2**
   (`thmGlobalPeace_core_of_limitMatching`, `\ref{thm:global-peace}`).
@@ -1681,8 +1681,8 @@ private lemma mapClusterPt_peaceProb_dichotomy (hL2 : lemmaLimitMatchingCoreSpec
     have hq_one := (((hL2 F₁ F₂).2.2.2.2.2.1 c' G hc'_mem hc'_lim htop).2.2 σ₁ σ₂ hσ).2.2
     exact Or.inl (tendsto_nhds_unique hq'_lim hq_one)
 
-/-- Common-probability specialization of Proposition OE.2, using Lemma OA.5.
-The joint lower limit is proved in `TwoRateWildTypes.lean`. -/
+/-- Geometric-mean bound for a common probability, using Lemma OA.5.
+The stronger joint bound of Proposition OE.2 is proved in `TwoRateWildTypes.lean`. -/
 theorem corAnyInfoBeatsNone_of_limitMatching (hL2 : lemmaLimitMatchingCoreSpec) :
     ∀ (F₁ F₂ : RegularValueDist) (G : EscalationTech),
       (∀ c ∈ Ioo (0 : ℝ) 1, ∃ s₁ s₂, IsAsymPerturbedEquilibrium G F₁ F₂ c s₁ s₂) ∧

@@ -1536,7 +1536,11 @@ Section 4.3, proved in Appendix C). -/
 theorem corAnyInfoBeatsNoneEqualMeans : corAnyInfoBeatsNoneEqualMeansSpec := by
   intro F₁ F₂ G hmean
   have h := corAnyInfoBeatsNone_twoRate F₁ F₂ G
-  rwa [← hmean, Real.sqrt_mul_self F₁.mean_pos.le] at h
+  have heq : 2 * F₁.mean * F₂.mean / (F₁.mean + F₂.mean) = F₁.mean := by
+    apply (div_eq_iff (add_pos F₁.mean_pos F₂.mean_pos).ne').mpr
+    rw [← hmean]
+    ring
+  rwa [heq] at h
 
 /-- **Remark OA.8** (`\ref{rem:finite-c}`, Rare wild types; `online.tex`, Online Appendix OA). -/
 theorem remRareWildTypes_of_globalPeace

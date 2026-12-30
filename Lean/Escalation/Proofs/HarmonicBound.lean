@@ -2086,8 +2086,8 @@ private theorem const_quantile_peace_integral {m : ℝ} (hm : 0 ≤ m) :
     sub_zero, sub_self, Real.one_rpow, Real.zero_rpow hr2]
   ring
 
-/-- **Shape-Free Any-Information-Beats-None Harmonic Bound** (`main.tex`, Appendix C, Proof of
-Corollary 1; `online.tex`, Online Appendix OE, Proof of Proposition OE.2): for ANY
+/-- **Geometric-mean bound** (`main.tex`, Appendix C, proof of Corollary 1).
+For unequal means `NoInformation.lean` proves the stronger harmonic-mean bound. For any
 `F₁, F₂ : RegularValueDist` (with no shape assumption and possibly distinct means) and ANY
 rank-matched pair `(b₁, b₂)` for `(F₁, F₂)`,
 $$\frac{2}{2 + \sqrt{\mu_1 \mu_2}} <

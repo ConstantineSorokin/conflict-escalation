@@ -96,7 +96,7 @@ conventional operations give way to nuclear use, or a local dispute disrupts
 economies far away.  Brinkmanship exploits what \citet[ch.~8]{Schelling}
 calls a ``threat that leaves something to chance.''  In our model, each
 party chooses how long to remain exposed to danger, while chance determines
-when disaster strikes.  Recent work on inadvertent and multidomain
+when disaster strikes.  Work on inadvertent and multidomain
 escalation describes the stages through which a confrontation can pass
 \citep{Posen,Acton,SchramChance,Wan}.
 
@@ -117,10 +117,11 @@ strikes before either concedes, both receive nothing.  We call the probability
 that someone concedes before disaster the \emph{probability of peace}.  A more
 informative signal about a party's own benefit spreads the distribution of its
 posterior expected benefit in the convex order and leaves the mean unchanged
-\citep{Blackwell,MM,GanuzaPenalva}.  We show that when the parties' benefits are
-independent and both parties' signals improve in the same way, every such
-mean-preserving spread raises the probability of peace and each party's
-ex-ante equilibrium utility (Theorem~\ref{thm:info}).  The comparison is
+\citep{Blackwell,MM,GanuzaPenalva}.  Suppose the parties' benefits are
+independent and their posterior values initially have the same distribution.
+If this distribution undergoes the same nontrivial mean-preserving
+spread on both sides, the probability of peace and each party's
+ex-ante equilibrium utility rise (Theorem~\ref{thm:info}).  The comparison is
 global: it covers improvements of any size and every technology by which
 escalation translates into risk.  Throughout, the improvement in precision is
 publicly understood, while the signal realizations remain private.
@@ -262,8 +263,9 @@ value.  Disclosure and other specific information regimes are examined by
 \citet{Warneryd}, \citet{Seel}, \citet{KotowskiLi},
 \citet{KovenockMorathMuenster}, and \citet{EwerhartLareida}.  These papers
 characterize acquisition, observability, effort, and payoffs for particular
-signal technologies or disclosure rules; we rank arbitrary exogenous
-improvements in each party's private information about its own benefit.
+signal technologies or disclosure rules.  We study how exogenous
+improvements in each party's private information about its own benefit
+affect peace and welfare.
 
 \citet{Blackwell} and \citet{MM} provide the classical foundations of the
 information order, and we follow \citet{SOrders} for stochastic-order
@@ -771,10 +773,9 @@ concession.
 The adjustment of the opponent's schedule is essential.  If one party improved
 its information covertly and its opponent kept the schedule suited to the old
 distribution, the probability of peace could fall (Online
-Appendix~\ref{O-app:oe}).  Theorem~\ref{thm:info} relies on a commonly
-understood improvement in precision: each party then adapts its concession
-schedule to an opponent whose values are more dispersed, and this adjustment
-secures the gain.
+Appendix~\ref{O-app:oe}).  When the same one-sided improvement is
+publicly understood, the opponent adjusts its concession schedule and
+peace becomes more likely in this example (Theorem~\ref{thm:global-peace}).
 
 \emph{Welfare.}  Aggregate welfare equals twice the probability of peace, which
 collects the safe payoffs, plus the winner's expected benefit, which is
@@ -1012,6 +1013,8 @@ The parties may be differently informed, and the wild-type probabilities
 may vanish at arbitrary relative rates.  No shape condition is needed.
 Setting $c_1=c_2$ and using the symmetric limit above gives $2/(2+\mu)$
 as the infimum over pairs of regular distributions with common mean~$\mu$.
+For unequal means the strict inequality holds with their harmonic mean
+in place of $\mu$ (Proposition~\ref{O-cor:noinfo-general} in the Online Appendix).
 
 For a fixed prior, the feasible distributions of posterior values range from
 a point mass at the mean to the prior itself.  Table~\ref{tab:peace} compares

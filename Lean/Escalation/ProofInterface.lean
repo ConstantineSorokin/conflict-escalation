@@ -198,7 +198,7 @@ theorem certified_remOnesidedReverseExample : remOnesidedReverseExampleSpec :=
 theorem certified_corPeaceBounds : corPeaceBoundsSpec :=
   corPeaceBounds
 
-/-- Certified Proposition OE.2 (`\ref{cor:noinfo-general}`, arbitrary relative rates). -/
+/-- Certified Proposition OE.2 (`\ref{cor:noinfo-general}`, harmonic mean). -/
 theorem certified_corAnyInfoBeatsNone : corAnyInfoBeatsNoneSpec :=
   corAnyInfoBeatsNone_twoRate
 

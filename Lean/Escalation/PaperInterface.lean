@@ -1433,10 +1433,10 @@ def corPeaceBoundsSpec : Prop :=
             F.μ = μ_F → peaceProb G F = quantilePeaceProb μ_F)
 
 /-- **Proposition OE.2** (`\ref{cor:noinfo-general}`, `online.tex`, Online Appendix OE).
-With arbitrary means, no shape condition or common upper endpoint is required.
-$$\liminf_{(c_1,c_2)\to(1,1)} q_{c_1,c_2}[F_1,F_2] > \frac{2}{2+\sqrt{\mu_1\mu_2}}.$$ -/
+For arbitrary means the bound uses their harmonic mean $h=2\mu_1\mu_2/(\mu_1+\mu_2)$.
+$$\liminf_{(c_1,c_2)\to(1,1)} q_{c_1,c_2}[F_1,F_2] > \frac{2}{2+h}.$$ -/
 def corAnyInfoBeatsNoneSpec : Prop :=
   ∀ (F₁ F₂ : RegularValueDist) (G : EscalationTech),
-    TwoRatePeaceLowerBound F₁ F₂ G (Real.sqrt (F₁.mean * F₂.mean))
+    TwoRatePeaceLowerBound F₁ F₂ G (2 * F₁.mean * F₂.mean / (F₁.mean + F₂.mean))
 
 end Escalation

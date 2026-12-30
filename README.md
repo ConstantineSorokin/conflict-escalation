@@ -19,7 +19,7 @@ from these sources; they are not separate editable versions of the paper.
 | `scripts/reproduce_figure1.py` | Garbling-path benchmarks and figures |
 | `scripts/prepare_arxiv.py` | Combined arXiv source and release packaging |
 | `requirements.txt` | Tested numerical Python dependencies |
-| `Lean/` | All 55 Lean source files, dependency pins, licences and validation records |
+| `Lean/` | All 56 Lean source files, dependency pins, licences and validation records |
 
 Edit the canonical sources above. Do not edit files under `build/` or `dist/`:
 the packaging script regenerates them. Figures are tracked so that compiling the
@@ -72,8 +72,10 @@ The package covers Theorems 1–3 and Proposition 1, including the unequal
 wild-type probabilities in Theorems 2 and 3 and the matching and limit
 results in (OA.10)–(OA.11). Theorem 2 bounds a lower limit across arbitrary
 relative rates. Theorem 3 studies limits for fixed positive ratios.
-Corollary 1 and Proposition OE.2 give strict bounds on the joint lower
-limit for arbitrary relative rates, with no shape condition.
+Proposition OE.2 compares the joint lower limit with the mixed no-information
+benchmark using the harmonic mean of the two expected benefits. Corollary 1
+is the equal-means case. Both inequalities are strict at arbitrary relative
+rates, with no shape condition.
 
 The root module checks 31 certified results and the non-vacuity witness.
 The verification run reported only `propext`, `Classical.choice` and

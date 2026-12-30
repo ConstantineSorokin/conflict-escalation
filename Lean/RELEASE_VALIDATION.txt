@@ -1,11 +1,13 @@
-Verification of the 30 December 2026 revision
+Verification of the 30 December 2026 revision, second local package
 
-Corollary 1 and Proposition OE.2 now allow both wild-type probabilities
-to vanish at arbitrary relative rates. Both strict bounds hold for the
-joint lower limit, with no shape assumption. The two revised statements
-were checked against the main paper and online appendix.
+Proposition OE.2 now uses the harmonic mean of the two expected benefits.
+The bound equals the probability of peace in the mixed no-information
+equilibrium derived in the paper. Corollary 1 follows for equal means.
+The strict inequalities hold for the joint lower limit at arbitrary
+relative rates without a shape assumption. The formal statements were
+checked against the main paper and online appendix.
 
-Lean and Mathlib v4.33.1. All 55 project modules were checked. The root
+Lean and Mathlib v4.33.1. All 56 project modules were checked. The root
 module reports only propext, Classical.choice and Quot.sound for the 31
 certified results and assumptions_nonempty. The standalone build uses
 the pinned dependencies. See VALIDATION_REPORT.md for scope and exclusions.

@@ -6,6 +6,7 @@ Authors: Constantine Sorokin, Eyal Winter
 import Escalation.Proofs.AsymLimitMatching
 import Escalation.Proofs.AsymPeaceFormula
 import Escalation.Proofs.GlobalPeace
+import Escalation.Proofs.NoInformation
 
 /-!
 # Unequal Wild-Type Probabilities, Ratio Shift, and Two-Rate Global Peace
@@ -24,7 +25,7 @@ Proves the unequal wild-type probability extensions (`main.tex`, Sections 2.2–
    `HasTwoRatePeaceLimit G F₁ F₂ r (shiftedPeaceProb G F₁ F₂ (κ + a))`;
 4. **Upgraded Theorem 2 (`thmGlobalPeace_twoRate`):** Full two-rate and common-$c$
    `thmGlobalPeaceSpec`.
-5. **Proposition OE.2** (`corAnyInfoBeatsNone_twoRate`): the strict geometric-mean bound for
+5. **Proposition OE.2** (`corAnyInfoBeatsNone_twoRate`): the strict harmonic-mean bound for
    all pairs of regular distributions, with no restriction on relative rates.
 -/
 
@@ -5856,14 +5857,16 @@ theorem corAnyInfoBeatsNone_twoRate : corAnyInfoBeatsNoneSpec := by
     twoRatePerturbedStrategyPeaceProb G F₁.μ F₂.μ p.1 p.2 (σ₁ p.1 p.2) (σ₂ p.1 p.2)
   obtain ⟨hcl, hereal⟩ := liminf_twoRate_cluster_and_ereal (q₂ := q₂) fun p h1 h2 ↦
     twoRatePerturbedStrategyPeaceProb_mem_Icc G F₁.μ F₂.μ h1 h2 _ _
-  have hlt : 2 / (2 + Real.sqrt (F₁.mean * F₂.mean)) <
+  have hlt : 2 / (2 + 2 * F₁.mean * F₂.mean / (F₁.mean + F₂.mean)) <
       Filter.liminf q₂ twoRateWildTypeFilter := by
     rcases mapClusterPt_twoRatePeaceProb_dichotomy F₁ F₂ G hσ hcl with h1 | ⟨k, hadm, hqk⟩
     · rw [h1]
-      have hpos := Real.sqrt_pos.mpr (mul_pos F₁.mean_pos F₂.mean_pos)
+      have hpos : 0 < 2 * F₁.mean * F₂.mean / (F₁.mean + F₂.mean) :=
+        div_pos (mul_pos (mul_pos zero_lt_two F₁.mean_pos) F₂.mean_pos)
+          (add_pos F₁.mean_pos F₂.mean_pos)
       exact (div_lt_one (by linarith)).mpr (by linarith)
     · rw [hqk]
-      exact shiftedPeaceProb_anyInfoBeatsNone G F₁ F₂ hadm
+      exact MixedBenchmark.shifted_bound G F₁ F₂ hadm
   exact ⟨hlt, hereal ▸ EReal.coe_lt_coe_iff.mpr hlt⟩
 
 end
