@@ -43,7 +43,7 @@ Rationality, The Hebrew University of Jerusalem and Lancaster University.
 }
 
 \title{Informational Effects in Conflict Escalation}
-\date{December 29, 2026}
+\date{December 30, 2026}
 
 \begin{document}
 
@@ -1004,14 +1004,14 @@ $(2+\mu)q$, so $q\geq 2/(2+\mu)$.
 Let $F_1$, $F_2$, and $G$ satisfy Assumption~\ref{ass:regularity}, and let $F_1$
 and $F_2$ have the same mean $\mu$.  Then
 \[
-\liminf_{c\uparrow1}q_c[F_1,F_2]>\frac{2}{2+\mu}.
+\liminf_{(c_1,c_2)\to(1,1)}q_{c_1,c_2}[F_1,F_2]>\frac{2}{2+\mu}.
 \]
 \end{corollary}
 
-The corollary allows the parties to be differently informed and requires no
-shape condition.  Together with the limit above, it gives $2/(2+\mu)$ as
-the infimum of the probability of peace over pairs of regular posterior
-distributions with common mean $\mu$.
+The parties may be differently informed, and the wild-type probabilities
+may vanish at arbitrary relative rates.  No shape condition is needed.
+Setting $c_1=c_2$ and using the symmetric limit above gives $2/(2+\mu)$
+as the infimum over pairs of regular distributions with common mean~$\mu$.
 
 For a fixed prior, the feasible distributions of posterior values range from
 a point mass at the mean to the prior itself.  Table~\ref{tab:peace} compares
@@ -1623,10 +1623,12 @@ increasing where both ranks are positive, $M_{\widetilde F}(u)\neq\mu u$ for
 some $u$.  Applying Lemma~\ref{lem:integrated-quantile} with $F=\widetilde F$,
 $\hat F$ the point mass at $\mu$, and $\Phi(z)=e^{-z}$ gives
 $q(E_k)>2\int_0^1(1-u)^{1+\mu}\,du=2/(2+\mu)$.  As in Step~4 of the proof of
-Theorem~\ref{thm:global-peace}, every limit point of $q_c[F_1,F_2]$ as
-$c\uparrow1$ is either $q(E_k)$ for some admissible $k$ or $1$, and both
-strictly exceed $2/(2+\mu)$.  Appendix~\ref{app:examples} derives this value
-for the symmetric no-information equilibrium.
+Theorem~\ref{thm:global-peace}, take a sequence $(c_1,c_2)\to(1,1)$
+attaining the lower limit.  Along a subsequence the matching constant
+converges in $[-\infty,\infty]$.  The lower limit is therefore either
+$q(E_k)$ for some admissible $k$ or $1$, both strictly above $2/(2+\mu)$.
+Appendix~\ref{app:examples} derives this value for the symmetric
+no-information equilibrium.
 \end{proof}
 \section{Local improvement and regular reversal}\label{app:local}
 

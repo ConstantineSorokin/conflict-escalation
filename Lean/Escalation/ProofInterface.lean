@@ -23,7 +23,7 @@ import Escalation.Proofs.SymmetricWelfare
 import Escalation.Proofs.TwoRateWildTypes
 
 /-!
-# Certified Proof Interface — December 29, 2026 Manuscript & Online Appendix
+# Certified Proof Interface — December 30, 2026 Manuscript & Online Appendix
 
 Connects every specification in `Escalation.PaperInterface` to its verified proof (31 exported
 specifications). The references below follow the numbering in `main.tex` and `online.tex`.
@@ -118,7 +118,7 @@ theorem certified_propHigherStakes : propHigherStakesSpec :=
 theorem certified_propHigherStakesCanLowerWelfare : propHigherStakesCanLowerWelfareSpec :=
   propHigherStakesCanLowerWelfare_v27
 
-/-- Certified Corollary 1 (`\ref{cor:noinfo}`; equal means). -/
+/-- Certified Corollary 1 (`\ref{cor:noinfo}`; equal means, arbitrary relative rates). -/
 theorem certified_corAnyInfoBeatsNoneEqualMeans : corAnyInfoBeatsNoneEqualMeansSpec :=
   corAnyInfoBeatsNoneEqualMeans
 
@@ -198,8 +198,8 @@ theorem certified_remOnesidedReverseExample : remOnesidedReverseExampleSpec :=
 theorem certified_corPeaceBounds : corPeaceBoundsSpec :=
   corPeaceBounds
 
-/-- Certified Proposition OE.2 (`\ref{cor:noinfo-general}`). -/
+/-- Certified Proposition OE.2 (`\ref{cor:noinfo-general}`, arbitrary relative rates). -/
 theorem certified_corAnyInfoBeatsNone : corAnyInfoBeatsNoneSpec :=
-  corAnyInfoBeatsNone_of_limitMatching lemmaLimitMatching
+  corAnyInfoBeatsNone_twoRate
 
 end Escalation

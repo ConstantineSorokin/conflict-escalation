@@ -37,7 +37,7 @@
 
 \author{Constantine Sorokin \and Eyal Winter}
 \title{Online Appendix to ``Informational Effects in Conflict Escalation''}
-\date{December 29, 2026}
+\date{December 30, 2026}
 
 \begin{document}
 
@@ -1486,7 +1486,7 @@ Corollary~\ref{M-cor:noinfo} also gives a lower bound when the means differ.
 Let $F_1$, $F_2$, and $G$ satisfy Assumption~\ref{M-ass:regularity}, and let
 $\mu_i$ be the mean of $F_i$.  Then
 \[
-\liminf_{c\uparrow1}q_c[F_1,F_2]>\frac{2}{2+\sqrt{\mu_1\mu_2}}.
+\liminf_{(c_1,c_2)\to(1,1)}q_{c_1,c_2}[F_1,F_2]>\frac{2}{2+\sqrt{\mu_1\mu_2}}.
 \]
 \end{proposition}
 
@@ -1495,7 +1495,8 @@ Repeat the proof of Corollary~\ref{M-cor:noinfo} with $\mu$ replaced by
 $m=\sqrt{\mu_1\mu_2}$.  The Cauchy--Schwarz bound \eqref{M-eq:CS-bound} gives
 $M_{\widetilde F}(1)\leq m$, so that $M_{\widetilde F}(u)\leq mu$, and
 Lemma~\ref{M-lem:integrated-quantile} then gives $q(E_k)>2/(2+m)$ for every
-admissible $k$.
+admissible $k$.  The same subsequence argument gives the strict bound
+as $(c_1,c_2)\to(1,1)$.
 \end{proof}
 
 When neither party is informed, there is a mixed equilibrium in which

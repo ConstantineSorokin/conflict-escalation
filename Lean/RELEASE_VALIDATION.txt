@@ -1,3 +1,17 @@
+Verification of the 30 December 2026 revision
+
+Corollary 1 and Proposition OE.2 now allow both wild-type probabilities
+to vanish at arbitrary relative rates. Both strict bounds hold for the
+joint lower limit, with no shape assumption. The two revised statements
+were checked against the main paper and online appendix.
+
+Lean and Mathlib v4.33.1. All 55 project modules were checked. The root
+module reports only propext, Classical.choice and Quot.sound for the 31
+certified results and assumptions_nonempty. The standalone build uses
+the pinned dependencies. See VALIDATION_REPORT.md for scope and exclusions.
+
+Historical record
+-----------------
 Verification of the 29 December 2026 revision
 
 Lean and Mathlib v4.33.1. The package contains 55 project Lean sources.
@@ -11,8 +25,6 @@ unequal wild-type probabilities, and equations (OA.10) and (OA.11).
 The unrestricted result in Theorem 2 concerns a lower limit.
 See VALIDATION_REPORT.md for the formal statements and exclusions.
 
-Historical record
------------------
 Release validation — 5 December 2026
 
 The project builds with the pinned Lean/Mathlib v4.33.1 toolchain.

@@ -16,7 +16,7 @@ import Mathlib.Order.LiminfLimsup
 
 Human-readable and semantic-audit specification surface for *Informational Effects in Conflict
 Escalation* (`current version/main.tex` and `current version/online.tex`, Sorokin & Winter,
-December 29, 2026 revision), with the following source references:
+December 30, 2026 revision), with the following source references:
 
 - **Section 2.2 (`\ref{sec:outcomes}`, `main.tex`):** Foundational bridges for symmetric wild-type
   peace limits (`symmetricPeaceIsLimitSpec`) and distributional inequality versus quantile
@@ -467,22 +467,26 @@ def propHigherStakesCanLowerWelfareSpec : Prop :=
       ∀ G : EscalationTech,
         exAnteUtility G F₁ < exAnteUtility G F₀ ∧ peaceProb G F₁ < peaceProb G F₀
 
-/-- **Corollary 1** (`\ref{cor:noinfo}`, Any information beats none; `main.tex`, Section 4.3,
-proved in Appendix C):
-Let $F_1, F_2$, and $G$ satisfy Assumption 1, and suppose $F_1$ and $F_2$ have the same mean $\mu$.
-Then every $c \in (0, 1)$ admits a $c$-perturbed equilibrium, and for every family
-$(\sigma_{1,c}, \sigma_{2,c})$ of $c$-perturbed equilibria:
-$$\liminf_{c \uparrow 1} q_c[F_1, F_2] > \frac{2}{2 + \mu}.$$ -/
+/-- Existence of perturbed equilibria and a strict lower bound on peace for every equilibrium
+family as both wild-type probabilities vanish, with no restriction on their relative rates. -/
+def TwoRatePeaceLowerBound (F₁ F₂ : RegularValueDist) (G : EscalationTech) (m : ℝ) : Prop :=
+  (∀ c₁ ∈ Ioo (0 : ℝ) 1, ∀ c₂ ∈ Ioo (0 : ℝ) 1,
+    ∃ s₁ s₂, IsTwoRatePerturbedEquilibrium G F₁ F₂ c₁ c₂ s₁ s₂) ∧
+  ∀ (σ₁ σ₂ : ℝ → ℝ → ℝ → ℝ≥0∞),
+    (∀ c₁ ∈ Ioo (0 : ℝ) 1, ∀ c₂ ∈ Ioo (0 : ℝ) 1,
+      IsTwoRatePerturbedEquilibrium G F₁ F₂ c₁ c₂ (σ₁ c₁ c₂) (σ₂ c₁ c₂)) →
+    let q₂ := fun p : ℝ × ℝ ↦
+      twoRatePerturbedStrategyPeaceProb G F₁.μ F₂.μ p.1 p.2 (σ₁ p.1 p.2) (σ₂ p.1 p.2)
+    2 / (2 + m) < Filter.liminf q₂ twoRateWildTypeFilter ∧
+      ((2 / (2 + m) : ℝ) : EReal) <
+        Filter.liminf (fun p ↦ (q₂ p : EReal)) twoRateWildTypeFilter
+
+/-- **Corollary 1** (`\ref{cor:noinfo}`, `main.tex`, Section 4.3 and Appendix C).
+For a common mean $\mu$, the benchmark is the symmetric no-information equilibrium.
+$$\liminf_{(c_1,c_2)\to(1,1)} q_{c_1,c_2}[F_1,F_2] > \frac{2}{2+\mu}.$$ -/
 def corAnyInfoBeatsNoneEqualMeansSpec : Prop :=
   ∀ (F₁ F₂ : RegularValueDist) (G : EscalationTech),
-    F₁.mean = F₂.mean →
-      (∀ c ∈ Ioo (0 : ℝ) 1, ∃ s₁ s₂, IsAsymPerturbedEquilibrium G F₁ F₂ c s₁ s₂) ∧
-        ∀ (σ₁ σ₂ : ℝ → ℝ → ℝ≥0∞),
-          (∀ c ∈ Ioo (0 : ℝ) 1, IsAsymPerturbedEquilibrium G F₁ F₂ c (σ₁ c) (σ₂ c)) →
-          let q_c := fun c ↦ perturbedStrategyPeaceProb G F₁.μ F₂.μ c (σ₁ c) (σ₂ c)
-          2 / (2 + F₁.mean) < Filter.liminf q_c (𝓝[<] (1 : ℝ)) ∧
-            ((2 / (2 + F₁.mean) : ℝ) : EReal) <
-              Filter.liminf (fun c ↦ (q_c c : EReal)) (𝓝[<] (1 : ℝ))
+    F₁.mean = F₂.mean → TwoRatePeaceLowerBound F₁ F₂ G F₁.mean
 
 /-!
 ## Online Appendix OA (`\ref{app:oa}`, `online.tex`) — Equilibrium results used in Appendix A
@@ -1428,20 +1432,11 @@ def corPeaceBoundsSpec : Prop :=
           (∀ (F : RegularValueDist) (G : EscalationTech),
             F.μ = μ_F → peaceProb G F = quantilePeaceProb μ_F)
 
-/-- **Proposition OE.2** (`\ref{cor:noinfo-general}`, Unequal means; `online.tex`, Online Appendix
-OE):
-For any $F_1, F_2$ and $G$ satisfying Assumption 1 (with means $\mu_1, \mu_2$ and no baseline shape
-condition), every $c \in (0, 1)$ admits a $c$-perturbed equilibrium, and for every family
-$(\sigma_{1,c}, \sigma_{2,c})$ of $c$-perturbed equilibria:
-$$\liminf_{c \uparrow 1} q_c[F_1, F_2] > \frac{2}{2 + \sqrt{\mu_1 \mu_2}}.$$ -/
+/-- **Proposition OE.2** (`\ref{cor:noinfo-general}`, `online.tex`, Online Appendix OE).
+With arbitrary means, no shape condition or common upper endpoint is required.
+$$\liminf_{(c_1,c_2)\to(1,1)} q_{c_1,c_2}[F_1,F_2] > \frac{2}{2+\sqrt{\mu_1\mu_2}}.$$ -/
 def corAnyInfoBeatsNoneSpec : Prop :=
   ∀ (F₁ F₂ : RegularValueDist) (G : EscalationTech),
-    (∀ c ∈ Ioo (0 : ℝ) 1, ∃ s₁ s₂, IsAsymPerturbedEquilibrium G F₁ F₂ c s₁ s₂) ∧
-      ∀ (σ₁ σ₂ : ℝ → ℝ → ℝ≥0∞),
-        (∀ c ∈ Ioo (0 : ℝ) 1, IsAsymPerturbedEquilibrium G F₁ F₂ c (σ₁ c) (σ₂ c)) →
-        let q_c := fun c ↦ perturbedStrategyPeaceProb G F₁.μ F₂.μ c (σ₁ c) (σ₂ c)
-        2 / (2 + Real.sqrt (F₁.mean * F₂.mean)) < Filter.liminf q_c (𝓝[<] (1 : ℝ)) ∧
-          ((2 / (2 + Real.sqrt (F₁.mean * F₂.mean)) : ℝ) : EReal) <
-            Filter.liminf (fun c ↦ (q_c c : EReal)) (𝓝[<] (1 : ℝ))
+    TwoRatePeaceLowerBound F₁ F₂ G (Real.sqrt (F₁.mean * F₂.mean))
 
 end Escalation

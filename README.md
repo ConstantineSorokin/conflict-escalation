@@ -72,6 +72,8 @@ The package covers Theorems 1–3 and Proposition 1, including the unequal
 wild-type probabilities in Theorems 2 and 3 and the matching and limit
 results in (OA.10)–(OA.11). Theorem 2 bounds a lower limit across arbitrary
 relative rates. Theorem 3 studies limits for fixed positive ratios.
+Corollary 1 and Proposition OE.2 give strict bounds on the joint lower
+limit for arbitrary relative rates, with no shape condition.
 
 The root module checks 31 certified results and the non-vacuity witness.
 The verification run reported only `propext`, `Classical.choice` and

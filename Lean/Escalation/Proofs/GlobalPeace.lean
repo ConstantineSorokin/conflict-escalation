@@ -19,7 +19,7 @@ parameterized by the core wild-type limit characterization (`lemmaLimitMatchingC
   admissible shift `E_k` (`IsAdmissibleShift`);
 * **Part 2:** **Proposition OD.1** (`corAsymExposureOrdering_core_of_limitMatching`,
   `\ref{cor:asym-exposure}`) and harmonic peace bounds for `shiftedPeaceProb`;
-* **Part 3:** **Proposition OE.2** (`corAnyInfoBeatsNone_of_limitMatching`,
+* **Part 3:** Common-$c$ case of **Proposition OE.2** (`corAnyInfoBeatsNone_of_limitMatching`,
   `\ref{cor:noinfo-general}`), **Proposition OA.7** (`propUpperTailSelection_of_limitMatching`,
   `\ref{prop:selection}` / `\ref{cor:tail-classification}`), and **Theorem 2**
   (`thmGlobalPeace_core_of_limitMatching`, `\ref{thm:global-peace}`).
@@ -1158,7 +1158,7 @@ theorem shiftedPeaceProb_eq_unitSq_integral (G : EscalationTech)
     (fun u hu ↦ shiftedExposure₁_nonneg F₁ F₂ hadm hu)
     (fun v hv ↦ shiftedExposure₁_nonneg F₂ F₁ (isAdmissibleShift_symm hadm) hv)
 
-private theorem shiftedPeaceProb_anyInfoBeatsNone (G : EscalationTech)
+theorem shiftedPeaceProb_anyInfoBeatsNone (G : EscalationTech)
     (F₁ F₂ : RegularValueDist) {k : ℝ}
     (hadm : IsAdmissibleShift F₁.quantileFn F₂.quantileFn k) :
     2 / (2 + Real.sqrt (F₁.mean * F₂.mean)) < shiftedPeaceProb G F₁ F₂ k := by
@@ -1681,10 +1681,17 @@ private lemma mapClusterPt_peaceProb_dichotomy (hL2 : lemmaLimitMatchingCoreSpec
     have hq_one := (((hL2 F₁ F₂).2.2.2.2.2.1 c' G hc'_mem hc'_lim htop).2.2 σ₁ σ₂ hσ).2.2
     exact Or.inl (tendsto_nhds_unique hq'_lim hq_one)
 
-/-- **Proposition OE.2** (`\ref{cor:noinfo-general}`, Unequal means; `online.tex`, Online Appendix
-OE), parameterized by Lemma OA.5 (`lemmaLimitMatchingCoreSpec`). -/
+/-- Common-probability specialization of Proposition OE.2, using Lemma OA.5.
+The joint lower limit is proved in `TwoRateWildTypes.lean`. -/
 theorem corAnyInfoBeatsNone_of_limitMatching (hL2 : lemmaLimitMatchingCoreSpec) :
-    corAnyInfoBeatsNoneSpec := by
+    ∀ (F₁ F₂ : RegularValueDist) (G : EscalationTech),
+      (∀ c ∈ Ioo (0 : ℝ) 1, ∃ s₁ s₂, IsAsymPerturbedEquilibrium G F₁ F₂ c s₁ s₂) ∧
+        ∀ (σ₁ σ₂ : ℝ → ℝ → ℝ≥0∞),
+          (∀ c ∈ Ioo (0 : ℝ) 1, IsAsymPerturbedEquilibrium G F₁ F₂ c (σ₁ c) (σ₂ c)) →
+          let q_c := fun c ↦ perturbedStrategyPeaceProb G F₁.μ F₂.μ c (σ₁ c) (σ₂ c)
+          2 / (2 + Real.sqrt (F₁.mean * F₂.mean)) < Filter.liminf q_c (𝓝[<] (1 : ℝ)) ∧
+            ((2 / (2 + Real.sqrt (F₁.mean * F₂.mean)) : ℝ) : EReal) <
+              Filter.liminf (fun c ↦ (q_c c : EReal)) (𝓝[<] (1 : ℝ)) := by
   intro F₁ F₂ G
   refine ⟨fun c hc ↦ ⟨_, _, (asymPerturbedEquilibrium_canonical_props F₁ F₂ G hc).1⟩,
     fun σ₁ σ₂ hσ ↦ ?_⟩

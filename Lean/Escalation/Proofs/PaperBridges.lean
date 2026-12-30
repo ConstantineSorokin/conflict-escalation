@@ -20,9 +20,9 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Convex.Deriv
 
 /-!
-# Paper-Interface Bridges and Direct Version 2-7 Exports
+# Paper-Interface Bridges and Direct Exports
 
-Connects the December 5, 2026 specification surface (`Escalation.PaperInterface`) to the core
+Connects the paper specifications (`Escalation.PaperInterface`) to the core
 proof modules:
 
 1. **Distributional inequality vs. quantile separation (`nontrivialComparisonIffNeSpec`):**
@@ -1535,15 +1535,8 @@ theorem propHigherStakesCanLowerWelfare_v27 : propHigherStakesCanLowerWelfareSpe
 Section 4.3, proved in Appendix C). -/
 theorem corAnyInfoBeatsNoneEqualMeans : corAnyInfoBeatsNoneEqualMeansSpec := by
   intro F₁ F₂ G hmean
-  obtain ⟨hex_pert, hfam⟩ := corAnyInfoBeatsNone_of_limitMatching lemmaLimitMatching F₁ F₂ G
-  refine ⟨hex_pert, fun σ₁ σ₂ hσ ↦ ?_⟩
-  obtain ⟨hlt_r, hlt_e⟩ := hfam σ₁ σ₂ hσ
-  have hmean_nn : 0 ≤ F₁.mean := integral_nonneg_of_ae (by
-    filter_upwards [ae_iff.mpr F₁.measure_compl_Ici_zero] with x hx using hx)
-  have hsqrt : Real.sqrt (F₁.mean * F₂.mean) = F₁.mean := by
-    rw [← hmean, Real.sqrt_mul_self hmean_nn]
-  rw [hsqrt] at hlt_r hlt_e
-  exact ⟨hlt_r, hlt_e⟩
+  have h := corAnyInfoBeatsNone_twoRate F₁ F₂ G
+  rwa [← hmean, Real.sqrt_mul_self F₁.mean_pos.le] at h
 
 /-- **Remark OA.8** (`\ref{rem:finite-c}`, Rare wild types; `online.tex`, Online Appendix OA). -/
 theorem remRareWildTypes_of_globalPeace

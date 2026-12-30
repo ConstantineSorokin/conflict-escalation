@@ -24,6 +24,8 @@ Proves the unequal wild-type probability extensions (`main.tex`, Sections 2.2–
    `HasTwoRatePeaceLimit G F₁ F₂ r (shiftedPeaceProb G F₁ F₂ (κ + a))`;
 4. **Upgraded Theorem 2 (`thmGlobalPeace_twoRate`):** Full two-rate and common-$c$
    `thmGlobalPeaceSpec`.
+5. **Proposition OE.2** (`corAnyInfoBeatsNone_twoRate`): the strict geometric-mean bound for
+   all pairs of regular distributions, with no restriction on relative rates.
 -/
 
 namespace Escalation
@@ -5842,6 +5844,27 @@ theorem thmGlobalPeace_twoRate : thmGlobalPeaceSpec := by
     exact ⟨hle_r, hle_e, fun hne ↦ hlt_c (hnt_imp hne), fun p₁ p₂ hp ↦
       let ⟨htend, hle_s, hlt_s⟩ := hsel p₁ p₂ hp
       ⟨htend, hle_s, fun hne ↦ hlt_s (hnt_imp hne)⟩⟩
+
+/-- Proposition OE.2. The joint lower limit is either one or the probability of peace
+at an admissible finite shift. Both cases give a strict bound. -/
+theorem corAnyInfoBeatsNone_twoRate : corAnyInfoBeatsNoneSpec := by
+  intro F₁ F₂ G
+  refine ⟨fun c₁ hc₁ c₂ hc₂ ↦
+    ⟨_, _, (twoRatePerturbedEquilibrium_canonical_props F₁ F₂ G hc₁ hc₂).1⟩,
+    fun σ₁ σ₂ hσ ↦ ?_⟩
+  let q₂ := fun p : ℝ × ℝ ↦
+    twoRatePerturbedStrategyPeaceProb G F₁.μ F₂.μ p.1 p.2 (σ₁ p.1 p.2) (σ₂ p.1 p.2)
+  obtain ⟨hcl, hereal⟩ := liminf_twoRate_cluster_and_ereal (q₂ := q₂) fun p h1 h2 ↦
+    twoRatePerturbedStrategyPeaceProb_mem_Icc G F₁.μ F₂.μ h1 h2 _ _
+  have hlt : 2 / (2 + Real.sqrt (F₁.mean * F₂.mean)) <
+      Filter.liminf q₂ twoRateWildTypeFilter := by
+    rcases mapClusterPt_twoRatePeaceProb_dichotomy F₁ F₂ G hσ hcl with h1 | ⟨k, hadm, hqk⟩
+    · rw [h1]
+      have hpos := Real.sqrt_pos.mpr (mul_pos F₁.mean_pos F₂.mean_pos)
+      exact (div_lt_one (by linarith)).mpr (by linarith)
+    · rw [hqk]
+      exact shiftedPeaceProb_anyInfoBeatsNone G F₁ F₂ hadm
+  exact ⟨hlt, hereal ▸ EReal.coe_lt_coe_iff.mpr hlt⟩
 
 end
 
